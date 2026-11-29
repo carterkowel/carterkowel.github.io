@@ -1,0 +1,14 @@
+{%- assign p = include.project %}
+<li class="project-row">
+  <a href="{{ p.url | relative_url }}">
+    <span class="project-thumb"><img src="{{ p.thumb | relative_url }}" alt="" width="640" height="480" loading="lazy"{% if p.thumb_bg %} style="object-fit: contain; background: {{ p.thumb_bg }}"{% endif %}></span>
+    <span class="project-text">
+      <span class="project-title">{{ p.title }}{% if p.interactive %} <span class="flag">Interactive</span>{% elsif p.demo %} <span class="flag">Live demo</span>{% endif %}</span>
+      <span class="project-summary">{{ p.summary }}</span>
+      {%- if p.areas %}
+      <span class="areas">{% for a in p.areas %}<span>{{ a }}</span>{% endfor %}</span>
+      {%- endif %}
+      <span class="meta"><span>{{ p.date | date: "%Y" }}</span>{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</span>
+    </span>
+  </a>
+</li>

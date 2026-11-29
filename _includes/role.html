@@ -1,0 +1,17 @@
+{%- assign r = include.role %}
+<article class="role" id="{{ r.slug }}">
+  <header class="role-head">
+    <div class="role-top">
+      {%- if r.logo %}<img class="tile" src="{{ '/assets/img/logos/tile-' | append: r.logo | append: '.png' | relative_url }}" width="40" height="40" alt="">{% endif %}
+      <h3 class="role-org">{% if r.link %}<a href="{{ r.link }}">{{ r.company }}</a>{% else %}{{ r.company }}{% endif %}</h3>
+    </div>
+    <p class="role-title">{{ r.role }}{% if r.type %}<span class="role-type">, {{ r.type }}</span>{% endif %}</p>
+    <p class="role-dates mono">{{ r.dates }}</p>
+    {%- if r.skills %}
+    <ul class="tags">{% for s in r.skills %}<li>{{ s }}</li>{% endfor %}</ul>
+    {%- endif %}
+  </header>
+  <div class="prose role-body">
+    {{ r.content }}
+  </div>
+</article>

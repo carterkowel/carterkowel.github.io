@@ -1,0 +1,182 @@
+<div class="bench" id="bench">
+  <div class="b-col">
+    <div class="sheet">
+      <svg id="sch" class="sch" viewBox="0 0 610 400" role="img" aria-label="Simplified schematic of one tier, with four numbered probe points">
+        <path id="netA" class="net" stroke="var(--ch1)" d="M70 110 V260 M70 170 H230 M110 170 V310 H180"/>
+        <path id="netC" class="net" stroke="var(--ch2)" d="M310 195 H370 M350 120 V310 H240"/>
+        <path id="netG" class="net" stroke="var(--ch3)" d="M420 195 H508 M450 195 V250 M425 250 H475 M425 250 V283 M475 250 V275"/>
+        <path id="netL" class="net" stroke="var(--ch4)" d="M495 108 V140 H565 V108 M540 140 V176 H516"/>
+
+        <path class="w" d="M40 36 H590"/><text x="40" y="26" class="ref">+5 V</text>
+        <path class="w" d="M40 380 H590"/><text x="40" y="398" class="ref">GND</text>
+
+        <!-- sensor divider -->
+        <path class="w" d="M70 36 V380"/>
+        <rect class="body" x="63" y="60" width="14" height="50"/>
+        <path class="w" d="M54 104 L86 66"/><path class="solid" d="M86 66 l-8 2 l5 5 z"/>
+        <text x="90" y="82" class="ref">FSR</text><text x="90" y="96" class="val">402</text>
+        <rect class="body" x="63" y="260" width="14" height="50"/>
+        <text x="86" y="282" class="ref">R18</text><text x="86" y="297" class="val">200 kΩ</text>
+        <path class="w" d="M70 170 H230"/>
+
+        <!-- hysteresis feedback -->
+        <path class="w" d="M110 170 V310 H180 M240 310 H350 V195"/>
+        <rect class="body" x="180" y="303" width="60" height="14"/>
+        <text x="210" y="296" class="ref" text-anchor="middle">R14</text>
+        <text x="210" y="334" class="val" text-anchor="middle" id="lblR14">1 MΩ</text>
+        <path id="r14x" class="w" d="M186 299 L234 321 M234 299 L186 321" style="display:none"/>
+
+        <!-- reference and comparator -->
+        <path class="w" d="M190 220 H230"/>
+        <path class="body" d="M140 212 H182 L190 220 L182 228 H140 Z"/>
+        <text x="162" y="224" text-anchor="middle" font-size="10" class="ref">VREF</text>
+        <text x="165" y="246" text-anchor="middle" class="val">2.5 V</text>
+        <path class="body" d="M230 140 L230 250 L310 195 Z"/>
+        <text x="237" y="174" class="ref">+</text><text x="238" y="224" class="ref">−</text>
+        <text x="270" y="270" text-anchor="middle" class="ref">LM393</text>
+        <path class="w" d="M310 195 H370"/>
+
+        <!-- open-collector pull-up -->
+        <path class="w" d="M350 36 V195"/>
+        <rect class="body" x="343" y="70" width="14" height="50"/>
+        <text x="363" y="92" class="ref">10 kΩ</text><text x="363" y="106" class="val">pull-up</text>
+
+        <!-- gate network: RG in series, C1 and R4 to ground -->
+        <rect class="body" x="370" y="188" width="50" height="14"/>
+        <text x="395" y="180" text-anchor="middle" class="ref">RG</text>
+        <text x="395" y="219" text-anchor="middle" class="val">49.9 kΩ</text>
+        <path class="w" d="M420 195 H508 M450 195 V250 M425 250 H475 M425 250 V283 M425 291 V380 M475 250 V380"/>
+        <path class="w" d="M413 283 H437 M413 291 H437" style="stroke-width:2.5"/>
+        <text x="406" y="284" text-anchor="end" class="ref">C1</text><text x="406" y="298" text-anchor="end" class="val">10 µF</text>
+        <rect class="body" x="468" y="275" width="14" height="50"/>
+        <text x="488" y="296" class="ref">R4</text><text x="488" y="310" class="val">100 kΩ</text>
+
+        <!-- MOSFET -->
+        <path class="w" d="M508 177 V213"/>
+        <path class="w" d="M516 170 V182 M516 189 V201 M516 208 V220"/>
+        <path class="w" d="M516 176 H540 M516 214 H540 M516 195 H532 V214"/>
+        <path class="solid" d="M518 195 l7 -4 v8 z"/>
+        <path class="w" d="M540 140 V176 M540 214 V380"/>
+        <text x="548" y="252" class="ref">FET</text>
+
+        <!-- LED strings: eight in parallel, two drawn -->
+        <path class="w" d="M495 36 V140 M565 36 V140 M495 140 H565"/>
+        <rect class="body" x="488" y="48" width="14" height="32"/>
+        <rect class="body" x="558" y="48" width="14" height="32"/>
+        <path class="solid" d="M486 92 H504 L495 108 Z M556 92 H574 L565 108 Z"/>
+        <path class="w" d="M486 108 H504 M556 108 H574"/>
+        <path class="w" d="M506 96 l7 -5 M506 103 l7 -5 M576 96 l7 -5 M576 103 l7 -5" style="stroke-width:1.5"/>
+        <g class="solid"><circle cx="522" cy="100" r="1.6"/><circle cx="530" cy="100" r="1.6"/><circle cx="538" cy="100" r="1.6"/></g>
+        <text x="482" y="68" text-anchor="end" class="val">200 Ω</text>
+        <text x="482" y="104" text-anchor="end" class="val">red LED</text>
+        <path class="w" d="M488 26 V20 H572 V26" style="stroke-width:1.5"/>
+        <text x="530" y="14" text-anchor="middle" class="ref">×8</text>
+
+        <g class="dot">
+          <circle cx="70" cy="170" r="3.5"/><circle cx="110" cy="170" r="3.5"/>
+          <circle cx="350" cy="195" r="3.5"/><circle cx="450" cy="195" r="3.5"/>
+          <circle cx="450" cy="250" r="3.5"/><circle cx="540" cy="140" r="3.5"/>
+        </g>
+
+        <path id="fFSR" class="flow" stroke="var(--ch1)" d="M70 36 V60 M70 110 V260 M70 310 V380"/>
+        <path id="fLED" class="flow" stroke="var(--ch4)" d="M495 36 V48 M495 80 V92 M495 108 V140 H540 M565 36 V48 M565 80 V92 M565 108 V140 H540 M540 140 V176 H518 M518 214 H540 V380"/>
+        <path id="fChg" class="flow" stroke="var(--ch3)" d="M350 36 V70 M350 120 V195 H370 M420 195 H450 V250 H425 V283 M450 250 H475 V275 M475 325 V380"/>
+        <path id="fDis" class="flow" stroke="var(--ch3)" d="M425 283 V250 H450 V195 H420 M370 195 H310 M450 250 H475 V275 M475 325 V380"/>
+        <path id="fFbH" class="flow" stroke="var(--ch2)" d="M350 195 V310 H240 M180 310 H110 V170"/>
+        <path id="fFbL" class="flow" stroke="var(--ch2)" d="M110 170 V310 H180 M240 310 H350 V195"/>
+        <path id="fPU" class="flow" stroke="var(--ch2)" d="M350 36 V70 M350 120 V195 H310"/>
+
+        <g class="probe">
+          <g data-p="1"><path d="M150 170 V151" stroke="var(--ch1)" stroke-width="2"/><circle cx="150" cy="143" r="9" fill="var(--ch1)"/><text x="150" y="143">1</text></g>
+          <g data-p="2"><path d="M330 195 V176" stroke="var(--ch2)" stroke-width="2"/><circle cx="330" cy="168" r="9" fill="var(--ch2)"/><text x="330" y="168">2</text></g>
+          <g data-p="3"><path d="M488 195 V176" stroke="var(--ch3)" stroke-width="2"/><circle cx="488" cy="168" r="9" fill="var(--ch3)"/><text x="488" y="168">3</text></g>
+          <g data-p="4"><path d="M540 158 H556" stroke="var(--ch4)" stroke-width="2"/><circle cx="565" cy="158" r="9" fill="var(--ch4)"/><text x="565" y="158">4</text></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="scope">
+      <canvas id="scope" role="img" aria-label="Oscilloscope traces for the sensor voltage, comparator output, MOSFET gate and LED current"></canvas>
+      <div class="readouts">
+        <span>Force <b id="rF">0 g</b></span>
+        <span>FSR <b id="rR">10 MΩ</b></span>
+        <span>Sensor <b id="rV">0.00 V</b></span>
+        <span>Comparator <b id="rO">low</b></span>
+        <span>Gate <b id="rG">0.00 V</b></span>
+        <span>LEDs <b id="rI">0 mA</b></span>
+        <span class="tdiv">1 s/div</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="b-col">
+    <div class="b-stage">
+      <svg id="stage" viewBox="-15 128 430 194" role="img" aria-label="Side view of one tier: a car drops onto a round circuit board ringed with LEDs">
+        <defs>
+          <linearGradient id="g-steel" x1="0" x2="1">
+            <stop offset="0" stop-color="#5E666F"/><stop offset=".4" stop-color="#E3E8EC"/><stop offset="1" stop-color="#6B737C"/>
+          </linearGradient>
+          <linearGradient id="g-fade" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <mask id="g-fadeUp" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#g-fade)"/></mask>
+          <radialGradient id="g-glow">
+            <stop offset="0" stop-color="#FFE3DE" stop-opacity="1"/>
+            <stop offset=".3" stop-color="#FF5A47" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#E0221B" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="g-pool" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#FF4A3A" stop-opacity="0"/>
+            <stop offset=".72" stop-color="#FF4A3A" stop-opacity=".12"/>
+            <stop offset=".93" stop-color="#FF4A3A" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#FF4A3A" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g id="tier"></g>
+        <g id="callouts" font-family="Overpass, system-ui, sans-serif" font-size="11" fill="#AEBBC6">
+          <line x1="298" y1="178" x2="318" y2="162" stroke="#5B6B78"/>
+          <text x="410" y="145" text-anchor="end">M3 standoffs</text>
+          <text x="410" y="158" text-anchor="end">carry 5 V and GND</text>
+        </g>
+      </svg>
+      <button class="lift" id="lift" type="button" disabled>Lift the car</button>
+    </div>
+
+    <div class="controls">
+      <div class="ctl-cars">
+        <span class="lbl" id="carsLbl">Drop a car</span>
+        <div class="carrow" role="group" aria-labelledby="carsLbl">
+          <button type="button" class="carbtn" data-car="light" aria-label="Pip, light, 24 g"><svg data-icon="light" viewBox="-72 -62 144 70" aria-hidden="true"></svg><span><b>Pip</b>24 g</span><em class="try" hidden>Try this</em></button>
+          <button type="button" class="carbtn" data-car="medium" aria-label="Comet, medium, 36 g"><svg data-icon="medium" viewBox="-72 -62 144 70" aria-hidden="true"></svg><span><b>Comet</b>36 g</span><em class="try" hidden>Try this</em></button>
+          <button type="button" class="carbtn" data-car="heavy" aria-label="Brick, heavy, 60 g"><svg data-icon="heavy" viewBox="-72 -62 144 70" aria-hidden="true"></svg><span><b>Brick</b>60 g</span><em class="try" hidden>Try this</em></button>
+        </div>
+      </div>
+      <div class="ctl-hys">
+        <span class="lbl" id="hysLbl">Hysteresis (R14)</span>
+        <div class="seg" role="group" aria-labelledby="hysLbl">
+          <button type="button" data-h="1" aria-pressed="true">On</button>
+          <button type="button" data-h="0" aria-pressed="false">Off</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="note" id="note" aria-live="polite">Nothing on the pad. The FSR is close to open-circuit, so R18 pulls the sensor voltage down to 0 V. Pick a car to drop.</p>
+
+    <div class="b-steps">
+      <div class="step-tabs" role="group" aria-label="Signal path steps">
+        <button type="button" data-step="1" style="--c: var(--ch1)" aria-pressed="true"><span>1</span>Sense</button>
+        <button type="button" data-step="2" style="--c: var(--ch2)" aria-pressed="false"><span>2</span>Decide</button>
+        <button type="button" data-step="3" style="--c: var(--ch3)" aria-pressed="false"><span>3</span>Fade</button>
+        <button type="button" data-step="4" style="--c: var(--ch4)" aria-pressed="false"><span>4</span>Switch</button>
+      </div>
+      <ol class="step-text">
+        <li data-step="1" class="on"><h3>1. Sense</h3><p>The FSR and R18 (200 kΩ) form a voltage divider. More force means lower FSR resistance, so the sensor voltage rises.</p></li>
+        <li data-step="2"><h3>2. Decide</h3><p>The LM393 compares the sensor voltage to a 2.5 V reference. When it's higher, the open-collector output releases and the 10 kΩ pull-up takes it high. R14 (1 MΩ) feeds the output back to the + input, so once it's on, the turn-off point sits below the turn-on point and noise can't cause flicker.</p></li>
+        <li data-step="3"><h3>3. Fade</h3><p>The comparator drives the MOSFET gate through a 49.9 kΩ resistor into C1 (10 µF), with R4 (100 kΩ) to ground. When the output releases, C1 charges through the 10 kΩ pull-up and the 49.9 kΩ, so the LEDs fade in. When it pulls low, C1 drains back through the 49.9 kΩ and R4, so they fade out.</p></li>
+        <li data-step="4"><h3>4. Switch</h3><p>An N-channel MOSFET low-side switch drives eight LED strings, each with a 200 Ω resistor. The red LEDs drop about 2 V, which leaves about 15 mA per string and 120 mA per tier.</p></li>
+      </ol>
+    </div>
+  </div>
+  <noscript><p class="note">The interactive demo needs JavaScript. The four steps above explain the same circuit.</p></noscript>
+</div>
+<p class="bench-foot">Simplified schematic: supply pins, USB-C and decoupling are left out. The FSR curve and car weights are approximations.</p>

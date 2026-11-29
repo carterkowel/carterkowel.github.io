@@ -1,0 +1,9 @@
+---
+title: Experience
+intro: "Full-time work and three co-op terms. Out of respect for past employers and NDAs, some details are left out."
+wide: true
+---
+{%- assign work = site.experience | where: "group", "work" | sort: "order" %}
+{%- for r in work %}
+{% include role.html role=r %}
+{%- endfor %}

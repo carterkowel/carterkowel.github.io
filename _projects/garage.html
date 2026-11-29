@@ -1,0 +1,73 @@
+---
+layout: default
+title: Garage
+summary: A three-tier display shelf for Hot Wheels cars. Park a car and its tier fades on a ring of LEDs.
+date: 2026-11-01
+section: hardware
+areas: [PCB design, Electronics, Mechanical]
+card_fit: contain
+tags: [Altium, SolidWorks, Analog circuits, PCB design]
+thumb: /assets/img/garage/thumb.jpg
+card: /assets/img/garage/card-tall.jpg
+og_image: /assets/img/garage/card.jpg
+interactive: true
+extra_css: [/assets/css/garage.css]
+extra_js: [/assets/js/garage.js]
+detail: "Three 100 mm PCBs stacked on standoffs that double as the power bus. Each tier has a force sensor and one LM393 comparator, with hysteresis to stop flicker and an RC network on the MOSFET gate that fades the LEDs on and off. The write-up includes an interactive simulation of the circuit."
+---
+<article class="garage">
+  <div class="wrap">
+    <p class="crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
+
+    <header class="g-top">
+      <div class="g-top-text">
+        <h1 class="g-title">Garage</h1>
+        <p class="lede">A three-tier Hot Wheels display shelf. Set a car on a tier and its ring of eight LEDs fades on. Lift it off and they fade back out.</p>
+        <dl class="titleblock">
+          <div><dt>Designed in</dt><dd>Altium, SolidWorks</dd></div>
+          <div><dt>Sensing</dt><dd>FSR 402 + LM393</dd></div>
+        </dl>
+      </div>
+      <figure class="g-hero">
+        <video class="g-video" autoplay muted loop playsinline preload="auto" width="720" height="1280"
+               poster="{{ '/assets/img/garage/hero-poster.jpg' | relative_url }}"
+               aria-label="A car is set on the bottom tier, its LED ring fades on, and it goes dark again when the car is lifted">
+          <source src="{{ '/assets/img/garage/hero.mp4' | relative_url }}" type="video/mp4">
+        </video>
+      </figure>
+    </header>
+
+    <section class="g-section g-split" aria-labelledby="idea">
+      <div class="prose">
+        <h2 id="idea">The idea</h2>
+        <p>Each tier is a round 100 mm PCB. The tiers stack on M3 standoffs, and those standoffs also carry 5 V and ground between the boards, so the structure is the power bus.</p>
+        <p>Under each car spot is an FSR 402 force sensor, and around the edge is a ring of eight LEDs. Set a car down and the LEDs fade on. Lift it and they fade out.</p>
+        <p>One LM393 comparator per tier does the sensing, with hysteresis to stop flicker and an RC network on the MOSFET gate that fades the LEDs on and off. It's powered over USB-C, and the boards were designed in Altium and SolidWorks and fabricated at JLCPCB.</p>
+      </div>
+      <figure class="g-photo">
+        <a href="{{ '/assets/img/garage/shelf-unlit.jpg' | relative_url }}" data-lightbox>
+          <img src="{{ '/assets/img/garage/shelf-unlit.jpg' | relative_url }}" width="1200" height="1600" loading="lazy" alt="The three-tier shelf with a car parked on each tier, LEDs off">
+        </a>
+      </figure>
+    </section>
+
+    <section class="g-section" aria-labelledby="how">
+      <div class="g-head">
+        <h2 id="how">How a tier lights up</h2>
+        <p>Drop a car and follow the signal through the circuit. Then switch hysteresis off and drop the light car to see why it's there.</p>
+      </div>
+      {% include garage/bench.html %}
+
+    </section>
+
+    <section class="g-section g-split g-split--wide" aria-labelledby="power-h">
+      <div class="prose">
+        <h2 id="power-h">Power through the structure</h2>
+        <p>The M3 standoffs hold the tiers apart and carry 5 V and ground between them through the exposed MH1–MH4 pads, so there are no wires between tiers. Each lit tier draws about 120 mA, so all three stay inside the 500 mA USB budget.</p>
+        <p class="hint">Park cars on the tiers to see the current add up.</p>
+      </div>
+      {% include garage/power.html %}
+    </section>
+
+  </div>
+</article>

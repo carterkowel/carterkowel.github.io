@@ -1,0 +1,78 @@
+---
+layout: default
+---
+{%- assign projects = site.projects | sort: "date" | reverse %}
+{%- assign spot_n = projects.size | at_most: 6 %}
+{%- assign work = site.experience | where_exp: "r", "r.group != 'leadership'" | sort: "start" %}
+{%- assign leaders = site.experience | where: "group", "leadership" | sort: "order" %}
+<div class="wrap">
+  <section class="intro">
+    <img class="portrait" src="{{ page.photo | relative_url }}" width="800" height="1000" alt="{{ page.photo_alt }}">
+    <div>
+      <h1>{{ site.title }}</h1>
+      <div class="lede">{{ content }}</div>
+      {%- if page.facts %}
+      <ul class="chips">{% for f in page.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+      {%- endif %}
+    </div>
+  </section>
+
+  <section class="spot" id="projects" aria-roledescription="carousel" aria-label="Projects" style="--n: {{ spot_n }}">
+    <div class="spot-head mono">
+      <a href="{{ '/projects/' | relative_url }}"><b>PROJECTS</b></a>
+      <div class="ctrl">
+        <span><b class="spot-cur">01</b> / 0{{ spot_n }}</span>
+        <button type="button" class="spot-prev" aria-label="Previous project">←</button>
+        <button type="button" class="spot-next" aria-label="Next project">→</button>
+      </div>
+    </div>
+    <div class="slides">
+      {%- for p in projects limit: 6 %}
+      <article class="slide{% if forloop.first %} on{% endif %}" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}: {{ p.title }}">
+        <a class="ph{% if p.card_fit == 'contain' %} fit{% endif %}" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.card | default: p.thumb | relative_url }}" alt="" width="1200" height="900"{% unless forloop.first %} loading="lazy"{% endunless %}></a>
+        <div class="txt">
+          <span class="yr mono">{{ p.date | date: "%Y" }}{% if p.interactive %} · INTERACTIVE{% elsif p.demo %} · LIVE DEMO{% endif %}</span>
+          <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+          <p>{{ p.detail | default: p.summary }}</p>
+          {%- if p.tags %}
+          <ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+          {%- endif %}
+          <p class="links"><a class="go" href="{{ p.url | relative_url }}">Read the write-up →</a>{% if p.demo %}<a class="try" href="{{ p.demo }}">Try it ↗</a>{% endif %}</p>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="tabs" role="tablist" aria-label="Choose a project">
+      {%- for p in projects limit: 6 %}
+      <button type="button" class="tab{% if forloop.first %} on{% endif %}" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"><i class="bar"></i><img src="{{ p.thumb | relative_url }}" alt="" width="640" height="480"{% if p.thumb_bg %} style="object-fit: contain; background: {{ p.thumb_bg }}"{% endif %}><span>{{ p.short | default: p.title }}</span></button>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <div class="sh"><h2>Experience</h2><a href="{{ '/experience/' | relative_url }}">Details</a></div>
+  <ol class="tl" style="--n: {{ work.size }}">
+    {%- for r in work %}
+    <li><a href="{{ '/experience/' | relative_url }}#{{ r.slug }}">
+      {%- if r.logo %}<img class="tile" src="{{ '/assets/img/logos/tile-' | append: r.logo | append: '.png' | relative_url }}" width="44" height="44" alt="">{% endif -%}
+      <span class="yr mono">{{ r.years }}</span><b>{{ r.company }}</b><span class="r">{{ r.role }}</span>
+    </a></li>
+    {%- endfor %}
+  </ol>
+
+  <div class="pair">
+    <div>
+      <div class="sh"><h2>Education</h2><a href="{{ '/education/' | relative_url }}">Courses</a></div>
+      <ul class="rows">
+        <li><img class="tile" src="{{ '/assets/img/logos/tile-ubc-engphys.png' | relative_url }}" width="36" height="36" alt=""><span>University of British Columbia<span class="r">BASc Engineering Physics</span></span><span class="d mono">2019–24</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sh"><h2>Leadership</h2><a href="{{ '/leadership/' | relative_url }}">Details</a></div>
+      <ul class="rows">
+        {%- for r in leaders %}
+        <li>{% if r.logo %}<img class="tile" src="{{ '/assets/img/logos/tile-' | append: r.logo | append: '.png' | relative_url }}" width="36" height="36" alt="">{% endif %}<span>{{ r.company }}<span class="r">{{ r.role }}</span></span><span class="d mono">{{ r.years }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</div>

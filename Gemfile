@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
-gem "jekyll", "~> 4.2.0"
+# Same Jekyll version and plugin set that GitHub Pages builds the site with.
+gem "github-pages", group: :jekyll_plugins
 
-group :jekyll_plugins do
-  gem "jekyll-feed", "~> 0.12"
-end
+# `jekyll serve` needs this on Ruby 3+.
+gem "webrick"

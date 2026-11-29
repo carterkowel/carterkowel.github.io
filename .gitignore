@@ -1,7 +1,13 @@
 .DS_Store
 .bundle
 .jekyll-cache
+.jekyll-metadata
 .sass-cache
 Gemfile.lock
 _site
+vendor
 *.gem
+
+# Raw photos, videos and design notes used while building pages.
+# Web-sized copies live in assets/img/.
+planning/

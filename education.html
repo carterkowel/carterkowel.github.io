@@ -1,0 +1,32 @@
+---
+title: Education
+intro: "Engineering Physics combines the real-world application of engineering with the analytical rigour of physics and math."
+wide: true
+---
+<div class="edu">
+  <div class="prose">
+    <p class="edu-logo"><img class="tile" src="{{ '/assets/img/logos/tile-ubc-engphys.png' | relative_url }}" width="44" height="44" alt="">University of British Columbia</p>
+    <p><a href="https://www.engphys.ubc.ca/about/">Engineering Physics</a> is a fully accredited engineering program in UBC's Faculty of Applied Science, administered by the Department of Physics and Astronomy, leading to a Bachelor of Applied Science.</p>
+    <p>Students take ELEC, CPEN, MECH, MATH and PHYS courses, which build the fundamentals for multidisciplinary problem solving.</p>
+  </div>
+  <dl class="titleblock">
+    <div><dt>Degree</dt><dd>BASc Engineering Physics</dd></div>
+    <div><dt>School</dt><dd>University of British Columbia</dd></div>
+    <div><dt>Graduated</dt><dd>2024</dd></div>
+    <div><dt>Capstones</dt><dd>AI air hockey table; FPGA airplane classification</dd></div>
+  </dl>
+</div>
+
+<h2 class="group-title">Courses</h2>
+<div class="courses">
+  {%- for y in site.data.courses %}
+  <details{% if forloop.first %} open{% endif %}>
+    <summary><span>{{ y.year }}</span><span class="count">{{ y.courses | size }} courses</span></summary>
+    <ul class="course-list">
+      {%- for c in y.courses %}
+      <li><span class="code">{{ c[0] }}</span><span>{{ c[1] }}</span></li>
+      {%- endfor %}
+    </ul>
+  </details>
+  {%- endfor %}
+</div>

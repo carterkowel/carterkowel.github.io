@@ -1,0 +1,21 @@
+---
+title: Projects
+intro: "Building things is how I make what I learn stick. Each of these started as an idea I wanted to see actually work."
+wide: true
+---
+{%- assign projects = site.projects | sort: "date" | reverse %}
+{%- assign hardware = projects | where: "section", "hardware" %}
+{%- assign software = projects | where: "section", "software" %}
+<h2 class="group-title">Hardware</h2>
+<ol class="project-list">
+  {%- for p in hardware %}
+    {% include project-row.html project=p %}
+  {%- endfor %}
+</ol>
+
+<h2 class="group-title">Software</h2>
+<ol class="project-list">
+  {%- for p in software %}
+    {% include project-row.html project=p %}
+  {%- endfor %}
+</ol>

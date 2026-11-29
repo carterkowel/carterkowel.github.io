@@ -1,99 +1,71 @@
----
-title: "About"
-permalink: "/about/"
-layout: page
----
+# carterkowel.github.io
 
-## Installation
+My personal site. Built with Jekyll and published by GitHub Pages from `master`.
 
-Just fork this [repository](https://github.com/niklasbuschmann/contrast) and adjust the `_config.yml` to use with [Github Pages](https://pages.github.com/) and your page is done.
+## Where things live
 
-## Features
+| What | File |
+|---|---|
+| Home page intro and title block | `index.md` |
+| Projects (one file each) | `_projects/` |
+| Jobs, design team, teaching (one file each) | `_experience/` |
+| Course list | `_data/courses.yml` |
+| Nav, email and social links | `_config.yml` |
+| Styles | `assets/css/site.css` (whole site), `assets/css/garage.css` (Garage page only) |
+| Scripts | `assets/js/site.js` (theme toggle, image lightbox), `assets/js/garage.js` |
 
- - supports dark mode on macOS Mojave
- - optional sidebar
- - MathJax support
- - no external ressources
- - included archive page
- - supports pagination
- - feed generation
- - responsive
- - syntax highlighting
- - supports comments via [disqus](https://disqus.com/) or [isso](http://posativ.org/isso/)
+## Adding a project
 
-## Based on
-
-- [Hyde](https://github.com/poole/hyde)
-- [Minima](https://github.com/jekyll/minima)
-- [Lagrange](https://github.com/LeNPaul/Lagrange)
-- [Font Awesome](http://fontawesome.io/)
-- [KaTeX](https://katex.org/)
-- [Pygments](https://github.com/richleland/pygments-css)
-
-## Installation (jekyll-remote-theme method)
-
-You can use this theme with the `jekyll-remote-theme` plugin. Just create an empty repo, copy over the `index.html` file and add this to your `_config.yml`:
+Create `_projects/<name>.md`. The page will be at `/projects/<name>/`.
 
 ```yaml
-remote_theme: niklasbuschmann/contrast@v2.11
+---
+title: Door Unlocker
+summary: One or two sentences. Shown in the project list and as the page intro.
+date: 2026-12-01                 # lists are sorted newest first
+section: hardware                # hardware or software (Projects page group)
+areas: [PCB design, Firmware]    # from: PCB design, Electronics, Mechanical, Firmware, Software, Vibe coded
+tags: [ESP32, C++]
+# demo: https://...              # live demo elsewhere: "Live demo" label and a "Try it" link
+# card: /assets/img/projects/door-unlocker.jpg   # carousel image, 1200x900; defaults to thumb
+# card_fit: contain              # show the whole card instead of cropping to 4:3
+thumb: /assets/img/projects/door-unlocker-thumb.jpg   # 640x480 (4:3)
+image: /assets/img/projects/door-unlocker.jpg         # optional, shown under the title
+image_alt: "What the image shows"
+facts:                           # optional title block; an even number of rows looks best
+  - {label: "When", value: "Oct – Dec 2026"}
+  - {label: "Code", value: "[GitHub](https://github.com/carterkowel/...)"}
+# published: false               # keep it off the live site until it's ready
+---
 
-plugins:
-  - jekyll-remote-theme
+Write the rest in Markdown.
 ```
 
-Note: to enable icons you also need to copy over the `_data` folder.
+For a fully custom page like Garage, use a `.html` file with `layout: default` and list any page-only CSS and JS under `extra_css` and `extra_js` (see `_projects/garage.html`).
 
-## Config
+## Adding a job or role
 
-Your `_config.yml` could for example look like this:
+Create `_experience/<name>.md` with `company`, `role`, `type`, `dates`, `skills`, an `order` number (1 = top) and a `group`: `work` (Experience page and home page), `team` (Experience page, "Design team") or `leadership` (Leadership page). The body is Markdown.
 
-```yaml
-title: "Blog Title"
-author: "Blog Author"
-description: "My personal blog about ... something"
-permalink: /:title/
-lang: "en"
-excerpt_separator: "\n\n\n"
-date_format: "%B %d, %Y"
+## Photos and video
 
-# Layout
+- Keep originals out of the repo. `planning/` is git-ignored and excluded from the build, so it's a safe place for raw files.
+- Photos: about 1200 px on the long edge, JPEG.
+- Video: short, muted H.264 MP4, ideally under 2 MB. GitHub rejects files over 100 MB.
+- iPhone video is usually HDR and looks washed out on the web unless it's tone-mapped to SDR.
 
-show_excerpts: true        # show article excerpts on the home page
-show_frame: true           # adds a gray frame to the site
-show_sidebar: false        # show a sidebar instead of the usual header
-
-# Menu
-
-navigation:                # accepts {file, title, url, icon, sidebaricon}
-  - {file: "index.html"}
-  - {file: "README.md"}
-
-external:                  # shows a footer with social links - for available icons see fontawesome.com/icons
-  - {title: Mail, icon: envelope, url: "mailto:niklasbuschmann@users.noreply.github.com"}
-  - {title: Github, icon: github, url: "https://github.com/niklasbuschmann/contrast"}
-  - {title: Subscribe, icon: rss, url: "/feed.xml"}
-
-comments:
-#  disqus_shortname: ""    # see https://disqus.com/
-#  isso_domain: ""         # see https://posativ.org/isso/
-
-plugins:
- - jekyll-feed
-
+```sh
+ffmpeg -i photo.jpeg -vf scale=1200:-2 -q:v 3 photo.jpg
+ffmpeg -i clip.mov -vf scale=720:-2 -an -c:v libx264 -crf 26 -movflags +faststart clip.mp4
 ```
 
-## MathJax
+## Previewing locally
 
-Contrast comes preinstalled with a leightweight alternative to MathJax called [KaTeX](https://katex.org/). To display equations in a post simply set `mathjax: true` in the article's front matter.
+Needs Ruby (on Windows, WSL is the easiest route). Then:
 
-## License
+```sh
+bundle install
+bundle exec jekyll serve
+```
 
-[public domain](http://unlicense.org/)
-
-## Screenshots
-
-![screenshot](https://user-images.githubusercontent.com/4943215/109431850-cd711780-7a08-11eb-8601-2763f2ee6bb4.png)
-
-![screenshot](https://user-images.githubusercontent.com/4943215/109431832-b6cac080-7a08-11eb-9c5e-a058680c23a1.png)
-
-![screenshot](https://user-images.githubusercontent.com/4943215/73125194-5f0b8b80-3fa4-11ea-805c-8387187503ad.png)
+and open http://localhost:4000. The `Gemfile` pins the same Jekyll version GitHub Pages uses.

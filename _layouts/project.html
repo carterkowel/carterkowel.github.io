@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<article class="wrap project">
+  <p class="crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
+  <header class="project-head">
+    <div>
+      <h1 class="page-title">{{ page.title }}</h1>
+      <p class="lede">{{ page.summary }}</p>
+    </div>
+    {%- if page.facts %}
+    <dl class="titleblock">
+      {%- for f in page.facts %}
+      <div><dt>{{ f.label }}</dt><dd>{{ f.value | markdownify | remove: "<p>" | remove: "</p>" | strip }}</dd></div>
+      {%- endfor %}
+    </dl>
+    {%- endif %}
+  </header>
+  {%- if page.image %}
+  <figure class="project-hero">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">
+  </figure>
+  {%- endif %}
+  <div class="prose">
+    {{ content }}
+  </div>
+  <p class="back"><a href="{{ '/projects/' | relative_url }}">All projects</a></p>
+</article>

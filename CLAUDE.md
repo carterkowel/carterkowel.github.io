@@ -1,0 +1,62 @@
+# CLAUDE.md
+
+Carter Kowel's personal site. See README.md for where content lives and how to add projects.
+
+## Stack
+
+- Jekyll, built by **GitHub Pages' classic builder** from `master` (Jekyll 3.10, Liquid 4, kramdown GFM). Only GitHub Pages' whitelisted plugins work; none are enabled in `_config.yml`. Avoid Jekyll 4-only features (e.g. collection `sort_by`).
+- **Plain CSS, no Sass.** No build step, no npm, no frameworks. Vanilla JS only.
+- Collections: `_projects` (output, `/projects/:name/`) and `_experience` (no output; rendered into `/experience/` and `/leadership/` via `_includes/role.html`).
+- `planning/` holds raw photos, video and design notes. It is git-ignored and in `exclude`. Never link to it from the site.
+- Work on a branch and merge to `master` only when Carter is happy. `master` is live.
+
+## Design rules
+
+Carter chose the **Spotlight** style (option 6 of the eight in `planning/styles/`, kept for reference). Keep it restrained and specific. It should not look like a template or AI-generated.
+
+- Tokens are in `:root` in `assets/css/site.css`. Light: page `--paper #F4F5F7`, surfaces `--sheet #FFF`, ink `#14181D`, copper accent `#C8823C` (`--accent-ink #9A5B1E` when copper is text). Dark soldermask panels (`--panel #121518`) hold the home-page project spotlight and the Garage instrument visuals. Scope channel colours `--ch1..4` are yellow, cyan, magenta and blue, and in the Garage visuals LED current is always ch4. `assets/css/garage.css` relies on these token names, so keep them.
+- Dark mode: every colour token is redefined under `@media (prefers-color-scheme: dark)` guarded by `:root:not([data-theme="light"])`, and again under `:root[data-theme="dark"]`. The header toggle sets `data-theme` and stores it in `localStorage`.
+- Type: Overpass for text (headings 800, tight tracking), Overpass Mono for small labels (dates, tags, counters).
+- Home page: intro with photo and chips, then a **project spotlight carousel** of the 6 newest projects (by `date`; uses each project's `card`, `thumb`, `detail` and optional `short`). Auto-advance runs on a CSS progress bar, pauses on hover and focus, and is off under `prefers-reduced-motion`. No project is featured above the others. `card_fit: contain` shows the whole card on the panel instead of cropping it to 4:3 (Garage's tall photo, Jumbleberry's wide card); `thumb_bg` letterboxes a non-4:3 thumbnail in that colour.
+- Projects page is split into **Hardware** and **Software** sections by each project's `section` key. `areas` is a short fixed list shown as copper-dot labels: PCB design, Electronics, Mechanical, Firmware, Software, Vibe coded. Use "Vibe coded", not "AI-assisted": Carter wants to be upfront about it. Tools go in `tags`. Add filter chips over `areas` only once there are about 12 projects.
+- Labels: `interactive: true` means the demo runs on this site (Garage). `demo: <url>` means a live demo elsewhere: it shows a "Live demo" label and a "Try it" link in the carousel.
+- Experience on the home page is a chronological timeline sorted by each role's `start` (YYYY-MM). Every role has a `logo` key pointing at `assets/img/logos/tile-<logo>.png` (rounded tiles that work in both themes). Source logos and one-colour variants are in `planning/styles/img/logos*`.
+- Links get a neutral grey underline, with copper only on hover. Never underline in the accent (Carter says it reads as spell-check marks).
+- The Garage thumbnail is the lit photo (`assets/img/garage/card.jpg`, `thumb.jpg`, from IMG_3241). Don't use the night shot (IMG_3234): its bottom LED is too bright.
+- Avoid gradients, glassmorphism, emoji, icon-plus-blurb card grids and stock illustrations.
+- Copy is first person and plain, with no marketing language. Keep Carter's facts and wording. Fix typos, but don't invent details (dates, locations, numbers).
+- Must hold: works at 390px width with no horizontal scroll, `prefers-reduced-motion` honoured (no autoplay or animated flows), visible focus styles, alt text on content images.
+
+## Building locally
+
+Ruby lives in WSL (user-level, via micromamba in `~/jekyll-env`; gems in `~/jekyll-gems`). Build with the same gems GitHub Pages uses:
+
+```sh
+wsl -d Ubuntu -- bash -lc 'export PATH=~/jekyll-env/bin:$PATH; cd "<repo path under /mnt/c>"; bundle exec jekyll serve -d ~/site-out --force_polling'
+```
+
+Build output goes outside the repo because the repo sits in a synced folder.
+
+## Garage page (`_projects/garage.html`)
+
+- The interactive bench in `assets/js/garage.js` was ported from `planning/garage-mockup.html` and now matches the built board. **Real values:** VREF 2.5 V (10k/10k divider), R18 200 kΩ, R14 1 MΩ, 10 kΩ comparator pull-up, RG 49.9 kΩ series gate resistor, C1 10 µF and R4 100 kΩ in parallel from gate to GND, 200 Ω LED resistors, ~15 mA per string, 8 parallel strings per tier (120 mA), 3 tiers on a 500 mA USB budget. The gate charges toward ~3.1 V (τ ≈ 0.37 s) and discharges with τ ≈ 0.33 s; it never reaches 5 V. There is **no D1 and no R16** on the final board, so the fade is a plain RC on both edges (never "asymmetric", "snap dark" or "cut off fast"). **Illustrative:** FSR curve (4.8 MΩ·g / F), car weights, sensor noise and the gate-to-LED-current curve. Pip's mass puts it exactly on the 2.5 V no-hysteresis threshold; if VREF or R18 change, retune it.
+- Don't frame the design as "no microcontroller". The Bring-up, silkscreen, fabrication, gallery and "What I'd do next" sections were removed at Carter's request.
+- The "How a tier lights up" demo must fit in one laptop viewport at 100% zoom (about 620 px tall at 1366×768): schematic and scope on the left; tier view, car buttons and hysteresis toggle on one row, status text and only the active step on the right. Below 60em it stacks.
+- The real build has **red** LEDs, black housings and steel-coloured standoffs. The visuals match that rather than the mockup's warm-white LEDs.
+- Never use the part number "ECB-0109A-1"; it belongs to a different project.
+- Red LEDs, Vf ≈ 2 V (that's what makes 15 mA through 200 Ω from 5 V). USB-C plugs into the bottom tier.
+- The back of each board has "DRINK HERE" coaster art (it shows in IMG_3240/3241). Carter isn't sure it's professional enough, so keep it out of photos and copy unless he asks.
+- If Altium schematic images are added, fix the schematic to match the rework first (flipped MOSFET footprint, moved resistors).
+- Ideas not built yet: SolidWorks model via `<model-viewer>` (needs a GLB export), Gerbers via tracespace `pcb-stackup`, before/after rework photos.
+- Requested next: a PCB render linked to the schematic, so hovering a part in the animated schematic highlights it on the board (and vice versa). Needs Carter's Altium render(s) and a pick-and-place file for part positions.
+
+## Jumbleberry Fields (`_projects/jumbleberry-fields.md`)
+
+- The project is its own GitHub Pages site (repo `carterkowel/webkinz`) that owns the `/webkinz/` path on this domain. Never create a `/webkinz/` folder or page here. Link to it, and load `card.png` from the live site rather than copying files in.
+- Always label it an unofficial fan project, not affiliated with or endorsed by Webkinz or Ganz. No Webkinz artwork, logos or screenshots (`card.png` is original art).
+- Bramble Dice (Carter's own game) is embedded on the project page: the `<bramble-dice>` web component, with `jbf-engine.js`, `leaderboard-config.js` and `bramble-dice.js` loaded in that order from the live site via `extra_js`, plus a small script that passes this site's `data-theme` to its `theme` attribute. Don't copy the scripts in. The helper (live camera, QR) stays a link.
+- The leaderboard's Firebase key only allows `carterkowel.github.io`, so it won't load on a local preview, and a custom domain here would need adding there.
+
+## Planned projects
+
+Door unlocker and desk buddy are coming. Add them as `_projects/*.md` (see README) once Carter provides the details.

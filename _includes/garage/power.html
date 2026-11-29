@@ -1,0 +1,79 @@
+<div class="power" id="power">
+  <svg viewBox="0 0 400 270" role="img" aria-labelledby="pw-desc">
+    <desc id="pw-desc">Three stacked tiers. Current from the USB-C input rises through the 5 V standoffs to each lit tier and returns down the ground standoffs.</desc>
+    <defs>
+      <linearGradient id="pw-steel" x1="0" x2="1">
+        <stop offset="0" stop-color="#5E666F"/><stop offset=".4" stop-color="#E3E8EC"/><stop offset="1" stop-color="#6B737C"/>
+      </linearGradient>
+      <radialGradient id="pw-glow">
+        <stop offset="0" stop-color="#FFE3DE" stop-opacity=".95"/>
+        <stop offset=".35" stop-color="#FF5A47" stop-opacity=".5"/>
+        <stop offset="1" stop-color="#E0221B" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <g font-family="Archivo, system-ui, sans-serif" font-size="11" fill="#AEBBC6">
+      <text x="96" y="24" text-anchor="middle">5 V</text>
+      <text x="304" y="24" text-anchor="middle">GND</text>
+      <text x="59" y="244" text-anchor="middle">USB-C</text>
+    </g>
+
+    <!-- standoffs -->
+    <g fill="url(#pw-steel)">
+      <rect x="92" y="34" width="8" height="14"/><rect x="300" y="34" width="8" height="14"/>
+      <rect x="92" y="60" width="8" height="68"/><rect x="300" y="60" width="8" height="68"/>
+      <rect x="92" y="140" width="8" height="68"/><rect x="300" y="140" width="8" height="68"/>
+    </g>
+
+    <!-- tiers: index 0 is the bottom tier -->
+    <g class="pw-tier" id="pw-t2" data-y="48">
+      <g transform="translate(200 48)"><g class="pw-car"><path fill="#6A63D8" d="M-32,-6 L-32,-25 Q-32,-28 -29,-28 L8,-28 Q11,-28 13,-25 L20,-17 L30,-16 Q33,-15.5 33,-12 L33,-6 Q33,-4 31,-4 L-30,-4 Q-32,-4 -32,-6 Z"/><circle cx="-21" cy="-4.5" r="5.5" fill="#15191C"/><circle cx="21" cy="-4.5" r="5.5" fill="#15191C"/></g></g>
+      <rect class="pw-board" x="70" y="48" width="260" height="12" rx="3"/>
+      <path class="pw-flow" d="M96 54 H304"/>
+      <rect class="pw-hit" x="60" y="10" width="280" height="56" data-tier="2"/>
+    </g>
+    <g class="pw-tier" id="pw-t1" data-y="128">
+      <g transform="translate(200 128)"><g class="pw-car"><path fill="#E2552E" d="M-30,-5 L-29,-11 Q-25,-14 -15,-15 L-7,-21 Q-2,-24 7,-23 L17,-17 Q26,-16 30,-12 L31,-6 Q31,-4 29,-4 L-28,-4 Q-30,-4 -30,-5 Z"/><circle cx="-18" cy="-4" r="5" fill="#15191C"/><circle cx="19" cy="-4" r="5" fill="#15191C"/></g></g>
+      <rect class="pw-board" x="70" y="128" width="260" height="12" rx="3"/>
+      <path class="pw-flow" d="M96 134 H304"/>
+      <rect class="pw-hit" x="60" y="90" width="280" height="56" data-tier="1"/>
+    </g>
+    <g class="pw-tier" id="pw-t0" data-y="208">
+      <g transform="translate(200 208)"><g class="pw-car"><path fill="#2FB79B" d="M-22,-5 Q-23.5,-12.5 -16.5,-14.5 L-10.5,-21.5 Q-7.5,-24.5 0,-24.5 L8,-24.5 Q14.5,-24 17.5,-17.5 L21.5,-14.5 Q24,-12.5 23,-6 Q23,-4 21,-4 L-20,-4 Q-22,-4 -22,-5 Z"/><circle cx="-13.5" cy="-4" r="4.5" fill="#15191C"/><circle cx="14" cy="-4" r="4.5" fill="#15191C"/></g></g>
+      <rect class="pw-board" x="70" y="208" width="260" height="12" rx="3"/>
+      <path class="pw-flow" d="M96 214 H304"/>
+      <rect class="pw-hit" x="60" y="170" width="280" height="56" data-tier="0"/>
+    </g>
+
+    <!-- USB-C input -->
+    <rect x="46" y="209" width="24" height="10" rx="4" fill="#2A333B" stroke="#7D8A95"/>
+
+    <!-- current along the standoffs (drawn in the direction current flows) -->
+    <path class="pw-flow" id="pw-feed" d="M70 214 H96"/>
+    <path class="pw-flow" id="pw-up1" d="M96 208 V140"/>
+    <path class="pw-flow" id="pw-up2" d="M96 128 V60"/>
+    <path class="pw-flow" id="pw-dn2" d="M304 60 V128"/>
+    <path class="pw-flow" id="pw-dn1" d="M304 140 V208"/>
+
+    <g font-family="Archivo, system-ui, sans-serif" font-size="11" font-weight="600" fill="#9DB8FF">
+      <text id="pw-l2" x="86" y="98" text-anchor="end"></text>
+      <text id="pw-l1" x="86" y="178" text-anchor="end"></text>
+      <text id="pw-r2" x="314" y="98"></text>
+      <text id="pw-r1" x="314" y="178"></text>
+    </g>
+  </svg>
+
+  <div class="pw-controls" role="group" aria-label="Park a car on a tier">
+    <button type="button" data-tier="2" aria-pressed="false">Top</button>
+    <button type="button" data-tier="1" aria-pressed="false">Middle</button>
+    <button type="button" data-tier="0" aria-pressed="false">Bottom</button>
+  </div>
+
+  <div class="pw-meter">
+    <div class="pw-bar" role="meter" aria-label="LED current drawn from USB" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" aria-valuetext="0 mA of 500 mA">
+      <span class="pw-fill" id="pw-fill"></span>
+      <span class="pw-tick" style="left:24%"></span><span class="pw-tick" style="left:48%"></span><span class="pw-tick" style="left:72%"></span>
+    </div>
+    <p class="pw-read"><b id="pw-total">0 mA</b> of the 500 mA USB budget</p>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+/* Transit Wrapped project page. Loaded only on /projects/transit-wrapped/ (see extra_css). */
+
+/* Let figures run wider than the text measure; text keeps its measure. */
+.project .prose { max-width: none; }
+.project .prose > :is(p, ul, ol, h2, h3) { max-width: var(--measure); }
+.project .prose img { border: 0; }
+
+/* opening: text beside a phone-width video, stacked on narrow screens */
+.tw-open {
+  display: grid; grid-template-columns: minmax(0, var(--measure)) 300px;
+  gap: 1.5rem clamp(2rem, 5vw, 4rem); align-items: start; margin-bottom: 2.5rem;
+}
+.tw-open-text > * + * { margin-top: .9rem; }
+.tw-open-text > h2 { margin-top: 1.75rem; }
+.tw-open-text > :first-child { margin-top: 0; }
+.tw-open-text p { font-size: 1.125rem; }
+.tw-phone { margin: 0; }
+.tw-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 540 / 960;
+  border-radius: 22px; background: #0F1115; box-shadow: 0 0 0 1px var(--rule);
+}
+.tw-video:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.tw-phone figcaption, .tw-cap {
+  margin-top: .5rem; font-size: .875rem; line-height: 1.45; color: var(--ink-2);
+}
+
+/* "Get your Wrapped": solid copper with dark text (5.7:1 in both themes) */
+.tw-open-text > .tw-cta { margin-top: 1.5rem; }
+.tw-btn {
+  display: inline-block; padding: .75rem 1.4rem; border-radius: 8px;
+  background: var(--accent); color: #14181D;
+  font-weight: 750; font-size: 1.0625rem; line-height: 1.2; text-decoration: none;
+}
+.tw-btn:hover { background: var(--accent-ink); color: var(--sheet); }
+.tw-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 52em) {
+  .tw-open { grid-template-columns: minmax(0, 1fr); }
+  .tw-phone { width: min(300px, 100%); }
+}
+
+/* single slides (no captions): four across, two across on phones */
+.tw-slides {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 1rem; margin: 1.25rem 0 .5rem; max-width: 60rem;
+}
+.tw-slides a { display: block; }
+.tw-slides img { width: 100%; height: auto; border-radius: 12px; }
+@media (max-width: 40em) {
+  .tw-slides { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; }
+}
+
+/* wide strip: full width on desktop, scrolls sideways inside its own frame on phones */
+.tw-strip { margin: 1rem 0 2rem; max-width: 60rem; }
+.tw-strip a { display: block; }
+.tw-strip img { width: 100%; height: auto; border-radius: 10px; }
+@media (max-width: 40em) {
+  .tw-strip { overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: .5rem; }
+  .tw-strip a { width: 46rem; }
+}
+
+/* fare check: two screenshots at matching heights, stacked on phones */
+.tw-pair {
+  display: grid; grid-template-columns: minmax(0, 1.007fr) minmax(0, 1.126fr);
+  gap: 1rem; align-items: start; margin-top: 1.25rem; max-width: 60rem;
+}
+.tw-pair a { display: block; }
+.tw-pair img { width: 100%; height: auto; border-radius: 10px; }
+.tw-cap { max-width: var(--measure); margin-bottom: 1.5rem; }
+@media (max-width: 40em) { .tw-pair { grid-template-columns: minmax(0, 1fr); } }

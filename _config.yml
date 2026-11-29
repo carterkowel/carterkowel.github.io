@@ -1,34 +1,42 @@
 title: "Carter Kowel"
 author: "Carter Kowel"
-description: "UBC Engineering Physics Grad"
+description: "Engineer working across firmware, electronics and software. UBC Engineering Physics, 2024."
+url: "https://carterkowel.github.io"
+baseurl: ""
 permalink: /:title/
 lang: "en"
-excerpt_separator: "\n\n\n"
-date_format: "%B %d, %Y"
 
-# Layout
+email: "kowelcarter@gmail.com"
+github: "https://github.com/carterkowel"
+linkedin: "https://www.linkedin.com/in/carter-kowel-60bb3b1a2/"
 
-show_excerpts: true        # show article excerpts on the home page
-show_frame: true           # adds a gray frame to the site
-show_sidebar: false        # show a sidebar instead of the usual header
-minimal: true             # use a dark header
+# Top navigation
+navigation:
+  - {title: "Projects", url: "/projects/"}
+  - {title: "Experience", url: "/experience/"}
+  - {title: "Education", url: "/education/"}
+  - {title: "Leadership", url: "/leadership/"}
 
-# Menu
+collections:
+  projects:            # one file per project in _projects/, each gets a page
+    output: true
+    permalink: /projects/:name/
+  experience:          # one file per role in _experience/, listed on /experience/ and /leadership/
+    output: false
 
-navigation:                # accepts {file, title, url, icon, sidebaricon}
-  - {title: "Education", file: "education.md"}
-  - {title: "Technical Experience", file: "experience.md"}
-  - {title: "Personal Projects", file: "projects.md"}
-  - {title: "Leadership", file: "leadership.md"}
+defaults:
+  - scope: {path: "", type: "projects"}
+    values: {layout: "project"}
+  - scope: {path: "", type: "pages"}
+    values: {layout: "page"}
 
-external:                  # shows a footer with social links - for available icons see fontawesome.com/icons
-  - {title: Mail, icon: envelope, url: "mailto:kowelcarter@gmail.com"}
-  - {title: Github, icon: github, url: "https://github.com/carterkowel"}
-  - {title: Subscribe, icon: linkedin, url: "https://www.linkedin.com/in/carter-kowel-60bb3b1a2/"}
+markdown: kramdown
 
-comments:
-#  disqus_shortname: ""    # see https://disqus.com/
-#  isso_domain: ""         # see https://posativ.org/isso/
-
-plugins:
- - jekyll-feed
+exclude:
+  - planning
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
