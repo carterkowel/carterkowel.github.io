@@ -1,9 +1,0 @@
----
-title: Leadership
-intro: "TAing and tutoring helped me reflect on and build my ability to lead. Working on teams in and out of engineering taught me the value of leadership, and it's a skill I keep working on."
-wide: true
----
-{%- assign roles = site.experience | where: "group", "leadership" | sort: "order" %}
-{%- for r in roles %}
-{% include role.html role=r %}
-{%- endfor %}

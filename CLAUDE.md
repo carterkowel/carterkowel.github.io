@@ -6,7 +6,7 @@ Carter Kowel's personal site. See README.md for where content lives and how to a
 
 - Jekyll, built by **GitHub Pages' classic builder** from `master` (Jekyll 3.10, Liquid 4, kramdown GFM). Only GitHub Pages' whitelisted plugins work; none are enabled in `_config.yml`. Avoid Jekyll 4-only features (e.g. collection `sort_by`).
 - **Plain CSS, no Sass.** No build step, no npm, no frameworks. Vanilla JS only.
-- Collections: `_projects` (output, `/projects/:name/`) and `_experience` (no output; rendered into `/experience/` and `/leadership/` via `_includes/role.html`).
+- Collections: `_projects` (output, `/projects/:name/`) and `_experience` (no output; rendered into `/experience/` (`group: work`) and the "Leadership and teams" section of `/education/` (`group: leadership` or `team`, e.g. UBC Solar) via `_includes/role.html`. There is no separate Leadership page).
 - `planning/` holds raw photos, video and design notes. It is git-ignored and in `exclude`. Never link to it from the site.
 - Work on a branch and merge to `master` only when Carter is happy. `master` is live.
 
@@ -53,7 +53,7 @@ Build output goes outside the repo because the repo sits in a synced folder.
 ## Jumbleberry Fields (`_projects/jumbleberry-fields.md`)
 
 - The project is its own GitHub Pages site (repo `carterkowel/webkinz`) that owns the `/webkinz/` path on this domain. Never create a `/webkinz/` folder or page here. Link to it, and load `card.png` from the live site rather than copying files in.
-- Always label it an unofficial fan project, not affiliated with or endorsed by Webkinz or Ganz. No Webkinz artwork, logos or screenshots (`card.png` is original art).
+- Always label it an unofficial fan project, not affiliated with or endorsed by Webkinz or Ganz. No Webkinz artwork or logos, and no screenshots of the game except the helper demo clip (`assets/video/jbf-helper.mp4` and its poster), which Carter approved to show the helper working on a real game. `card.png` is original art.
 - Bramble Dice (Carter's own game) is embedded on the project page: the `<bramble-dice>` web component, with `jbf-engine.js`, `leaderboard-config.js` and `bramble-dice.js` loaded in that order from the live site via `extra_js`, plus a small script that passes this site's `data-theme` to its `theme` attribute. Don't copy the scripts in. The helper (live camera, QR) stays a link.
 - The leaderboard's Firebase key only allows `carterkowel.github.io`, so it won't load on a local preview, and a custom domain here would need adding there.
 

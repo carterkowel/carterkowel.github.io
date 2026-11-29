@@ -1,0 +1,67 @@
+/* Jumbleberry Fields project page. Loaded only on /projects/jumbleberry-fields/ (see extra_css). */
+
+.jbf-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* chart colours: perfect play, real players, simulated strategies */
+:root { --jbf-perfect: #6250D6; --jbf-real: #EB6834; --jbf-sim: #BDBBB3; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --jbf-perfect: #9085E9; --jbf-real: #D95926; --jbf-sim: #5B5968; }
+}
+:root[data-theme="dark"] { --jbf-perfect: #9085E9; --jbf-real: #D95926; --jbf-sim: #5B5968; }
+
+/* stat cards: 4 across, 2x2 on phones */
+.prose > .jbf-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-top: 1.5rem; }
+.jbf-stats > div { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: .85rem .9rem .9rem; }
+.jbf-stats b { display: block; font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 800; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.jbf-stats span { display: block; margin-top: .45rem; font-size: .8125rem; line-height: 1.4; color: var(--ink-2); }
+.prose > .jbf-note { margin-top: .75rem; font-size: .9375rem; color: var(--ink-2); }
+@media (max-width: 40em) { .prose > .jbf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* helper clip */
+.prose > .jbf-clip { margin: 1.5rem 0 0; }
+.jbf-video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 700; border-radius: 12px; background: #000; }
+.jbf-clip figcaption, .jbf-chart figcaption, .jbf-cheat figcaption { margin-top: .6rem; font-size: .875rem; line-height: 1.5; color: var(--ink-2); }
+
+/* strategy bar chart: label | track, scaled to 140, with a line at 121 */
+.prose > .jbf-chart { margin: 1.25rem 0 0; }
+.jbf-chart { --pos: calc(121 / 140 * 100%); }
+.jbf-legend { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: 0 0 .75rem; font-size: .8125rem; color: var(--ink-2); }
+.jbf-legend span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; margin-right: .4rem; border-radius: 2px; vertical-align: -.05em; background: var(--c); }
+.is-perfect { --c: var(--jbf-perfect); }
+.is-real { --c: var(--jbf-real); }
+.is-sim { --c: var(--jbf-sim); }
+.jbf-bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: .9rem; }
+.jbf-bars li { display: contents; }
+.prose .jbf-bars { padding-left: 0; }
+.prose .jbf-bars li + li { margin-top: 0; }
+.jbf-lbl { align-self: center; padding: .3rem 0; font-size: .875rem; line-height: 1.3; text-align: right; }
+.jbf-track {
+  position: relative; display: flex; align-items: center; min-height: 2rem;
+  background: linear-gradient(var(--ink-2), var(--ink-2)) no-repeat;
+  background-size: 1px 100%; background-position: var(--pos) 0;
+}
+.jbf-bar { flex: none; width: calc(var(--v) / 140 * 100%); height: 1.1rem; border-radius: 0 3px 3px 0; background: var(--c); }
+.jbf-val { margin-left: .25rem; padding: 0 .2rem; background: var(--paper); font-family: var(--mono); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.jbf-axis .jbf-track { min-height: 1.5rem; }
+.jbf-mark-lbl {
+  position: absolute; right: calc(100% - var(--pos)); top: 0; padding: 0 .4rem;
+  white-space: nowrap; font-family: var(--mono); font-size: .6875rem; line-height: 1.1rem;
+  color: var(--ink-2); background: var(--paper);
+}
+
+/* phones: each label sits above its bar */
+@media (max-width: 40em) {
+  .jbf-bars, .jbf-bars li { display: block; }
+  /* the 121 line runs through the label rows too, so it stays continuous */
+  .jbf-bars li { background: linear-gradient(var(--ink-2), var(--ink-2)) no-repeat; background-size: 1px 100%; background-position: var(--pos) 0; }
+  .jbf-track { background: none; }
+  .jbf-lbl { display: block; text-align: left; padding: .45rem 0 .15rem; font-size: .8125rem; }
+  .jbf-axis .jbf-lbl { display: none; }
+  .jbf-track { min-height: 1.3rem; }
+}
+
+/* cheat sheet thumbnail, links to the full page */
+.prose > .jbf-cheat { margin: 1rem 0 0; }
+.jbf-cheat a { display: block; }
+.jbf-cheat img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); }
+.jbf-cheat a:hover img { border-color: var(--accent); }
