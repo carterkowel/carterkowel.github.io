@@ -1,0 +1,8 @@
+{%- comment -%} One part's outline shapes for the board render (see _data/garage_pcb.yml). {%- endcomment -%}
+{%- for s in include.p.shapes -%}
+  {%- assign a = s | split: " " -%}
+  {%- if a[0] == "c" -%}<circle cx="{{ a[1] }}" cy="{{ a[2] }}" r="{{ a[3] }}"/>
+  {%- elsif a[0] == "r" -%}<rect x="{{ a[1] }}" y="{{ a[2] }}" width="{{ a[3] }}" height="{{ a[4] }}" rx="6"/>
+  {%- else -%}<path d="{{ s | remove_first: 'p ' }}"/>
+  {%- endif -%}
+{%- endfor -%}

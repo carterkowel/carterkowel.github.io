@@ -21,6 +21,7 @@ if (video && reduce) {
 }
 
 initBench();
+initBoard();
 initPower();
 
 /* ======================================================================
@@ -452,6 +453,44 @@ function initBench() {
 /* ======================================================================
    Power budget: three tiers on a shared USB supply, 8 strings × 15 mA each.
    ====================================================================== */
+/* ======================================================================
+   Board: point at (or tap) a part in the list or on the render to dim the
+   rest of the board and outline it. A click pins it; clicking again unpins.
+   ====================================================================== */
+function initBoard() {
+  const root = document.querySelector(".pcb");
+  if (!root) return;
+  const btns = [...root.querySelectorAll(".pcb-parts button")];
+  const shown = (k) => root.querySelectorAll(".pcb-hole, .pcb-hit").forEach(g => g.classList.toggle("on", g.dataset.part === k));
+  let pinned = null, hover = null;
+  function render() {
+    const k = hover || pinned;
+    shown(k);
+    root.classList.toggle("has-on", !!k);
+    btns.forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.part === pinned));
+      b.classList.toggle("hot", b.dataset.part === k);
+    });
+  }
+  const pin = (k) => { pinned = pinned === k ? null : k; render(); };
+  const enter = (k) => { hover = k; render(); };
+  const leave = () => { hover = null; render(); };
+  btns.forEach(b => {
+    const k = b.dataset.part;
+    b.addEventListener("click", () => pin(k));
+    b.addEventListener("mouseenter", () => enter(k));
+    b.addEventListener("mouseleave", leave);
+    b.addEventListener("focus", () => enter(k));
+    b.addEventListener("blur", leave);
+  });
+  root.querySelectorAll(".pcb-hit").forEach(g => {
+    const k = g.dataset.part;
+    g.addEventListener("click", () => pin(k));
+    g.addEventListener("mouseenter", () => enter(k));
+    g.addEventListener("mouseleave", leave);
+  });
+}
+
 function initPower() {
   const root = $("power");
   if (!root) return;

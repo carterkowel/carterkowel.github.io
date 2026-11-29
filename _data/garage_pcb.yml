@@ -1,0 +1,31 @@
+# Key parts highlighted on the Garage board render (assets/img/garage/pcb-render.png, 880x887).
+# Positions were measured from the render's pixels. The board centre is (439.5, 447.5).
+# shapes: "c cx cy r" (circle), "r x y w h" (rectangle) or "p <svg path data>", in render pixels.
+- key: fsr
+  name: Force sensor
+  note: FSR 402, under the car's 3D-printed platform.
+  shapes: ["p M401.5 524.6A86 86 0 1 1 477.5 524.6V843H401.5Z"]
+- key: u1
+  name: Comparator
+  note: U1, an LM393. Decides when a car is there.
+  shapes: ["r 271 460 52 61"]
+- key: rc
+  name: Fade network
+  note: C1 and R4 on the MOSFET gate.
+  shapes: ["r 223 454 28 46"]
+- key: q1
+  name: MOSFET
+  note: Q1 switches the LED ring.
+  shapes: ["r 223 417 28 24"]
+- key: led
+  name: LED ring
+  note: Eight red LEDs, each with a 200 Ω resistor.
+  shapes: ["c 321.3 161 52", "c 557.7 161 52", "c 725 328.3 52", "c 725 564.7 52", "c 557.7 732 52", "c 321.3 732 52", "c 154 564.7 52", "c 154 328.3 52"]
+- key: usb
+  name: USB-C
+  note: 5 V in. Only the bottom tier is plugged in.
+  shapes: ["r 386 0 114 83"]
+- key: mh
+  name: Standoff pads
+  note: MH1–MH4 carry 5 V and ground between tiers.
+  shapes: ["c 175 182.5 33", "c 703 183 33", "c 175.5 710 33", "c 703 710.5 33"]

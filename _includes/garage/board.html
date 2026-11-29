@@ -1,0 +1,41 @@
+{%- comment -%}
+  The board: Altium render with key parts that light up from the list (or by pointing at the
+  board), plus a photo of the bare board. Parts and their outlines are in _data/garage_pcb.yml.
+{%- endcomment -%}
+<div class="pcb">
+  <figure class="pcb-fig">
+    <div class="pcb-stage">
+      <img src="{{ '/assets/img/garage/pcb-render.png' | relative_url }}?v=2" width="880" height="887" loading="lazy"
+           alt="Altium render of one Garage board: the force sensor in the middle, eight LEDs around the edge, USB-C at the top, the comparator circuit on the left and the Hot Wheels logo on the silkscreen">
+      <svg viewBox="0 0 880 887" aria-hidden="true">
+        <mask id="pcb-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="887">
+          <rect width="880" height="887" fill="#fff"/>
+          {%- for p in site.data.garage_pcb %}
+          <g class="pcb-hole" data-part="{{ p.key }}">{% include garage/board-shapes.html p=p %}</g>
+          {%- endfor %}
+        </mask>
+        <circle class="pcb-dim" cx="439.5" cy="447.5" r="436" mask="url(#pcb-mask)"/>
+        {%- for p in site.data.garage_pcb %}
+        <g class="pcb-hit" data-part="{{ p.key }}">{% include garage/board-shapes.html p=p %}</g>
+        {%- endfor %}
+      </svg>
+    </div>
+    <figcaption>One tier, rendered in Altium.</figcaption>
+  </figure>
+
+  <div class="pcb-side">
+    <p class="pcb-hint">Point at a part to find it on the board.</p>
+    <ul class="pcb-parts">
+      {%- for p in site.data.garage_pcb %}
+      <li><button type="button" data-part="{{ p.key }}" aria-pressed="false"><b>{{ p.name }}</b><span>{{ p.note }}</span></button></li>
+      {%- endfor %}
+    </ul>
+    <figure class="pcb-photo">
+      <a href="{{ '/assets/img/garage/pcb-bare.png' | relative_url }}" data-lightbox>
+        <img src="{{ '/assets/img/garage/pcb-bare.png' | relative_url }}" width="552" height="552" loading="lazy"
+             alt="A bare Garage board as it arrived from JLCPCB: black solder mask, white silkscreen and empty pads">
+      </a>
+      <figcaption>The real board from JLCPCB, before assembly.</figcaption>
+    </figure>
+  </div>
+</div>

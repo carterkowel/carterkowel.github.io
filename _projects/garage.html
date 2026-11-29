@@ -41,12 +41,12 @@ detail: "Three 100 mm PCBs stacked on standoffs that double as the power bus. Ea
       <div class="prose">
         <h2 id="idea">The idea</h2>
         <p>Each tier is a round 100 mm PCB. The tiers stack on M3 standoffs, and those standoffs also carry 5 V and ground between the boards, so the structure is the power bus.</p>
-        <p>Under each car spot is an FSR 402 force sensor, and around the edge is a ring of eight LEDs. Set a car down and the LEDs fade on. Lift it and they fade out.</p>
+        <p>The car sits on a 3D-printed platform, and the platform rests on an FSR 402 force sensor. Around the edge is a ring of eight LEDs. Set a car down and the LEDs fade on. Lift it and they fade out.</p>
         <p>One LM393 comparator per tier does the sensing, with hysteresis to stop flicker and an RC network on the MOSFET gate that fades the LEDs on and off. It's powered over USB-C, and the boards were designed in Altium and SolidWorks and fabricated at JLCPCB.</p>
       </div>
-      <figure class="g-photo">
-        <a href="{{ '/assets/img/garage/shelf-unlit.jpg' | relative_url }}" data-lightbox>
-          <img src="{{ '/assets/img/garage/shelf-unlit.jpg' | relative_url }}" width="1200" height="1600" loading="lazy" alt="The three-tier shelf with a car parked on each tier, LEDs off">
+      <figure class="g-photo g-photo--tall">
+        <a href="{{ '/assets/img/garage/shelf-idea.jpg' | relative_url }}" data-lightbox>
+          <img src="{{ '/assets/img/garage/shelf-idea.jpg' | relative_url }}" width="816" height="1599" loading="lazy" alt="The three-tier shelf with a car parked on each tier's platform, LEDs off">
         </a>
       </figure>
     </section>
@@ -58,6 +58,14 @@ detail: "Three 100 mm PCBs stacked on standoffs that double as the power bus. Ea
       </div>
       {% include garage/bench.html %}
 
+    </section>
+
+    <section class="g-section" aria-labelledby="board-h">
+      <div class="g-head">
+        <h2 id="board-h">The board</h2>
+        <p>All three tiers use the same round 10 cm, two-layer board, made by JLCPCB. The sensor sits in the middle, the LED ring runs around the edge and the circuit is grouped on one side.</p>
+      </div>
+      {% include garage/board.html %}
     </section>
 
     <section class="g-section g-split g-split--wide" aria-labelledby="power-h">

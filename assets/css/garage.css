@@ -38,6 +38,7 @@
 .g-split--wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; }
 .g-photo { margin: 0; }
 .g-photo img { border-radius: 4px; }
+.g-photo--tall { justify-self: end; width: 100%; max-width: 17rem; }
 .hint { font-size: .9375rem; color: var(--ink-2); }
 @media (max-width: 52em) {
   .g-split, .g-split--wide { grid-template-columns: 1fr; }
@@ -141,6 +142,45 @@
   .sheet { order: 4; } .scope { order: 5; } .b-steps { order: 6; }
   .scope canvas { height: 170px; }
 }
+
+/* ---------- the board ----------
+   Render on the dark panel; picking a part dims the rest of the board and outlines it. */
+.pcb { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.pcb-fig { margin: 0; }
+.pcb-stage { position: relative; background: var(--panel); border-radius: 6px; padding: clamp(.75rem, 3vw, 1.5rem); box-shadow: 0 0 0 1px var(--panel-edge); }
+.pcb-stage img { display: block; width: 100%; height: auto; }
+.pcb-stage svg { position: absolute; inset: clamp(.75rem, 3vw, 1.5rem); width: calc(100% - 2 * clamp(.75rem, 3vw, 1.5rem)); height: auto; }
+.pcb-fig figcaption, .pcb-photo figcaption { margin-top: .5rem; font-size: .875rem; color: var(--ink-2); }
+
+.pcb-dim { fill: #0A0C0E; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.pcb.has-on .pcb-dim { opacity: .62; }
+.pcb-hole > * { fill: #fff; }
+.pcb-hole.on > * { fill: #000; }
+.pcb-hit > * { fill: transparent; stroke: var(--accent); stroke-width: 4; stroke-opacity: 0; transition: stroke-opacity .2s; }
+.js .pcb-hit { cursor: pointer; }
+.pcb-hit.on > * { stroke-opacity: 1; }
+
+.pcb-hint { display: none; margin-bottom: .6rem; font-size: .9375rem; color: var(--ink-2); }
+.js .pcb-hint { display: block; }
+.pcb-parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.pcb-parts button {
+  display: grid; gap: .1rem; width: 100%; height: 100%; text-align: left; cursor: pointer;
+  font: inherit; color: var(--ink); background: var(--sheet);
+  border: 1.5px solid var(--rule); border-radius: 8px; padding: .5rem .7rem;
+}
+.pcb-parts b { font-size: .9375rem; font-weight: 750; }
+.pcb-parts span { font-size: .8125rem; line-height: 1.4; color: var(--ink-2); }
+.pcb-parts button:hover, .pcb-parts button.hot { border-color: var(--ink); }
+.pcb-parts button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+/* the real board, cut to its outline, on the same dark panel as the render */
+.pcb-photo { margin: .75rem 0 0; }
+.pcb-photo a { display: grid; place-items: center; background: var(--panel); border-radius: 6px; padding: 1rem; box-shadow: 0 0 0 1px var(--panel-edge); }
+.pcb-photo img { display: block; width: min(100%, 15rem); height: auto; }
+@media (prefers-reduced-motion: reduce) { .pcb-dim, .pcb-hit > * { transition: none; } }
+@media (max-width: 52em) {
+  .pcb { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 26em) { .pcb-parts { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- power budget ---------- */
 .power { background: var(--panel); color: var(--panel-ink); border-radius: 6px; padding: 1rem; box-shadow: 0 0 0 1px var(--panel-edge); }
