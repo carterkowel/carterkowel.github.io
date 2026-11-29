@@ -17,6 +17,15 @@ wide: true
   </dl>
 </div>
 
+<h2 class="group-title" id="leadership">Leadership and teams</h2>
+<p class="group-intro">TAing and tutoring helped me reflect on and build my ability to lead. Working on teams in and out of engineering taught me the value of leadership, and it's a skill I keep working on.</p>
+{%- assign lead = site.experience | where: "group", "leadership" %}
+{%- assign teams = site.experience | where: "group", "team" %}
+{%- assign roles = lead | concat: teams | sort: "order" %}
+{%- for r in roles %}
+{% include role.html role=r %}
+{%- endfor %}
+
 <h2 class="group-title">Courses</h2>
 <div class="courses">
   {%- for y in site.data.courses %}

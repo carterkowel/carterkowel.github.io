@@ -4,8 +4,7 @@ link: https://ubcsolar.com/
 role: Electrical and Mechanical Team Member
 dates: Sep 2019 – Mar 2021
 group: team
-published: false
-order: 1
+order: 3
 skills: [Altium, Eagle, SolidWorks]
 logo: ubc-solar
 years: "2019–21"

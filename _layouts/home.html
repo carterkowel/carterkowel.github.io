@@ -3,8 +3,10 @@ layout: default
 ---
 {%- assign projects = site.projects | sort: "date" | reverse %}
 {%- assign spot_n = projects.size | at_most: 6 %}
-{%- assign work = site.experience | where_exp: "r", "r.group != 'leadership'" | sort: "start" %}
-{%- assign leaders = site.experience | where: "group", "leadership" | sort: "order" %}
+{%- assign work = site.experience | where: "group", "work" | sort: "start" %}
+{%- assign lead = site.experience | where: "group", "leadership" %}
+{%- assign teams = site.experience | where: "group", "team" %}
+{%- assign leaders = lead | concat: teams | sort: "order" %}
 <div class="wrap">
   <section class="intro">
     <img class="portrait" src="{{ page.photo | relative_url }}" width="800" height="1000" alt="{{ page.photo_alt }}">
@@ -67,7 +69,7 @@ layout: default
       </ul>
     </div>
     <div>
-      <div class="sh"><h2>Leadership</h2><a href="{{ '/leadership/' | relative_url }}">Details</a></div>
+      <div class="sh"><h2>Leadership and teams</h2><a href="{{ '/education/#leadership' | relative_url }}">Details</a></div>
       <ul class="rows">
         {%- for r in leaders %}
         <li>{% if r.logo %}<img class="tile" src="{{ '/assets/img/logos/tile-' | append: r.logo | append: '.png' | relative_url }}" width="36" height="36" alt="">{% endif %}<span>{{ r.company }}<span class="r">{{ r.role }}</span></span><span class="d mono">{{ r.years }}</span></li>

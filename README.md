@@ -45,7 +45,7 @@ For a fully custom page like Garage, use a `.html` file with `layout: default` a
 
 ## Adding a job or role
 
-Create `_experience/<name>.md` with `company`, `role`, `type`, `dates`, `skills`, an `order` number (1 = top) and a `group`: `work` (Experience page and home page), `team` (Experience page, "Design team") or `leadership` (Leadership page). The body is Markdown.
+Create `_experience/<name>.md` with `company`, `role`, `type`, `dates`, `skills`, an `order` number (1 = top) and a `group`: `work` (Experience page and home timeline), or `leadership` / `team` (the "Leadership and teams" section of the Education page and the home page list). The body is Markdown.
 
 ## Photos and video
 

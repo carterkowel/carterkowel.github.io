@@ -15,13 +15,12 @@ navigation:
   - {title: "Projects", url: "/projects/"}
   - {title: "Experience", url: "/experience/"}
   - {title: "Education", url: "/education/"}
-  - {title: "Leadership", url: "/leadership/"}
 
 collections:
   projects:            # one file per project in _projects/, each gets a page
     output: true
     permalink: /projects/:name/
-  experience:          # one file per role in _experience/, listed on /experience/ and /leadership/
+  experience:          # one file per role in _experience/, listed on /experience/ (work) and /education/ (leadership, team)
     output: false
 
 defaults:
