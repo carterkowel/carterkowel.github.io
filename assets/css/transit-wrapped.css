@@ -59,6 +59,80 @@
   .tw-strip a { width: 46rem; }
 }
 
+/* ---------- usage so far ---------- */
+
+/* Donut colours, one per source: copper (word of mouth), blue (Reddit), magenta (Instagram),
+   grey (other). Checked with the dataviz palette validator in both themes: neighbours (including
+   grey back to copper around the ring) clear the colour-blind and normal-vision floors. Some sit
+   under 3:1 on the page, so the table beside the donut carries every number. */
+:root { --tw-c1: #C8823C; --tw-c2: #284DAA; --tw-c3: #E55ECE; --tw-c4: #6F7984; --tw-bump: rgba(200, 130, 60, .32); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --tw-c2: #355CBA; --tw-c3: #E25BCB; --tw-c4: #6B7580; --tw-bump: rgba(227, 164, 98, .30); }
+}
+:root[data-theme="dark"] { --tw-c2: #355CBA; --tw-c3: #E25BCB; --tw-c4: #6B7580; --tw-bump: rgba(227, 164, 98, .30); }
+.tw-c1 { --c: var(--tw-c1); } .tw-c2 { --c: var(--tw-c2); } .tw-c3 { --c: var(--tw-c3); } .tw-c4 { --c: var(--tw-c4); }
+.tw-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Live counts (see transit-wrapped.js). No count-up: when a refetch brings a higher count, the
+   number gets a copper wash that fades. With reduced motion it just shows, then goes. */
+.tw-num { border-radius: 3px; transition: background-color 1.4s ease-out, box-shadow 1.4s ease-out; }
+.tw-num.is-bumped { background-color: var(--tw-bump); box-shadow: 0 0 0 .14em var(--tw-bump); transition: none; }
+/* "Live" only once the API has answered, so it never shows next to the rounded fallbacks */
+.tw-live-tag {
+  display: none; align-items: center; gap: .45em;
+  font-family: var(--mono); font-size: .6875rem; font-weight: 500; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ink-2); white-space: nowrap;
+}
+.tw-live-tag::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: var(--accent); }
+.tw-has-live .tw-live-tag { display: inline-flex; }
+
+/* stat cards (Jumbleberry's), in two groups: counted by the app, and people */
+.prose > .tw-stats {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem;
+  max-width: 60rem; margin-top: 1rem;
+}
+.tw-group-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0 0 .5rem;
+  font-family: var(--mono); font-size: .75rem; letter-spacing: .02em; color: var(--ink-2);
+}
+.tw-group-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.tw-card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: .85rem .9rem .9rem; }
+.tw-card b { display: inline-block; font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.tw-card span { display: block; margin-top: .45rem; font-size: .8125rem; line-height: 1.4; color: var(--ink-2); }
+.prose > .tw-note { margin-top: .75rem; font-size: .9375rem; color: var(--ink-2); }
+@media (max-width: 40em) { .prose > .tw-stats { grid-template-columns: minmax(0, 1fr); } }
+
+/* how people found it: donut beside its table (the table is the readable version) */
+.prose > .tw-sources {
+  display: grid; grid-template-columns: 12.5rem minmax(0, 25rem); gap: 1rem 3rem; align-items: center;
+  max-width: 60rem; margin: 1rem 0 0;
+}
+.tw-donut { position: relative; width: 12.5rem; }
+.tw-donut svg { display: block; width: 100%; height: auto; }
+.tw-donut circle { fill: none; stroke: var(--c); stroke-width: 26; transition: opacity .15s; }
+.tw-donut-mid { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.tw-donut-mid b { font-size: 2.25rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.tw-donut-mid span { margin-top: .3rem; font-size: .8125rem; line-height: 1.2; color: var(--ink-2); }
+.tw-legend { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.35; }
+.tw-legend tr { transition: opacity .15s; }
+.tw-legend th, .tw-legend td { padding: .5rem 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.tw-legend tr:first-child > * { border-top: 1px solid var(--rule); }
+.tw-legend th { position: relative; padding-left: 1.3rem; text-align: left; font-weight: 500; }
+.tw-legend th::before {
+  content: ""; position: absolute; left: 0; top: .72rem; width: .75rem; height: .75rem; border-radius: 2px; background: var(--c);
+}
+.tw-legend th small { display: block; margin-top: .1rem; font-size: .8125rem; font-weight: 400; color: var(--ink-2); }
+.tw-legend td { padding-left: 1rem; text-align: right; font-family: var(--mono); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prose .tw-sources figcaption { grid-column: 1 / -1; margin: 0; font-size: .875rem; line-height: 1.5; color: var(--ink-2); }
+/* hover a slice or a row: the others step back */
+.tw-sources:has([data-k]:hover) [data-k] { opacity: .3; }
+.tw-sources:has([data-k="1"]:hover) [data-k="1"], .tw-sources:has([data-k="2"]:hover) [data-k="2"],
+.tw-sources:has([data-k="3"]:hover) [data-k="3"], .tw-sources:has([data-k="4"]:hover) [data-k="4"] { opacity: 1; }
+@media (max-width: 40em) {
+  .prose > .tw-sources { grid-template-columns: minmax(0, 1fr); }
+  .tw-donut { width: 11rem; }
+}
+
 /* fare check: two screenshots at matching heights, stacked on phones */
 .tw-pair {
   display: grid; grid-template-columns: minmax(0, 1.007fr) minmax(0, 1.126fr);

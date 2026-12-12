@@ -57,6 +57,13 @@ Build output goes outside the repo because the repo sits in a synced folder.
 - Bramble Dice (Carter's own game) is embedded on the project page: the `<bramble-dice>` web component, with `jbf-engine.js`, `leaderboard-config.js` and `bramble-dice.js` loaded in that order from the live site via `extra_js`, plus a small script that passes this site's `data-theme` to its `theme` attribute. Don't copy the scripts in. The helper (live camera, QR) stays a link.
 - The leaderboard's Firebase key only allows `carterkowel.github.io`, so it won't load on a local preview, and a custom domain here would need adding there.
 
+## Transit Wrapped (`_projects/transit-wrapped.md`)
+
+- "Usage so far" sits right after the opening: stat cards (Jumbleberry's style), then a donut. Carter picked it from three mockups in `planning/transit-wrapped/usage-stats/`.
+- **Live counts:** `assets/js/transit-wrapped.js` reads `GET https://transittracker-production.up.railway.app/api/live-stats` (`{"wrappeds", "trips_analyzed"}`; open CORS, no cache) into every `[data-live]` element, including the title block's "Wrappeds made". The HTML holds rounded fallbacks (`1,250+`, `350,000+`) with a matching `data-floor`, so the page still reads right if the backend is shut down. If you raise a fallback, raise its `data-floor` too. It fetches with `no-store` on load, on `pageshow` (back/forward cache) and on `visibilitychange`. It keeps what's on screen if the request fails, takes over 3 s, or returns anything but a positive whole number at or above the floor and the number shown. Numbers are exact with thousands separators. There is no count-up; a rise gets a brief copper highlight. The "Live" tag only appears once the API has answered.
+- "Wrappeds made" counts Wrappeds, not people (a Compare on one phone makes two). Keep it apart from the people counts (4,000+ checked out the site, 1,000+ got their Wrapped), which are fixed text.
+- "How people found it" holds fixed estimates from Dec 1–12, 2026 analytics. At Carter's request, Word of mouth (66%) is a link texted or typed in (42%) plus searched for it on Google (24%). Other (5%) is QR code business cards (3%) plus Facebook and other (2%). The donut colours (copper, blue, magenta, grey) were checked with the dataviz validator in both themes. Each colour belongs to its source.
+
 ## Planned projects
 
 Door unlocker and desk buddy are coming. Add them as `_projects/*.md` (see README) once Carter provides the details.

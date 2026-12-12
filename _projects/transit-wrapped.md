@@ -11,11 +11,11 @@ card: /assets/img/projects/transit-wrapped.jpg
 # No `image` hero on this page: the example video leads instead.
 extra_css: [/assets/css/transit-wrapped.css]
 extra_js: [/assets/js/transit-wrapped.js]
+# Wrappeds made is live: transit-wrapped.js swaps the rounded fallback for the exact count
+# (any element with data-live). Keep data-floor equal to the fallback's number.
 facts:
   - {label: "Try it", value: "[transitwrapped.ca](https://transitwrapped.ca)"}
-  - {label: "Covers", value: "TransLink, Metro Vancouver"}
-  - {label: "Live since", value: "Nov 11, 2026"}
-  - {label: "Users", value: "TBD"}
+  - {label: "Wrappeds made", value: '<span class="tw-num" data-live="wrappeds" data-floor="1250">1,250+</span>'}
 detail: "Upload your Compass Card history and get a Wrapped-style recap of your year on TransLink: trips, hours on board, top stations, streaks and a rider type. A fare check then goes month by month to show whether a pass or pay-per-tap was cheaper. Nothing you upload is saved."
 short: "Transit Wrapped"
 ---
@@ -44,6 +44,55 @@ short: "Transit Wrapped"
     <figcaption>The built-in example rider. Everyone gets their own.</figcaption>
   </figure>
 </div>
+
+## Usage so far
+
+{% comment %} Wrappeds made and trips analyzed are live (transit-wrapped.js). The HTML keeps rounded
+fallbacks so the page still reads right if the backend is ever shut down. {% endcomment %}
+<div class="tw-stats">
+  <section class="tw-group" aria-label="Counted by the app">
+    <p class="tw-group-head"><span>Counted by the app</span><span class="tw-live-tag">Live</span></p>
+    <div class="tw-group-cards">
+      <div class="tw-card"><b class="tw-num" data-live="wrappeds" data-floor="1250">1,250+</b><span>Wrappeds made</span></div>
+      <div class="tw-card"><b class="tw-num" data-live="trips_analyzed" data-floor="350000">350,000+</b><span>Trips analyzed</span></div>
+    </div>
+  </section>
+  <section class="tw-group" aria-label="People">
+    <p class="tw-group-head"><span>People</span></p>
+    <div class="tw-group-cards">
+      <div class="tw-card"><b>4,000+</b><span>checked out the site</span></div>
+      <div class="tw-card"><b>1,000+</b><span>got their Wrapped</span></div>
+    </div>
+  </section>
+</div>
+<p class="tw-note">A Wrapped is counted every time one is made, so someone who made two counts twice, and a Compare on one phone makes two.</p>
+
+### How people found it
+
+{% comment %} Estimates from site analytics, Dec 1–12, 2026. Word of mouth = a link texted or typed in (42%)
+plus searched for it on Google (24%). Other = QR code business cards (3%) plus Facebook and other (2%).
+Donut slices: pathLength 100, each ends in a 0.4 gap, starting at 12 o'clock. {% endcomment %}
+<figure class="tw-sources">
+  <div class="tw-donut" aria-hidden="true">
+    <svg viewBox="0 0 200 200" width="200" height="200">
+      <g transform="rotate(-90 100 100)">
+        <circle class="tw-c1" data-k="1" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="65.6 34.4" stroke-dashoffset="0"/>
+        <circle class="tw-c2" data-k="2" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="18.6 81.4" stroke-dashoffset="-66"/>
+        <circle class="tw-c3" data-k="3" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="9.6 90.4" stroke-dashoffset="-85"/>
+        <circle class="tw-c4" data-k="4" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="4.6 95.4" stroke-dashoffset="-95"/>
+      </g>
+    </svg>
+    <div class="tw-donut-mid"><b>66%</b><span>word of mouth</span></div>
+  </div>
+  <table class="tw-legend">
+    <caption class="tw-vh">How people who uploaded their history found the site, estimated share</caption>
+    <tr class="tw-c1" data-k="1"><th scope="row">Word of mouth<small>A link texted or typed in, or searched for it on Google</small></th><td>66%</td></tr>
+    <tr class="tw-c2" data-k="2"><th scope="row">Reddit</th><td>19%</td></tr>
+    <tr class="tw-c3" data-k="3"><th scope="row">Instagram</th><td>10%</td></tr>
+    <tr class="tw-c4" data-k="4"><th scope="row">Other<small>QR code business cards 3%, Facebook and other 2%</small></th><td>5%</td></tr>
+  </table>
+  <figcaption>Estimates from my site analytics, Dec 1–12, 2026, for people who uploaded their history.</figcaption>
+</figure>
 
 ## A few favourite slides
 
