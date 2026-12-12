@@ -65,7 +65,6 @@ fallbacks so the page still reads right if the backend is ever shut down. {% end
     </div>
   </section>
 </div>
-<p class="tw-note">A Wrapped is counted every time one is made, so someone who made two counts twice, and a Compare on one phone makes two.</p>
 
 ### How people found it
 
@@ -82,7 +81,12 @@ Donut slices: pathLength 100, each ends in a 0.4 gap, starting at 12 o'clock. {%
         <circle class="tw-c4" data-k="4" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="4.6 95.4" stroke-dashoffset="-95"/>
       </g>
     </svg>
-    <div class="tw-donut-mid"><b>66%</b><span>word of mouth</span></div>
+    <div class="tw-donut-mid">
+      <p data-p="1"><b>66%</b><span>word of mouth</span></p>
+      <p data-p="2"><b>19%</b><span>Reddit</span></p>
+      <p data-p="3"><b>10%</b><span>Instagram</span></p>
+      <p data-p="4"><b>5%</b><span>other</span></p>
+    </div>
   </div>
   <table class="tw-legend">
     <caption class="tw-vh">How people who uploaded their history found the site, estimated share</caption>
@@ -91,6 +95,30 @@ Donut slices: pathLength 100, each ends in a 0.4 gap, starting at 12 o'clock. {%
     <tr class="tw-c3" data-k="3"><th scope="row">Instagram</th><td>10%</td></tr>
     <tr class="tw-c4" data-k="4"><th scope="row">Other<small>QR code business cards 3%, Facebook and other 2%</small></th><td>5%</td></tr>
   </table>
+  {% comment %} A picture for the hovered (or tapped) source, word of mouth otherwise. Word of mouth shows the
+  landing page until there's a screenshot of the share sheet. {% endcomment %}
+  <div class="tw-pv">
+    <div class="tw-pv-item tw-c1" data-p="1">
+      <p class="tw-pv-head">Word of mouth</p>
+      <img src="{{ m }}found-link.jpg" width="640" height="408" loading="lazy" alt="The Transit Wrapped home page: “Your year on TransLink, wrapped.” beside an example 2026 Wrapped card">
+      <p class="tw-pv-cap">Where a shared link lands: transitwrapped.ca</p>
+    </div>
+    <div class="tw-pv-item tw-c2" data-p="2">
+      <p class="tw-pv-head">Reddit</p>
+      <img src="{{ m }}found-reddit.png" width="818" height="359" loading="lazy" alt="My two Reddit posts, “I made a Spotify Wrapped for transit”, on r/UBC (89 votes, 18 comments) and r/simonfraser (55 votes, 8 comments)">
+      <p class="tw-pv-cap">My posts on r/UBC and r/simonfraser</p>
+    </div>
+    <div class="tw-pv-item tw-c3" data-p="3">
+      <p class="tw-pv-head">Instagram</p>
+      <img src="{{ m }}found-instagram.jpg" width="478" height="845" loading="lazy" alt="The example rider's Poster summary card: 334 trips, 120 hours, 161 days and 13 of 55 stations">
+      <p class="tw-pv-cap">A summary card from the share sheet</p>
+    </div>
+    <div class="tw-pv-item tw-c4" data-p="4">
+      <p class="tw-pv-head">Other</p>
+      <img src="{{ m }}found-card.jpg" width="640" height="420" loading="lazy" alt="My Transit Wrapped business card, with a QR code and transitwrapped.ca">
+      <p class="tw-pv-cap">My business card, with a QR code to the site</p>
+    </div>
+  </div>
   <figcaption>Estimates from my site analytics, Dec 1–12, 2026, for people who uploaded their history.</figcaption>
 </figure>
 

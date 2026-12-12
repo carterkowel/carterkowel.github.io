@@ -99,20 +99,20 @@
 .tw-card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: .85rem .9rem .9rem; }
 .tw-card b { display: inline-block; font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
 .tw-card span { display: block; margin-top: .45rem; font-size: .8125rem; line-height: 1.4; color: var(--ink-2); }
-.prose > .tw-note { margin-top: .75rem; font-size: .9375rem; color: var(--ink-2); }
 @media (max-width: 40em) { .prose > .tw-stats { grid-template-columns: minmax(0, 1fr); } }
 
-/* how people found it: donut beside its table (the table is the readable version) */
+/* how people found it: donut, its table (the readable version), then a picture for the source */
 .prose > .tw-sources {
-  display: grid; grid-template-columns: 12.5rem minmax(0, 25rem); gap: 1rem 3rem; align-items: center;
-  max-width: 60rem; margin: 1rem 0 0;
+  display: grid; grid-template-columns: 12.5rem minmax(0, 25rem) 19rem; gap: 1rem 2.5rem; align-items: center;
+  max-width: 66rem; margin: 1rem 0 0;
 }
 .tw-donut { position: relative; width: 12.5rem; }
 .tw-donut svg { display: block; width: 100%; height: auto; }
 .tw-donut circle { fill: none; stroke: var(--c); stroke-width: 26; transition: opacity .15s; }
-.tw-donut-mid { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
-.tw-donut-mid b { font-size: 2.25rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
-.tw-donut-mid span { margin-top: .3rem; font-size: .8125rem; line-height: 1.2; color: var(--ink-2); }
+.tw-donut-mid { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
+.tw-donut-mid > p { grid-area: 1 / 1; margin: 0; }
+.tw-donut-mid b { display: block; font-size: 2.25rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.tw-donut-mid span { display: block; margin-top: .3rem; font-size: .8125rem; line-height: 1.2; color: var(--ink-2); }
 .tw-legend { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.35; }
 .tw-legend tr { transition: opacity .15s; }
 .tw-legend th, .tw-legend td { padding: .5rem 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
@@ -124,13 +124,45 @@
 .tw-legend th small { display: block; margin-top: .1rem; font-size: .8125rem; font-weight: 400; color: var(--ink-2); }
 .tw-legend td { padding-left: 1rem; text-align: right; font-family: var(--mono); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .prose .tw-sources figcaption { grid-column: 1 / -1; margin: 0; font-size: .875rem; line-height: 1.5; color: var(--ink-2); }
-/* hover a slice or a row: the others step back */
-.tw-sources:has([data-k]:hover) [data-k] { opacity: .3; }
+
+/* The picture column keeps one height, so the page doesn't move as pictures of different shapes swap in. */
+.tw-pv { align-self: stretch; min-height: 21rem; display: flex; flex-direction: column; justify-content: center; }
+.prose .tw-pv-head {
+  display: flex; align-items: center; gap: .45rem; margin: 0 0 .5rem;
+  font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2);
+}
+.tw-pv-head::before { content: ""; width: .65rem; height: .65rem; border-radius: 2px; background: var(--c); }
+.project .prose .tw-pv img {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 17rem;
+  border: 1px solid var(--rule); border-radius: 6px;
+}
+.prose .tw-pv-cap { margin: .5rem 0 0; font-size: .8125rem; line-height: 1.4; color: var(--ink-2); }
+
+/* Which source is showing: the one hovered (a slice or a row), else the one tapped or focused
+   (data-active, set by transit-wrapped.js), else word of mouth. It picks the donut's centre label
+   and the picture ([data-p]), and the other slices and rows step back ([data-k]). */
+.tw-sources [data-p] { display: none; }
+.tw-sources [data-p="1"] { display: block; }
+.tw-sources:has([data-k]:hover) [data-p="1"], .tw-sources[data-active] [data-p="1"] { display: none; }
+.tw-sources:has([data-k="1"]:hover) [data-p="1"], .tw-sources:has([data-k="2"]:hover) [data-p="2"],
+.tw-sources:has([data-k="3"]:hover) [data-p="3"], .tw-sources:has([data-k="4"]:hover) [data-p="4"],
+.tw-sources[data-active="1"]:not(:has([data-k]:hover)) [data-p="1"], .tw-sources[data-active="2"]:not(:has([data-k]:hover)) [data-p="2"],
+.tw-sources[data-active="3"]:not(:has([data-k]:hover)) [data-p="3"], .tw-sources[data-active="4"]:not(:has([data-k]:hover)) [data-p="4"] { display: block; }
+.tw-sources:has([data-k]:hover) [data-k], .tw-sources[data-active] [data-k] { opacity: .3; }
 .tw-sources:has([data-k="1"]:hover) [data-k="1"], .tw-sources:has([data-k="2"]:hover) [data-k="2"],
-.tw-sources:has([data-k="3"]:hover) [data-k="3"], .tw-sources:has([data-k="4"]:hover) [data-k="4"] { opacity: 1; }
+.tw-sources:has([data-k="3"]:hover) [data-k="3"], .tw-sources:has([data-k="4"]:hover) [data-k="4"],
+.tw-sources[data-active="1"]:not(:has([data-k]:hover)) [data-k="1"], .tw-sources[data-active="2"]:not(:has([data-k]:hover)) [data-k="2"],
+.tw-sources[data-active="3"]:not(:has([data-k]:hover)) [data-k="3"], .tw-sources[data-active="4"]:not(:has([data-k]:hover)) [data-k="4"] { opacity: 1; }
+
+/* narrower: the picture goes under the table; phones: everything in one column */
+@media (max-width: 62em) {
+  .prose > .tw-sources { grid-template-columns: 12.5rem minmax(0, 25rem); max-width: 60rem; }
+  .tw-pv { grid-column: 2; justify-content: flex-start; }
+}
 @media (max-width: 40em) {
   .prose > .tw-sources { grid-template-columns: minmax(0, 1fr); }
   .tw-donut { width: 11rem; }
+  .tw-pv { grid-column: auto; }
 }
 
 /* fare check: two screenshots at matching heights, stacked on phones */

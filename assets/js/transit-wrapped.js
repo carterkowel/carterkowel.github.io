@@ -1,4 +1,5 @@
-/* Transit Wrapped page. Two parts: the example video, then the live usage counts.
+/* Transit Wrapped page. Three parts: the example video, the live usage counts, and the pictures in
+   "How people found it".
 
    The example video autoplays (muted, looped, no controls) only
    when the viewer hasn't asked for reduced motion. Clicking it does nothing. With reduced
@@ -85,4 +86,34 @@
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") refresh();
   });
+})();
+
+/* "How people found it": hovering a slice or a row picks its source in CSS (the donut's centre
+   label and the picture beside the table). This adds taps and the keyboard: the figure's
+   data-active names the source that was tapped or focused, until you tap or tab elsewhere. */
+(function () {
+  "use strict";
+  var fig = document.querySelector(".tw-sources");
+  if (!fig) return;
+  var set = function (k) { if (k) fig.setAttribute("data-active", k); else fig.removeAttribute("data-active"); };
+
+  Array.prototype.forEach.call(fig.querySelectorAll("tr[data-k]"), function (r) {
+    r.tabIndex = 0;
+    r.addEventListener("focus", function () { set(r.getAttribute("data-k")); });
+    r.addEventListener("blur", function () { set(null); });
+  });
+  document.addEventListener("click", function (e) {
+    var hit = e.target.closest ? e.target.closest("[data-k]") : null;
+    set(hit && fig.contains(hit) ? hit.getAttribute("data-k") : null);
+  });
+
+  // The pictures are lazy and hidden, so they'd only start loading on the first hover.
+  // Fetch them as soon as a pointer or focus comes into the figure instead.
+  var warm = function () {
+    Array.prototype.forEach.call(fig.querySelectorAll("img[loading='lazy']"), function (i) { i.loading = "eager"; });
+    fig.removeEventListener("pointerenter", warm);
+    fig.removeEventListener("focusin", warm);
+  };
+  fig.addEventListener("pointerenter", warm);
+  fig.addEventListener("focusin", warm);
 })();
