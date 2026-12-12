@@ -34,7 +34,10 @@
 <link rel="stylesheet" href="{{ css | relative_url }}?v={{ v }}">
 {%- endfor %}
 <script>
-  (function () { try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+  (function () { try {
+    var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    if (localStorage.getItem("hideSlop") === "1") document.documentElement.classList.add("hide-slop");
+  } catch (e) {} })();
 </script>
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ v }}" defer></script>
 {%- for js in page.extra_js %}

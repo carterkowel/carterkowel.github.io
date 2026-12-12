@@ -1,0 +1,9 @@
+{%- comment %} Shown under a projects-page section while "Hide slop" is on, where its vibe-coded rows were.
+include.list: the section's projects; include.name: the section's name in lower case. {% endcomment -%}
+{%- assign slop = include.list | where_exp: "p", "p.areas contains 'Vibe coded'" %}
+{%- if slop.size > 0 %}
+<p class="slop-note">
+  {%- if slop.size == include.list.size %}All my {{ include.name }} projects so far are vibe coded, so they're hidden.
+  {%- else %}{{ slop.size }} vibe-coded project{% if slop.size > 1 %}s{% endif %} hidden.{% endif %}
+  <button type="button" class="slop-show">Show them</button></p>
+{%- endif %}

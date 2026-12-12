@@ -3,6 +3,17 @@ layout: default
 ---
 {%- assign projects = site.projects | sort: "date" | reverse %}
 {%- assign spot_n = projects.size | at_most: 6 %}
+{%- comment %} The carousel shows the 6 newest projects, or with "Hide slop" on, the 6 newest that aren't vibe
+coded. So it holds both: the 6 newest, then any older non-vibe-coded ones the second list needs
+(marked data-extra, shown only while Hide slop is on). site.js picks which are in the rotation. {% endcomment %}
+{%- assign spot = "" | split: "" %}
+{%- assign clean_n = 0 %}
+{%- for p in projects %}
+  {%- assign slop = false %}{% if p.areas contains "Vibe coded" %}{% assign slop = true %}{% endif %}
+  {%- if forloop.index0 < 6 %}{% assign spot = spot | push: p %}
+  {%- elsif slop == false and clean_n < 6 %}{% assign spot = spot | push: p %}{% endif %}
+  {%- unless slop %}{% assign clean_n = clean_n | plus: 1 %}{% endunless %}
+{%- endfor %}
 {%- assign work = site.experience | where: "group", "work" | sort: "start" %}
 {%- assign lead = site.experience | where: "group", "leadership" %}
 {%- assign teams = site.experience | where: "group", "team" %}
@@ -22,15 +33,16 @@ layout: default
   <section class="spot" id="projects" aria-roledescription="carousel" aria-label="Projects" style="--n: {{ spot_n }}">
     <div class="spot-head mono">
       <a href="{{ '/projects/' | relative_url }}"><b>PROJECTS</b></a>
+      {% include slop-switch.html %}
       <div class="ctrl">
-        <span><b class="spot-cur">01</b> / 0{{ spot_n }}</span>
+        <span><b class="spot-cur">01</b> / <span class="spot-n">0{{ spot_n }}</span></span>
         <button type="button" class="spot-prev" aria-label="Previous project">←</button>
         <button type="button" class="spot-next" aria-label="Next project">→</button>
       </div>
     </div>
     <div class="slides">
-      {%- for p in projects limit: 6 %}
-      <article class="slide{% if forloop.first %} on{% endif %}" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}: {{ p.title }}">
+      {%- for p in spot %}
+      <article class="slide{% if forloop.first %} on{% endif %}" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ spot_n }}: {{ p.title }}" data-title="{{ p.title | escape }}"{% if p.areas contains "Vibe coded" %} data-slop{% endif %}{% if forloop.index0 >= 6 %} data-extra{% endif %}>
         <a class="ph{% if p.card_fit == 'contain' %} fit{% endif %}" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.card | default: p.thumb | relative_url }}" alt="" width="1200" height="900"{% unless forloop.first %} loading="lazy"{% endunless %}></a>
         <div class="txt">
           <span class="yr mono">{{ p.date | date: "%Y" }}{% if p.interactive %} · INTERACTIVE{% elsif p.demo %} · LIVE DEMO{% endif %}</span>
@@ -45,8 +57,8 @@ layout: default
       {%- endfor %}
     </div>
     <div class="tabs" role="tablist" aria-label="Choose a project">
-      {%- for p in projects limit: 6 %}
-      <button type="button" class="tab{% if forloop.first %} on{% endif %}" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"><i class="bar"></i><img src="{{ p.thumb | relative_url }}" alt="" width="640" height="480"{% if p.thumb_bg %} style="object-fit: contain; background: {{ p.thumb_bg }}"{% endif %}><span>{{ p.short | default: p.title }}</span></button>
+      {%- for p in spot %}
+      <button type="button" class="tab{% if forloop.first %} on{% endif %}" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% if p.areas contains "Vibe coded" %} data-slop{% endif %}{% if forloop.index0 >= 6 %} data-extra{% endif %}><i class="bar"></i><img src="{{ p.thumb | relative_url }}" alt="" width="640" height="480"{% if p.thumb_bg %} style="object-fit: contain; background: {{ p.thumb_bg }}"{% endif %}><span>{{ p.short | default: p.title }}</span></button>
       {%- endfor %}
     </div>
   </section>

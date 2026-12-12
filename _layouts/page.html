@@ -7,6 +7,13 @@ layout: default
     {%- if page.intro %}
     <p class="lede">{{ page.intro }}</p>
     {%- endif %}
+    {%- if page.slop_switch %}
+    {%- assign slop_n = site.projects | where_exp: "p", "p.areas contains 'Vibe coded'" | size %}
+    <div class="slop-row" hidden>
+      {% include slop-switch.html %}
+      <span class="slop-hint"><span class="slop-off">Hides the {{ slop_n }} project{% if slop_n != 1 %}s{% endif %} I mostly vibe coded.</span><span class="slop-on">Hiding {{ slop_n }} of {{ site.projects.size }} projects.</span></span>
+    </div>
+    {%- endif %}
   </header>
   <div class="{% if page.wide %}page-body{% else %}prose{% endif %}">
     {{ content }}

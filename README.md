@@ -24,7 +24,7 @@ title: Door Unlocker
 summary: One or two sentences. Shown in the project list and as the page intro.
 date: 2026-12-01                 # lists are sorted newest first
 section: hardware                # hardware or software (Projects page group)
-areas: [PCB design, Firmware]    # from: PCB design, Electronics, Mechanical, Firmware, Software, Vibe coded
+areas: [PCB design, Firmware]    # from: PCB design, Electronics, Mechanical, Firmware, Software, Vibe coded (Vibe coded ones go when Hide slop is on)
 tags: [ESP32, C++]
 # demo: https://...              # live demo elsewhere: "Live demo" label and a "Try it" link
 # card: /assets/img/projects/door-unlocker.jpg   # carousel image, 1200x900; defaults to thumb

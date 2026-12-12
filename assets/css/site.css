@@ -294,6 +294,57 @@ a:hover { text-decoration-color: var(--accent); }
   .project-title { font-size: 1.125rem; }
 }
 
+/* ---------- "Hide slop" ----------
+   A switch on the projects page and in the home carousel's bar. On, it hides every project with
+   "Vibe coded" in its areas. The head script sets html.hide-slop from localStorage before paint;
+   site.js wires the switches. */
+.slop {
+  display: inline-flex; align-items: center; gap: .55rem; padding: .3rem 0; background: none; border: 0;
+  font-family: var(--mono); font-size: .8125rem; font-weight: 500; line-height: 1; letter-spacing: .02em;
+  color: var(--ink-2); cursor: pointer; white-space: nowrap;
+}
+.slop[hidden], .slop-row[hidden] { display: none; }
+.slop:hover, .slop[aria-checked="true"] { color: var(--ink); }
+.slop-track {
+  position: relative; flex: none; width: 2.125rem; height: 1.25rem; border: 1px solid var(--rule); border-radius: 1rem;
+  background: var(--sheet); transition: background-color .15s, border-color .15s;
+}
+.slop-track::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--ink-2); transition: transform .15s;
+}
+.slop:hover .slop-track { border-color: var(--accent); }
+.slop[aria-checked="true"] .slop-track { background: var(--accent); border-color: var(--accent); }
+.slop[aria-checked="true"] .slop-track::after { transform: translateX(14px); background: #fff; }
+
+html.hide-slop [data-slop], html:not(.hide-slop) [data-extra] { display: none; }
+
+/* projects page: the switch under the intro, and a line where a section's rows were hidden */
+.slop-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; margin-top: 1.4rem; }
+.slop-hint { font-size: .875rem; color: var(--ink-2); }
+.slop-hint .slop-on, html.hide-slop .slop-hint .slop-off { display: none; }
+html.hide-slop .slop-hint .slop-on { display: inline; }
+.slop-note { display: none; padding: 1.15rem 0; border-bottom: 1px solid var(--rule); font-size: .9375rem; color: var(--ink-2); }
+html.hide-slop .slop-note { display: block; }
+.slop-show {
+  padding: 0; background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer;
+  text-decoration-line: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1.5px; text-underline-offset: .22em;
+}
+.slop-show:hover { text-decoration-color: var(--accent); }
+
+/* home: in the carousel's bar, on the dark panel; on phones it takes a row of its own */
+.spot-head .slop { margin: 0 auto 0 1.5rem; color: var(--panel-mute); }
+.spot-head .slop:hover, .spot-head .slop[aria-checked="true"] { color: var(--panel-ink); }
+.spot-head .slop-track { background: transparent; border-color: var(--panel-rule); }
+.spot-head .slop-track::after { background: var(--panel-mute); }
+.spot-head .slop[aria-checked="true"] .slop-track { background: var(--accent); border-color: var(--accent); }
+.spot-head .slop[aria-checked="true"] .slop-track::after { background: var(--panel); }
+.ctrl > span { white-space: nowrap; }
+@media (max-width: 40em) {
+  .spot-head { flex-wrap: wrap; row-gap: .35rem; }
+  .spot-head .slop { order: 3; flex-basis: 100%; margin: 0; padding-top: .55rem; border-top: 1px solid var(--panel-rule); }
+}
+
 /* ---------- experience / leadership pages ---------- */
 .role {
   display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5vw, 4rem);

@@ -1,5 +1,5 @@
 {%- assign p = include.project %}
-<li class="project-row">
+<li class="project-row"{% if p.areas contains "Vibe coded" %} data-slop{% endif %}>
   <a href="{{ p.url | relative_url }}">
     <span class="project-thumb"><img src="{{ p.thumb | relative_url }}" alt="" width="640" height="480" loading="lazy"{% if p.thumb_bg %} style="object-fit: contain; background: {{ p.thumb_bg }}"{% endif %}></span>
     <span class="project-text">

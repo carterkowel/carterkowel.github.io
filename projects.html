@@ -2,6 +2,7 @@
 title: Projects
 intro: "Building things is how I make what I learn stick. Each of these started as an idea I wanted to see actually work."
 wide: true
+slop_switch: true   # "Hide slop" under the intro: hides projects with "Vibe coded" in their areas
 ---
 {%- assign projects = site.projects | sort: "date" | reverse %}
 {%- assign hardware = projects | where: "section", "hardware" %}
@@ -12,6 +13,7 @@ wide: true
     {% include project-row.html project=p %}
   {%- endfor %}
 </ol>
+{% include slop-note.html list=hardware name="hardware" %}
 
 <h2 class="group-title">Software</h2>
 <ol class="project-list">
@@ -19,3 +21,4 @@ wide: true
     {% include project-row.html project=p %}
   {%- endfor %}
 </ol>
+{% include slop-note.html list=software name="software" %}
