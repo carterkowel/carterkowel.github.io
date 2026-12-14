@@ -193,6 +193,12 @@ a:hover { text-decoration-color: var(--accent); }
 @media (max-width: 30em) { .intro { grid-template-columns: 1fr; } }
 
 /* ---------- home: project spotlight ---------- */
+/* The carousel follows the theme (white in light, the dark surface in dark), unlike the Garage
+   instrument panels, which stay dark. It remaps the panel tokens to the page's surface tokens. */
+.spot {
+  --panel: var(--sheet); --panel-ink: var(--ink); --panel-mute: var(--ink-2);
+  --panel-rule: var(--rule); --panel-edge: var(--rule); --panel-accent: var(--accent-ink);
+}
 .spot { background: var(--panel); color: var(--panel-ink); border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--panel-edge); }
 .spot-head {
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
@@ -332,7 +338,7 @@ html.hide-slop .slop-note { display: block; }
 }
 .slop-show:hover { text-decoration-color: var(--accent); }
 
-/* home: in the carousel's bar, on the dark panel; on phones it takes a row of its own */
+/* home: in the carousel's bar; on phones it takes a row of its own */
 .spot-head .slop { margin: 0 auto 0 1.5rem; color: var(--panel-mute); }
 .spot-head .slop:hover, .spot-head .slop[aria-checked="true"] { color: var(--panel-ink); }
 .spot-head .slop-track { background: transparent; border-color: var(--panel-rule); }
