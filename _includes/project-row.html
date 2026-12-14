@@ -8,7 +8,7 @@
       {%- if p.areas %}
       <span class="areas">{% for a in p.areas %}<span>{{ a }}</span>{% endfor %}</span>
       {%- endif %}
-      <span class="meta"><span>{{ p.date | date: "%Y" }}</span>{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</span>
+      <span class="meta"><span>{% if p.years %}{{ p.years }}{% else %}{{ p.date | date: "%Y" }}{% endif %}</span>{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</span>
     </span>
   </a>
 </li>

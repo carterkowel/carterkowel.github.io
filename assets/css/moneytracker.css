@@ -1,0 +1,17 @@
+/* moneyTracker project page. Loaded only on /projects/moneytracker/ (see extra_css). */
+
+/* Let the screenshots run wider than the text measure; text keeps its measure. */
+.project .prose { max-width: none; }
+.project .prose > :is(p, ul, ol, h2, h3) { max-width: var(--measure); }
+
+/* screenshots: two to a row, one on phones; click one to see it larger (lightbox) */
+.mt-shots {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start;
+  gap: 1.75rem 1.25rem; max-width: 60rem;
+}
+.prose .mt-shots figure { margin: 0; }
+.mt-shots a { display: block; }
+.mt-shots img { width: 100%; height: auto; }
+@media (max-width: 40em) {
+  .mt-shots { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}

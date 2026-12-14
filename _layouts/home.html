@@ -45,7 +45,7 @@ coded. So it holds both: the 6 newest, then any older non-vibe-coded ones the se
       <article class="slide{% if forloop.first %} on{% endif %}" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ spot_n }}: {{ p.title }}" data-title="{{ p.title | escape }}"{% if p.areas contains "Vibe coded" %} data-slop{% endif %}{% if forloop.index0 >= 6 %} data-extra{% endif %}>
         <a class="ph{% if p.card_fit == 'contain' %} fit{% endif %}" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.card | default: p.thumb | relative_url }}" alt="" width="1200" height="900"{% unless forloop.first %} loading="lazy"{% endunless %}></a>
         <div class="txt">
-          <span class="yr mono">{{ p.date | date: "%Y" }}{% if p.interactive %} · INTERACTIVE{% elsif p.demo %} · LIVE DEMO{% endif %}</span>
+          <span class="yr mono">{% if p.years %}{{ p.years }}{% else %}{{ p.date | date: "%Y" }}{% endif %}{% if p.interactive %} · INTERACTIVE{% elsif p.demo %} · LIVE DEMO{% endif %}</span>
           <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
           <p>{{ p.detail | default: p.summary }}</p>
           {%- if p.tags %}

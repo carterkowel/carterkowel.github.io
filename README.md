@@ -23,6 +23,7 @@ Create `_projects/<name>.md`. The page will be at `/projects/<name>/`.
 title: Door Unlocker
 summary: One or two sentences. Shown in the project list and as the page intro.
 date: 2026-12-01                 # lists are sorted newest first
+# years: "2025–2026"             # shown instead of the year from date
 section: hardware                # hardware or software (Projects page group)
 areas: [PCB design, Firmware]    # from: PCB design, Electronics, Mechanical, Firmware, Software, Vibe coded (Vibe coded ones go when Hide slop is on)
 tags: [ESP32, C++]
@@ -32,6 +33,7 @@ tags: [ESP32, C++]
 thumb: /assets/img/projects/door-unlocker-thumb.jpg   # 640x480 (4:3)
 image: /assets/img/projects/door-unlocker.jpg         # optional, shown under the title
 image_alt: "What the image shows"
+# image_still: /assets/img/...   # if image is animated: a still shown instead under reduced motion
 facts:                           # optional title block; an even number of rows looks best
   - {label: "When", value: "Oct – Dec 2026"}
   - {label: "Code", value: "[GitHub](https://github.com/carterkowel/...)"}

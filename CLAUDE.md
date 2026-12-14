@@ -66,6 +66,12 @@ Build output goes outside the repo because the repo sits in a synced folder.
 - "How people found it" holds fixed estimates from Dec 1–12, 2026 analytics. At Carter's request, Word of mouth (66%) is a link texted or typed in (42%) plus searched for it on Google (24%). Other (5%) is QR code business cards (3%) plus Facebook and other (2%). The donut colours (copper, blue, magenta, grey) were checked with the dataviz validator in both themes. Each colour belongs to its source. The source showing is the hovered one (CSS `:has`), else the tapped or focused one (`data-active`, set in `transit-wrapped.js`), else word of mouth. It picks the donut's centre label and the picture beside the table (`[data-p]`), and the other slices and rows dim (`[data-k]`). The picture column keeps one height so nothing moves.
 - Pictures (`assets/img/projects/transit-wrapped/found-*`): Reddit is Carter's two posts (r/UBC, r/simonfraser), Instagram the Poster summary card, Other his business card. Word of mouth should be the share sheet; it shows the landing page (`found-link.jpg`) until Carter sends a share-sheet screenshot. Don't make one by running the app against the production backend: it would add to the live Wrapped count.
 
+## moneyTracker (`_projects/moneytracker.md`)
+
+- First built Jun – Aug 2025, rebuilt Dec 2026 (`years: "2025–2026"`). At Carter's request `date` stays 2025-08-01, so it sorts by the first version, not the rebuild. Copy is Carter's; don't add numbers or claims beyond it.
+- It reads statement files you download. Never say it connects to bank accounts. BMO is CSV and PDF; Scotiabank is CSV only (never say it reads Scotiabank PDFs).
+- All images are from the live demo, which uses made-up data. The hero is the animated `tour.webp`; under reduced motion the page shows `overview-light.webp` instead (`image_still`). Card and thumbnail are a top-left 4:3 crop of the light overview. Originals (2880×1800 PNGs, the GIF, and spare shots: monthly chart, budget, split, dark transactions, dark card comparison, single phone shots) are in `planning/moneytracker/`.
+
 ## Planned projects
 
 Door unlocker and desk buddy are coming. Add them as `_projects/*.md` (see README) once Carter provides the details.
