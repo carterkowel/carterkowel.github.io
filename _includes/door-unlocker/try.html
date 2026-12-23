@@ -1,0 +1,160 @@
+{%- comment -%}
+  Try it: the door, the board's front and the phone app, all running in this page.
+  assets/js/door-unlocker.js imports the door from the doorUnlocker repo's own Pages site
+  (/doorUnlocker/js/virtual-door.js: the firmware's logic ported to JavaScript) and frames the real
+  phone app from there (/doorUnlocker/?embed=1). Nothing for either is copied into this repo, and this
+  repo must never have a doorUnlocker folder: that path belongs to the other site.
+  Until the script starts it, everything here is a still picture of a locked door and its buttons are disabled.
+  Drawing: the door scene follows virtual_door.html in the doorUnlocker repo, with flat fills.
+  The board is board-top.webp with leds.webp (the five icons lit) clipped to each light, and a
+  tactile switch drawn over each button's footprint. Positions are render pixels (1080 x 660).
+{%- endcomment -%}
+{%- assign app = '/doorUnlocker/' | relative_url %}
+{%- assign leds = "lock,buzz,autolock,open,wifi" | split: "," %}
+<div class="du-demo" id="du-try" data-app="{{ app }}">
+<p class="du-msg" id="du-msg" role="status">This demo needs JavaScript. Without it, the door, the board and the app are a still picture.</p>
+<div class="du-try">
+
+  <div class="du-door">
+    <div class="du-scene">
+      <svg class="du-room" viewBox="0 0 680 720" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="du-grille" width="10" height="10" patternUnits="userSpaceOnUse" x="511" y="263">
+            <circle cx="5" cy="5" r="2.2" fill="#B3AD9F"/>
+          </pattern>
+        </defs>
+        <rect width="680" height="720" fill="#202327"/>
+        <rect x="0" y="686" width="96" height="14" fill="#2C3036"/>
+        <rect x="424" y="686" width="256" height="14" fill="#2C3036"/>
+        <rect x="0" y="700" width="680" height="20" fill="#131416"/>
+        <!-- the hallway, seen when the door is open -->
+        <rect x="112" y="72" width="296" height="628" fill="#17191D"/>
+        <path d="M112 72 L204 176 H316 L408 72 Z" fill="#1B1E22"/>
+        <rect x="204" y="176" width="112" height="380" fill="#262A30"/>
+        <path d="M112 700 L204 556 H316 L408 700 Z" fill="#101114"/>
+        <!-- casing, strike plate with the bolt's pocket, reed switch -->
+        <path d="M96 700 V56 H424 V700 H408 V72 H112 V700 Z" fill="#41464E"/>
+        <path d="M112 700 V72 H408 V700" fill="none" stroke="#2B2F36" stroke-width="2"/>
+        <rect x="408" y="318" width="14" height="44" rx="2" fill="#B9BFC6"/>
+        <rect x="410" y="331" width="11" height="18" rx="1.5" fill="#0C0D0F"/>
+        <rect x="374" y="63" width="20" height="8" rx="1.5" fill="#E9E5DC"/>
+        <text class="du-tag" x="384" y="46" text-anchor="middle">REED SWITCH</text>
+        <!-- the intercom, with the buzzer servo on its side -->
+        <rect x="452" y="244" width="120" height="226" rx="16" fill="#E9E5DC" stroke="#BCB5A7"/>
+        <rect x="464" y="258" width="34" height="198" rx="16" fill="#F8F6F2" stroke="#CBC5B8"/>
+        <rect x="471" y="268" width="20" height="28" rx="9" fill="#E5E1D8"/>
+        <rect x="471" y="418" width="20" height="28" rx="9" fill="#E5E1D8"/>
+        <rect x="511" y="263" width="50" height="50" rx="6" fill="url(#du-grille)"/>
+        <circle class="du-call" id="du-call" cx="536" cy="334" r="4.5"/>
+        <g class="du-release" id="du-release">
+          <rect x="516" y="420" width="40" height="26" rx="7" fill="#E3DED3" stroke="#B3AC9D"/>
+          <circle cx="530" cy="433" r="4" fill="none" stroke="#8C8577" stroke-width="2"/>
+          <path d="M534 433H545M541 433v4" fill="none" stroke="#8C8577" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <rect x="566" y="391" width="54" height="26" rx="3" fill="#1B1C1F"/>
+        <rect x="618" y="396" width="10" height="16" rx="1.5" fill="#1B1C1F"/>
+        <g id="du-arm" transform="rotate(198.4 574 404)">
+          <rect x="574" y="401" width="38" height="6" rx="3" fill="#F2F2F0"/>
+          <circle cx="608" cy="404" r="4.2" fill="#3B3E44"/>
+        </g>
+        <circle cx="574" cy="404" r="7" fill="#F2F2F0" stroke="#CDCDCD"/>
+        <circle cx="574" cy="404" r="2" fill="#8F8F8F"/>
+        <g class="du-waves" id="du-waves" fill="none" stroke="#FFC93C" stroke-width="2.5" stroke-linecap="round">
+          <path d="M580 278a12 12 0 0 1 0 22"/><path d="M588 270a20 20 0 0 1 0 38"/><path d="M596 262a28 28 0 0 1 0 54"/>
+        </g>
+        <text class="du-tag" x="630" y="442" text-anchor="middle">BUZZER<tspan x="630" dy="18">SERVO</tspan></text>
+        <text class="du-tag" x="512" y="494" text-anchor="middle">INTERCOM</text>
+      </svg>
+
+      <button class="du-leaf" id="du-leaf" type="button" aria-label="Open the door" disabled>
+        <svg viewBox="0 0 296 628" aria-hidden="true" focusable="false">
+          <rect width="296" height="628" rx="2" fill="#56626F"/>
+          <rect x=".5" y=".5" width="295" height="627" rx="2" fill="none" stroke="#3A434D"/>
+          <rect x="-3" y="62" width="8" height="38" rx="2" fill="#B9BFC6"/>
+          <rect x="-3" y="296" width="8" height="38" rx="2" fill="#B9BFC6"/>
+          <rect x="-3" y="530" width="8" height="38" rx="2" fill="#B9BFC6"/>
+          <circle cx="148" cy="157" r="6" fill="#B9BFC6"/>
+          <circle cx="148" cy="157" r="2.4" fill="#121417"/>
+          <rect x="10" y="566" width="276" height="50" rx="2" fill="#B9BFC6" opacity=".3"/>
+          <!-- lever handle -->
+          <rect x="176" y="346" width="64" height="12" rx="6" fill="#B9BFC6"/>
+          <circle cx="236" cy="352" r="14" fill="#B9BFC6" stroke="#6D747C"/>
+          <!-- deadbolt: escutcheon, the lock servo on it, and the turn it drives -->
+          <circle cx="236" cy="268" r="21" fill="#B9BFC6" stroke="#6D747C"/>
+          <rect x="180" y="254" width="66" height="28" rx="4" fill="#1B1C1F"/>
+          <rect x="171" y="260" width="11" height="16" rx="1.5" fill="#1B1C1F"/>
+          <text class="du-tag du-tag--leaf" x="200" y="244" text-anchor="middle">LOCK SERVO</text>
+          <g id="du-turn" transform="rotate(90 236 268)">
+            <rect x="232" y="246" width="8" height="44" rx="4" fill="#F2F2F0"/>
+            <circle cx="236" cy="268" r="7.5" fill="#F2F2F0" stroke="#CDCDCD"/>
+            <circle cx="236" cy="268" r="2" fill="#8F8F8F"/>
+          </g>
+          <!-- the bolt, in a cutaway of the door's edge -->
+          <rect x="262" y="259" width="34" height="18" fill="#20262D"/>
+          <rect x="262.5" y="259.5" width="33" height="17" fill="none" stroke="#7D8893" stroke-dasharray="3 2"/>
+          <g id="du-bolt" transform="translate(14 0)"><rect x="268" y="263" width="26" height="10" rx="1.5" fill="#B9BFC6"/></g>
+          <text class="du-tag du-tag--leaf" x="279" y="297" text-anchor="middle">BOLT</text>
+          <!-- the reed switch's magnet -->
+          <rect x="262" y="1" width="20" height="7" rx="1.5" fill="#E9E5DC"/>
+        </svg>
+      </button>
+    </div>
+    <div class="du-world pw-controls">
+      <button type="button" id="du-door-btn" data-act="door" disabled>Open the door</button>
+      <button type="button" data-act="ring" disabled>Ring the intercom</button>
+      <button type="button" id="du-net-btn" data-act="net" disabled>Cut the Wi-Fi</button>
+    </div>
+  </div>
+
+  <div class="du-side">
+    <figure class="du-front">
+      <div class="du-board">
+        <img src="{{ '/assets/img/door-unlocker/board-top.webp' | relative_url }}" width="1080" height="660" alt="">
+        <svg class="du-lights" viewBox="0 0 1080 660" aria-hidden="true" focusable="false">
+          <defs>
+            {%- for led in leds %}
+            <clipPath id="du-clip-{{ led }}"><rect x="{{ forloop.index0 | times: 120 | plus: 150 }}" y="340" width="120" height="124"/></clipPath>
+            {%- endfor %}
+          </defs>
+          {%- for led in leds %}
+          <g class="du-led" data-led="{{ led }}" clip-path="url(#du-clip-{{ led }})"><image href="{{ '/assets/img/door-unlocker/leds.webp' | relative_url }}" width="1080" height="660"/></g>
+          {%- endfor %}
+        </svg>
+        <button class="du-key" type="button" data-press="lock" style="--x: 210.5" aria-label="LOCK button" title="Lock or unlock" disabled><span></span></button>
+        <button class="du-key" type="button" data-press="buzz" style="--x: 330.5" aria-label="BUZZ button" title="Buzz the building door open" disabled><span></span></button>
+        <button class="du-key" type="button" data-press="arm" style="--x: 450.5" aria-label="AUTO LOCK button" title="Turn auto-lock on or off" disabled><span></span></button>
+      </div>
+      <figcaption>The board's front. Its buttons work: <b>LOCK</b> locks or unlocks, <b>BUZZ</b> buzzes the building door open, and <b>AUTO LOCK</b> turns auto-lock on or off.</figcaption>
+    </figure>
+
+    <div class="du-now" id="du-now">
+      <p class="du-big" id="du-state" data-state="locked">Locked</p>
+      <p class="du-chips">
+        <span id="du-door-chip">Door shut</span>
+        <span id="du-arm-chip">Auto-lock on</span>
+        <span id="du-net-chip">Connecting</span>
+      </p>
+      <div class="du-count off" id="du-count">
+        <p id="du-count-text"></p>
+        <div class="du-bar"><div id="du-fill"></div></div>
+      </div>
+      <p class="du-sr" id="du-lights-text"></p>
+    </div>
+  </div>
+
+  <div class="du-logbox">
+    <p class="du-loghead mono">What the board says</p>
+    <ol class="du-log" id="du-log"><li class="du-empty">Nothing yet.</li></ol>
+  </div>
+
+  <figure class="du-phone">
+    <div class="du-handset">
+      <iframe id="du-app" title="The phone app, connected to the door on this page" data-src="{{ app }}?embed=1"></iframe>
+      <p class="du-wait" id="du-wait">The phone app runs here.</p>
+    </div>
+    <figcaption>The real app from the repo, as a phone shows it. Hold the big button to unlock. It signs its commands with a demo key that the real door won't take.</figcaption>
+  </figure>
+
+</div>
+<p class="du-sr" id="du-live" aria-live="polite"></p>
+</div>

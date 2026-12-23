@@ -1,0 +1,67 @@
+# Key parts on the Door Unlocker rev A board, highlighted on the renders
+# (assets/img/door-unlocker/board-top.webp and board-bottom.webp, both 1080x660: the 90 x 55 mm board at 12 px/mm).
+# The renders are drawn from the rev A Gerbers (Sep 12 2026) in black soldermask. They're placeholders until
+# there are Altium renders; if those are a different size, scale these numbers (and the viewBox in board.html).
+# Positions come from the pick-and-place file (CPL, exported Dec 21 2026, still the rev A layout) and, for the
+# connectors and the ESP32 module, from the Gerbers. planning/door-unlocker/source/door_shapes.py makes them.
+# The bottom render is seen from below, so it's mirrored left to right.
+# Values are from the BOM and checked against the Gerbers' netlist.
+# shapes: "c cx cy r" (circle), "r x y w h" (rectangle) or "p <svg path data>", in render pixels.
+top:
+  - key: icons
+    name: Backlit icons
+    note: LOCK, BUZZ, AUTO LOCK, OPEN and WIFI, each cut out of the front copper over a yellow LED on the back.
+    shapes: ["r 162 264 96 163", "r 282 264 96 163", "r 402 264 96 163", "r 522 264 96 163", "r 642 264 96 163"]
+  - key: buttons
+    name: Buttons
+    note: "LOCK, BUZZ and ARM: lock or unlock, buzz the building door, and turn auto-lock on or off."
+    shapes: ["r 160 444 101 72", "r 280 444 101 72", "r 400 444 101 72"]
+  - key: plugs
+    name: Plug labels
+    note: "An icon over each plug on the back: the lock servo, the buzzer servo, the microphone and the door sensor."
+    shapes: ["r 278 17 115 115", "r 410 17 115 115", "r 542 17 115 115", "r 673 17 88 115"]
+  - key: keepout
+    name: Antenna keepout
+    note: No copper under the ESP32's antenna, which is on the other side.
+    shapes: ["r 756 570 240 85"]
+bottom:
+  - key: esp
+    name: ESP32 module
+    note: An ESP32-WROOM-32D. The antenna end sits over bare board.
+    shapes: ["r 96 348 216 306"]
+  - key: uart
+    name: USB to serial
+    note: U3, a CP2102N, for flashing and the serial log.
+    shapes: ["r 83 203 74 74", "r 198 175 36 40", "r 55 192 22 36"]
+  - key: reset
+    name: Auto-reset
+    note: Q6 and Q7 with R17 and R25 let the PC reset the ESP32 into download mode, so flashing needs no buttons. The same circuit as deskBuddy's.
+    shapes: ["r 174 235 102 100", "r 55 336 22 36", "r 342 523 36 22"]
+  - key: usb
+    name: USB-C
+    note: "R14 and R15 (5.1 kΩ) on CC ask a charger for 5 V. D3, a TVS diode, D4 for ESD and FB1, a ferrite bead, guard the port."
+    shapes: ["r 108 5 120 103", "r 79 84 22 36", "r 178 120 22 36", "r 88 173 61 26", "r 265 79 41 70", "r 131 119 43 43", "r 196 149 16 26"]
+  - key: power
+    name: Power in
+    note: "A 5 V barrel jack through F1, a 3 A resettable fuse, with D1 (TVS) and C3 (100 µF). D2, a Schottky diode, joins USB's 5 V to the same rail."
+    shapes: ["r 840 5 120 151", "r 835 244 58 41", "r 899 178 74 53", "r 907 244 58 41", "r 413 196 50 29"]
+  - key: reg
+    name: 3.3 V regulator
+    note: U2, an AMS1117-3.3, with C5 (10 µF) in and C4 (22 µF) out. Rev B swaps in an LDL1117S33R.
+    shapes: ["r 667 197 103 86", "r 702 289 36 22", "r 799 246 22 36"]
+  - key: servos
+    name: Servo plugs
+    note: JST XH plugs for the lock servo and the buzzer servo, with C6 and C7 (0.1 µF) and two 100 µF electrolytics on the 5 V rail.
+    shapes: ["r 551 5 122 139", "r 683 5 122 139", "c 513 213 42", "c 615 213 42", "r 567 151 36 22", "r 711 151 36 22"]
+  - key: sensors
+    name: Sensor plugs
+    note: The reed switch on the door frame, and the microphone module that listens for the intercom.
+    shapes: ["r 317 5 92 139", "r 419 5 122 139"]
+  - key: leds
+    name: LED drivers
+    note: "Each LED runs from 3.3 V through 100 Ω, switched by a small MOSFET (Q1 to Q5) with a 10 kΩ gate pull-down."
+    shapes: ["r 829 320 80 103", "r 709 320 80 103", "r 589 320 80 103", "r 469 320 80 103", "r 349 320 80 103"]
+  - key: btnrc
+    name: Button filters
+    note: "For each button: a 10 kΩ pull-down, then 1 kΩ and 0.1 µF into the ESP32."
+    shapes: ["r 769 528 70 36", "r 649 528 70 36", "r 529 528 70 36"]

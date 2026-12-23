@@ -1,0 +1,178 @@
+/* Door Unlocker project page. Loaded only on /projects/door-unlocker/ (see extra_css), after garage.css:
+   the page reuses Garage's sections (.g-top, .g-section, .g-head, .g-split), its toggle (.seg), its
+   panel buttons (.pw-controls) and its board view (.pcb). This file adds the rest. */
+
+/* ---------- header and sections ---------- */
+.du .g-title { font-size: clamp(3.25rem, 10.5vw, 6.75rem); letter-spacing: -.035em; }
+.du-hero {
+  margin: 0; justify-self: end; width: clamp(18rem, 36vw, 28rem); max-width: 100%;
+  background: var(--panel); border-radius: 6px; padding: clamp(.75rem, 2.5vw, 1.25rem); box-shadow: 0 0 0 1px var(--panel-edge);
+}
+.du-hero img { display: block; width: 100%; height: auto; }
+@media (max-width: 52em) { .du-hero { justify-self: start; width: 100%; max-width: 30rem; } }
+.du .prose h2 { font-size: clamp(1.625rem, 3vw, 2rem); font-weight: 800; font-stretch: 115%; letter-spacing: -.015em; }
+.du .prose h2 + * { margin-top: .75rem; }
+.du-top { align-items: start; }
+.du-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- what it does (deskBuddy's stat table) ---------- */
+.du-traits {
+  width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9375rem; line-height: 1.4;
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;
+}
+.du-traits caption { caption-side: top; text-align: left; padding-bottom: .5rem; font-family: var(--mono); font-size: .8125rem; color: var(--ink-2); }
+.du-traits th, .du-traits td { padding: .55rem .8rem; text-align: left; vertical-align: top; }
+.du-traits thead th { font-family: var(--mono); font-size: .75rem; font-weight: 500; color: var(--ink-2); border-bottom: 1px solid var(--rule); }
+.du-traits tbody tr + tr > * { border-top: 1px solid var(--rule-soft); }
+.du-traits tbody th { font-weight: 700; white-space: nowrap; }
+.du-traits td { color: var(--ink-2); }
+
+/* ---------- the board: two sides (as deskBuddy's) ---------- */
+.du-flip { display: none; align-items: center; gap: .75rem; margin-bottom: .6rem; }
+.du-flip .lbl { margin: 0; }
+.js .du-flip { display: flex; }
+.du-face { position: relative; }
+.du-face + .du-face { margin-top: 1rem; }
+.js .du-face:not(.on), .js .du-list:not(.on) { display: none; }
+.du-list + .du-list { margin-top: 1rem; }
+.du-pcb .pcb-stage svg { inset: 0; width: 100%; height: 100%; }
+.du-pcb .pcb-hit > * { stroke-width: 3; }
+.du-pcb .seg button { padding: .4rem .9rem; font-size: .875rem; }
+
+/* ---------- try it: the door, the board's front and the phone app ----------
+   Wide: three columns. Medium: the door and the board on the left, the phone beside them.
+   Narrow: one column, with the log under the phone so new lines don't push the phone down. */
+.du-try {
+  display: grid; gap: 1rem; align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 24rem;
+  grid-template-areas: "door side phone" "door log phone";
+  grid-template-rows: auto 1fr;
+}
+.du-door { grid-area: door; min-width: 0; background: var(--panel); border-radius: 6px; padding: .75rem; box-shadow: 0 0 0 1px var(--panel-edge); }
+.du-side { grid-area: side; min-width: 0; display: grid; gap: .75rem; }
+.du-logbox { grid-area: log; min-width: 0; }
+.du-phone { grid-area: phone; min-width: 0; margin: 0; }
+.du-msg {
+  margin: 0 0 1rem; padding: .65rem .85rem;
+  border-left: 4px solid var(--accent); background: var(--sheet); font-size: .9375rem; line-height: 1.5;
+}
+.js .du-msg:not(.show) { display: none; }
+@media (max-width: 72em) {
+  .du-try {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-areas: "door phone" "side phone" "log phone";
+    grid-template-rows: auto auto 1fr;
+  }
+  .du-scene { max-width: 26rem; margin-inline: auto; }
+  .du-phone { position: sticky; top: 1rem; }
+}
+@media (max-width: 46em) {
+  .du-try { grid-template-columns: minmax(0, 1fr); grid-template-areas: "door" "side" "phone" "log"; grid-template-rows: none; }
+  .du-phone { position: static; }
+}
+
+/* the door, after scripts/virtual_door.html in the doorUnlocker repo */
+.du-scene { position: relative; aspect-ratio: 680 / 720; perspective: 1900px; perspective-origin: 40% 55%; overflow: hidden; border-radius: 4px; }
+.du-room { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.du-leaf {
+  position: absolute; left: 16.4706%; top: 10%; width: 43.5294%; height: 87.2222%;
+  margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+  transform-origin: 0 50%; transition: transform .85s cubic-bezier(.45, .05, .25, 1);
+}
+.du-leaf svg { display: block; width: 100%; height: 100%; overflow: visible; transition: filter .85s; }
+.du-leaf:disabled { cursor: default; }
+.du-leaf:not(:disabled):hover svg { filter: brightness(1.07); }
+.du-leaf.open { transform: rotateY(-72deg); }
+.du-leaf.open svg { filter: brightness(.74); }
+.du-leaf.open:not(:disabled):hover svg { filter: brightness(.82); }
+.du-tag { font: 650 16px var(--font); letter-spacing: 1px; fill: #8E949E; }
+.du-tag--leaf { fill: #C3CAD3; }
+.du-waves path { opacity: 0; }
+.du-waves.on path { animation: du-wave 1.2s ease-out infinite; }
+.du-waves.on path:nth-child(2) { animation-delay: .2s; }
+.du-waves.on path:nth-child(3) { animation-delay: .4s; }
+@keyframes du-wave { 0% { opacity: 0; } 20% { opacity: .95; } 100% { opacity: 0; } }
+.du-call { fill: #CFC9BC; }
+.du-call.on { fill: #FFC93C; animation: du-blink .5s step-end infinite; }
+.du-release { transition: transform .08s; }
+.du-release.down { transform: translateY(2px); }
+.du-release.down rect { fill: #CFC8BA; }
+.du-world { justify-content: center; }
+.du-world button:disabled { opacity: .45; cursor: default; }
+.du-world button:disabled:hover { border-color: #3A4752; }
+
+/* the board's front: the render, its five lights and three working buttons (render pixels: 1080 x 660) */
+.du-front { margin: 0; background: var(--panel); border-radius: 6px; padding: clamp(.6rem, 2vw, .9rem); box-shadow: 0 0 0 1px var(--panel-edge); }
+.du-board { position: relative; }
+.du-board img { display: block; width: 100%; height: auto; }
+.du-lights { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.du-led { opacity: 0; }
+.du-led.on, .du-led.slow, .du-led.blink, .du-led.fast { opacity: 1; }
+.du-led.slow { animation: du-blink 1s step-end infinite; }
+.du-led.blink { animation: du-blink .5s step-end infinite; }
+.du-led.fast { animation: du-blink .2s step-end infinite; }
+@keyframes du-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+.du-key {
+  position: absolute; top: calc(434 / 6.6 * 1%); left: calc((var(--x) - 50) / 10.8 * 1%);
+  width: calc(100 / 10.8 * 1%); height: calc(92 / 6.6 * 1%);
+  display: grid; place-items: center; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer;
+}
+.du-key span { position: relative; display: block; width: 72%; aspect-ratio: 1; border-radius: 8%; background: #2A2D32; box-shadow: inset 0 0 0 1px #3D424A; }
+.du-key span::after {
+  content: ""; position: absolute; inset: 19%; border-radius: 50%;
+  background: #111316; box-shadow: 0 0 0 1px #50565F, 0 1px 0 1px #050506; transition: transform .06s;
+}
+.du-key:disabled { cursor: default; }
+.du-key:not(:disabled):hover span::after { box-shadow: 0 0 0 1px #8A929C, 0 1px 0 1px #050506; }
+.du-key:not(:disabled):active span::after, .du-key.sent span::after { transform: scale(.88); background: #0A0B0D; }
+.du-front figcaption { margin-top: .6rem; font-size: .8125rem; line-height: 1.45; color: var(--panel-mute); }
+.du-front figcaption b { color: var(--panel-ink); font-weight: 650; }
+
+/* what the door is doing */
+.du-now { background: var(--sheet); border-left: 4px solid var(--accent); padding: .6rem .85rem .7rem; }
+.du-big { font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+.du-big[data-state="unlocked"] { color: var(--accent-ink); }
+.du-big[data-state="moving"] { color: var(--ink-2); }
+.du-chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem; }
+.du-chips span { font-size: .8125rem; line-height: 1.5; padding: 0 .55rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-2); }
+.du-chips span[data-on="true"] { color: var(--ink); border-color: var(--ink-2); }
+.du-count { margin-top: .55rem; font-size: .875rem; }
+.du-count.off { visibility: hidden; }
+.du-count p { font-weight: 650; }
+.du-bar { height: .375rem; margin-top: .3rem; border-radius: 999px; background: var(--rule-soft); overflow: hidden; }
+.du-bar div { height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .15s linear; }
+
+/* what the board says: the lines virtual_door.py prints, newest first */
+.du-logbox { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: .5rem .8rem .6rem; }
+.du-loghead { color: var(--ink-2); margin-bottom: .35rem; }
+.du-log { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-size: .875rem; line-height: 1.4; }
+.du-log li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: .5rem; }
+.du-log .du-t { font-family: var(--mono); font-size: .75rem; line-height: 1.85; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.du-log .du-empty { display: block; color: var(--ink-2); }
+
+/* the phone app, in a frame shaped like a phone (just a rounded frame on a phone); shorter on short screens */
+.du-handset {
+  position: relative; height: clamp(34rem, calc(100vh - 8rem), 40rem); max-width: 24rem; margin-inline: auto; padding: .5rem;
+  border-radius: 2.25rem; background: #050506; box-shadow: inset 0 0 0 1px #2B2F35, 0 0 0 1px var(--panel-edge);
+}
+.du-handset iframe {
+  position: relative; z-index: 1; display: block; width: 100%; height: 100%;
+  border: 0; border-radius: 1.75rem; background: #0F1012; visibility: hidden;
+}
+.du-handset.ready iframe { visibility: visible; }
+.du-wait { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; font-size: .875rem; color: var(--panel-mute); }
+.du-phone figcaption { max-width: 24rem; margin: .6rem auto 0; font-size: .8125rem; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 46em) {
+  .du-handset { height: min(40rem, calc(100vh - 3rem)); height: min(40rem, calc(100svh - 3rem)); }
+}
+@media (max-width: 26em) {
+  .du-handset { padding: 0; border-radius: 1.25rem; background: #0F1012; box-shadow: 0 0 0 1px var(--rule); }
+  .du-handset iframe { border-radius: 1.25rem; }
+}
+
+/* No motion: the site already stops every animation and transition. Blinking lights then show
+   at half brightness, the intercom's sound waves stay drawn, and the servos jump (door-unlocker.js). */
+@media (prefers-reduced-motion: reduce) {
+  .du-led.slow, .du-led.blink, .du-led.fast { opacity: .5; }
+  .du-waves.on path { opacity: .8; }
+}

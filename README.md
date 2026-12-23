@@ -11,9 +11,10 @@ My personal site. Built with Jekyll and published by GitHub Pages from `master`.
 | Jobs, design team, teaching (one file each) | `_experience/` |
 | Course list | `_data/courses.yml` |
 | Nav, email and social links | `_config.yml` |
-| Styles | `assets/css/site.css` (whole site), plus one file per custom page, e.g. `garage.css` and `deskbuddy.css` (which also loads `garage.css`) |
-| Scripts | `assets/js/site.js` (theme toggle, image lightbox), `assets/js/garage.js`, `assets/js/deskbuddy.js` |
+| Styles | `assets/css/site.css` (whole site), plus one file per custom page, e.g. `garage.css`, `deskbuddy.css` and `door-unlocker.css` (the last two also load `garage.css`) |
+| Scripts | `assets/js/site.js` (theme toggle, image lightbox), `assets/js/garage.js`, `assets/js/deskbuddy.js`, `assets/js/door-unlocker.js` |
 | deskBuddy board parts | `_data/deskbuddy_pcb.yml` |
+| Door Unlocker board parts | `_data/door_unlocker_pcb.yml` |
 
 ## Adding a project
 

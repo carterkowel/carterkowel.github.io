@@ -1,0 +1,128 @@
+---
+layout: default
+title: Door Unlocker
+summary: An ESP32 board that unlocks my apartment door from my phone, buzzes people into the building and tells me when the intercom rings.
+date: 2026-12-22                 # firmware v2 and the phone app; Carter chose this over July, the first prototype. The day sets the order
+section: hardware
+# Not labelled "Vibe coded" for now (Carter, Dec 23 2026). Firmware v2 and the phone app were written with Claude, but he
+# hasn't decided how the label and Hide slop should treat hardware projects with vibe-coded firmware. Ask him before changing it.
+areas: [PCB design, Electronics, Firmware, Software]
+tags: [ESP32, C++, PlatformIO, FreeRTOS, MQTT/TLS, EMQX, Web app, HMAC signing, ntfy, Altium, PCB design, Unit testing]
+thumb: /assets/img/door-unlocker/thumb.webp
+card: /assets/img/door-unlocker/card.webp
+card_fit: contain
+og_image: /assets/img/door-unlocker/og.jpg
+interactive: true
+# Reuses Garage's section, toggle, panel-button and board styles; door-unlocker.css adds the rest.
+extra_css: [/assets/css/garage.css, /assets/css/door-unlocker.css]
+extra_js: [/assets/js/door-unlocker.js]
+detail: "An ESP32 with two servos: one turns the deadbolt, the other presses the intercom's door-release button. The custom board and the phone app are in progress, and you can try both on this page."
+short: "Door Unlocker"
+# Repo: https://github.com/carterkowel/doorUnlocker (public)
+---
+{%- comment -%}
+  Drafted in the doorUnlocker repo's Claude session (Dec 22-23 2026). Carter likes it as a first version and may
+  rewrite it later. Facts are from that repo (README, firmware, Gerbers, BOM). Rev A has not been built, and firmware
+  v2 hasn't run on hardware, so don't say it runs the door until Carter has tested it.
+  The Try it section needs the doorUnlocker Pages site (https://carterkowel.github.io/doorUnlocker/) to have
+  web/js/virtual-door.js and the app's embed mode; see planning/door-unlocker/README.md.
+{%- endcomment %}
+<article class="du">
+  <div class="wrap">
+    <p class="crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
+
+    <header class="g-top">
+      <div class="g-top-text">
+        <h1 class="g-title">Door Unlocker</h1>
+        <p class="lede">An ESP32 board that unlocks my apartment door from my phone. One servo turns the deadbolt, a second presses the intercom's button that opens the building's front door, and a microphone tells my phone when the intercom rings.</p>
+        <dl class="titleblock">
+          <div><dt>Status</dt><dd>In progress</dd></div>
+          <div><dt>Board</dt><dd>Rev A, ESP32</dd></div>
+          <div><dt>Firmware</dt><dd>C++, PlatformIO</dd></div>
+          <div><dt>App</dt><dd>Web app over MQTT</dd></div>
+        </dl>
+      </div>
+      <figure class="du-hero">
+        <img src="{{ '/assets/img/door-unlocker/board-top.webp' | relative_url }}" width="1080" height="660"
+             alt="The front of the Door Unlocker board in black soldermask: LOCK, BUZZ, AUTO LOCK, OPEN and WIFI over five icons, with three buttons under the first three">
+      </figure>
+    </header>
+
+    <section class="g-section g-split" aria-labelledby="idea">
+      <div class="prose">
+        <h2 id="idea">The idea</h2>
+        <p>I wanted to unlock my door from my phone without replacing the lock. The board drives two servos: one turns the deadbolt's thumb turn, and the other presses the button on my apartment's intercom that buzzes people into the building. A reed switch tells it whether the door is open.</p>
+        <p>It locks itself. With auto-lock on, it locks a minute after the door shuts, and if I unlock it and nobody opens the door, it locks again after two minutes. If it loses power, it comes back locked.</p>
+        <p>The three buttons on the front work without the network, and five backlit icons show what it's doing.</p>
+        <p>It's still in progress. My first prototype, on a breadboard, has worked since July. The custom board is designed but not made yet, and the new firmware and the app are tested on my PC but haven't run the door yet.</p>
+      </div>
+      <table class="du-traits">
+        <caption>What it does</caption>
+        <thead><tr><th scope="col">From</th><th scope="col">What</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">My phone</th><td>Hold to unlock, tap to lock, buzz someone in, auto-lock on or off</td></tr>
+          <tr><th scope="row">The board</th><td>LOCK, BUZZ and AUTO LOCK buttons</td></tr>
+          <tr><th scope="row">The door</th><td>Auto-lock after it shuts</td></tr>
+          <tr><th scope="row">The intercom</th><td>A notification when someone rings</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="g-section" aria-labelledby="try-h">
+      <div class="g-head">
+        <h2 id="try-h">Try it</h2>
+        <p>This is the firmware's logic, ported to JavaScript and running in your browser, with the real phone app beside it. Press the board's buttons, hold the app's big button, open the door or ring the intercom. The delays here are 15 and 30 seconds instead of 60 and 120.</p>
+      </div>
+      {% include door-unlocker/try.html %}
+    </section>
+
+    <section class="g-section g-split g-split--wide du-top" aria-labelledby="how">
+      <div class="prose">
+        <h2 id="how">How it works</h2>
+        <p>The board and my phone both connect to an MQTT broker, EMQX's free serverless tier. The board connects over TLS and checks the broker's certificate. The app is a web app hosted on GitHub Pages and added to my iPhone's home screen. It talks to the broker over secure WebSockets, so there's no server of my own to run. The board keeps its state in retained messages, so the app shows the door as soon as it connects.</p>
+        <p>Anyone with the broker login could send commands, so the ones that let someone in are signed: unlocking, buzzing, turning auto-lock off and changing settings. Each phone has its own key. The board checks an HMAC-SHA256 over the topic, the command and the time, refuses a command more than 60 seconds from its own clock, and never takes the same signature twice. Locking needs no signature.</p>
+        <p>A web app on iOS can't listen in the background, so alerts go through ntfy. The microphone listens for the intercom's 840 Hz tone with the Goertzel algorithm, and the board posts to ntfy when it hears it.</p>
+      </div>
+      <div class="prose">
+        <h3>What the lights mean</h3>
+        <ul>
+          <li><b>LOCK</b> is on while locked. It blinks fast while the bolt moves, or while it waits for the door to shut before locking.</li>
+          <li><b>BUZZ</b> is on while the arm presses the intercom's button, and blinks for 10 seconds after the intercom rings.</li>
+          <li><b>AUTO LOCK</b> is on while auto-lock is on and blinks during a countdown.</li>
+          <li><b>OPEN</b> is on while the door is open.</li>
+          <li><b>WIFI</b> is on when it's connected to the broker. It blinks slowly with Wi-Fi but no broker, and fast with no Wi-Fi.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="g-section" aria-labelledby="board-h">
+      <div class="g-head">
+        <h2 id="board-h">The board</h2>
+        {%- comment -%} Rev A has not been built (Carter, Dec 23 2026). Rev B is planned with JLCPCB assembly of the bottom
+        side. On rev A the black soldermask covers the icons (the Gerbers have no mask opening over them); rev B opens it.
+        Say how they light only once Carter has seen a lit board. {%- endcomment %}
+        <p>Rev A is a 90 × 55 mm, two-layer board I designed in Altium. Every surface-mount part is on the back, so the front is just the buttons and five icons, each cut out of the front copper over a yellow LED on the back.</p>
+      </div>
+      {% include door-unlocker/board.html %}
+    </section>
+
+    <section class="g-section g-split g-split--wide du-top" aria-labelledby="fw-h">
+      <div class="prose">
+        <h2 id="fw-h">Firmware</h2>
+        <p>The firmware is C++ on the Arduino framework with PlatformIO, split into FreeRTOS tasks so the network never holds up the door.</p>
+        <ul>
+          <li>Every door decision lives in one pure C++ library with no Arduino code, so it unit-tests on a PC, including a randomized simulation.</li>
+          <li>A cold boot locks the door. A warm reset picks up where it left off, and if it keeps resetting, it stops moving the bolt on its own.</li>
+          <li>Requests to move the bolt never queue up: the latest one wins.</li>
+          <li>Updates go over Wi-Fi at home. A new build runs on trial: if it restarts before it has run for a minute with Wi-Fi up, the board goes back to the old one.</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h3>The door on this page</h3>
+        <p>The demo above runs a JavaScript port of the same door logic, command signing and settings. It was checked against the firmware's C++ over more than a million random steps. The app beside it is the same code my phone runs, in a demo mode that signs with a public key the real door doesn't accept.</p>
+        <p><a href="https://github.com/carterkowel/doorUnlocker">The code is on GitHub</a>.</p>
+      </div>
+    </section>
+
+  </div>
+</article>

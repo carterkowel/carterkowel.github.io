@@ -1,0 +1,57 @@
+{%- comment -%}
+  The board: renders of both sides. Pick a side, then point at a part in the list (or on the board) to dim
+  the rest and outline it. Parts and their outlines are in _data/door_unlocker_pcb.yml. The same pattern as
+  deskBuddy's board: Garage's .pcb styles (garage.css) and outline helper (garage/board-shapes.html).
+  The renders are drawn from the rev A Gerbers until there are Altium renders (see the figcaption).
+{%- endcomment -%}
+{%- assign pcb = site.data.door_unlocker_pcb %}
+<div class="pcb du-pcb" data-side="top">
+  <figure class="pcb-fig">
+    <div class="du-flip">
+      <span class="lbl" id="du-side-lbl">Side</span>
+      <div class="seg" role="group" aria-labelledby="du-side-lbl">
+        <button type="button" data-side="top" aria-pressed="true">Front</button>
+        <button type="button" data-side="bottom" aria-pressed="false">Back</button>
+      </div>
+    </div>
+    <div class="pcb-stage">
+      {%- for side in pcb %}
+      {%- assign s = side[0] %}
+      <div class="du-face{% if s == 'top' %} on{% endif %}" data-face="{{ s }}">
+        {%- if s == "top" %}
+        <img src="{{ '/assets/img/door-unlocker/board-top.webp' | relative_url }}" width="1080" height="660" loading="lazy"
+             alt="The front of the Door Unlocker board in black soldermask: LOCK, BUZZ, AUTO LOCK, OPEN and WIFI over five icons, three buttons under the first three, an icon over each plug along the top edge, and the text Door Unlocker V1, Carter Kowel 2026">
+        {%- else %}
+        <img src="{{ '/assets/img/door-unlocker/board-bottom.webp' | relative_url }}" width="1080" height="660" loading="lazy"
+             alt="The back of the Door Unlocker board: USB-C and the CP2102N in the top left, plugs for the reed switch, microphone and both servos along the top, the barrel jack in the top right, the ESP32 module in the bottom left, and a row of five LED drivers across the middle">
+        {%- endif %}
+        <svg viewBox="0 0 1080 660" aria-hidden="true">
+          <mask id="du-mask-{{ s }}" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="660">
+            <rect width="1080" height="660" fill="#fff"/>
+            {%- for p in side[1] %}
+            <g class="pcb-hole" data-part="{{ p.key }}">{% include garage/board-shapes.html p=p %}</g>
+            {%- endfor %}
+          </mask>
+          <path class="pcb-dim" d="M0 0H1080V660H0Z" mask="url(#du-mask-{{ s }})"/>
+          {%- for p in side[1] %}
+          <g class="pcb-hit" data-part="{{ p.key }}">{% include garage/board-shapes.html p=p %}</g>
+          {%- endfor %}
+        </svg>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- comment -%} DRAFT: once there are Altium renders, say "Rev A, rendered in Altium." {%- endcomment %}
+    <figcaption>Rev A, drawn from its Gerbers. The back is seen from below, so it's mirrored.</figcaption>
+  </figure>
+
+  <div class="pcb-side">
+    <p class="pcb-hint">Point at a part to find it on the board.</p>
+    {%- for side in pcb %}
+    <ul class="pcb-parts du-list{% if side[0] == 'top' %} on{% endif %}" data-face="{{ side[0] }}" aria-label="Parts on the {% if side[0] == 'top' %}front{% else %}back{% endif %}">
+      {%- for p in side[1] %}
+      <li><button type="button" data-part="{{ p.key }}" aria-pressed="false"><b>{{ p.name }}</b><span>{{ p.note }}</span></button></li>
+      {%- endfor %}
+    </ul>
+    {%- endfor %}
+  </div>
+</div>
