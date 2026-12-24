@@ -72,7 +72,7 @@ Build output goes outside the repo because the repo sits in a synced folder.
 - It reads statement files you download. Never say it connects to bank accounts. BMO is CSV and PDF; Scotiabank is CSV only (never say it reads Scotiabank PDFs).
 - All images are from the live demo, which uses made-up data. The hero is the animated `tour.webp`; under reduced motion the page shows `overview-light.webp` instead (`image_still`). The tour still shows the menu from before the Month in review update; Carter wants it left as it is for now. Card and thumbnail are the top-left 4:3 crop of the light overview (the left 2400×1800 of the original). Screenshots are WebP at quality 90, the card and thumbnail at 88.
 - Originals are in `planning/moneytracker/`: 2880×1800 desktop PNGs, the 2400×2532 phone pair and the tour GIF. Spares from the current demo: the dark versions of Month in review, Your cards in use, the merchant page and the card comparison; the Help page; and Month in review on a phone, light and dark separately (1170×2532). Older spares from before the Month in review update: monthly chart, budget, split, dark transactions, and phone shots of the habits and the overview.
-- Once the deskBuddy page is live (not before), add the bullet "The eating-out score also goes to my desk gadget over MQTT, so I see it without opening the app." with "desk gadget" linked to `/projects/deskbuddy/`, and add paho-mqtt to "Built with".
+- The eating-out score goes to deskBuddy over MQTT (paho-mqtt is in "Built with"), and the bullet that says so links "desk gadget" to the deskBuddy page.
 
 ## deskBuddy (`_projects/deskbuddy.html`)
 

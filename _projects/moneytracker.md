@@ -17,7 +17,7 @@ extra_css: [/assets/css/moneytracker.css]
 facts:
   - {label: "When", value: "Jun – Aug 2025, rebuilt Dec 2026"}
   - {label: "Links", value: "[Live demo](https://ckowel01.pythonanywhere.com)&emsp;[Code](https://github.com/carterkowel/moneyTracker)"}   # not " · ": Overpass draws the dot against the next word
-  - {label: "Built with", value: "Python, Dash, Plotly, pandas, SQLite, scikit-learn, AG Grid, PyMuPDF, Flask, pytest"}
+  - {label: "Built with", value: "Python, Dash, Plotly, pandas, SQLite, scikit-learn, AG Grid, PyMuPDF, Flask, paho-mqtt, pytest"}
 ---
 {%- assign m = '/assets/img/projects/moneytracker/' | relative_url -%}
 
@@ -26,6 +26,7 @@ facts:
 - A backtest replays past months, training only on what came before, to choose how sure the model must be before it labels anything by itself.
 - The overview is built around habits: a typical month (the median, with travel set aside), eating out vs groceries, rides vs transit, budgets with pacing, and trips.
 - Month in review puts last month on one page: the eating-out score, spending against a typical month, how many of the last 12 months came in under my eating-out target, and what's worth a look, like a price rise, new places or a refund. A note I leave for next month shows up in the next review.
+- The eating-out score also goes to my [desk gadget]({{ '/projects/deskbuddy/' | relative_url }}) over MQTT, so I see it without opening the app.
 - Your cards in use says which of my cards to use for each kind of spending, including when to switch once a monthly cap is reached, and lists purchase by purchase where the other card would have earned more. It knows Costco takes only Mastercard and Loblaw's grocery stores don't take Amex.
 - Every merchant has its own page: spending by month and by weekday, the latest purchases, and how it's labeled. Changing its category there updates every past purchase and adds a rule for new ones.
 - Tools: a card comparison across 9 Canadian credit cards with monthly caps and the best two-card split, a 50/30/20 budget against take-home pay, a recurring-charge finder that flags price rises, and a what-if planner that prices small changes, like eating out two fewer times a month, from my past year.
