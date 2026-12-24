@@ -68,7 +68,7 @@ short: "deskBuddy"
         <div class="db-flow-grid">
           <div class="db-node db-src" style="--r: 1">
             <b>iPhone Shortcuts</b>
-            <span>Apple Health: Watch rides, Hevy lifts and sleep. Screen Time: today's time in each app.</span>
+            <span>Apple Health: Watch rides and sleep. Screen Time: today's time in each app.</span>
             <em class="db-via">HTTP POST over home Wi-Fi</em>
           </div>
           <div class="db-arrow" style="--r: 1" aria-hidden="true"><span>HTTP POST<br>home Wi-Fi</span></div>
@@ -104,7 +104,7 @@ short: "deskBuddy"
         </div>
       </figure>
       <div class="prose db-after">
-        <p>An iPhone Shortcut reads the last 7 days from Apple Health and POSTs them to a small REST API on the device over home Wi-Fi. My Apple Watch rides, Hevy lifting sessions and Watch sleep all land in Apple Health, so one Shortcut covers fitness and sleep. The same Shortcut also reads today's Screen Time with the Get App &amp; Website Activity action. <a href="{{ '/projects/moneytracker/' | relative_url }}">moneyTracker</a>, my spending tracker, publishes a spending score to an MQTT broker, and deskBuddy subscribes over TLS.</p>
+        <p>An iPhone Shortcut reads the last 7 days from Apple Health and POSTs them to a small REST API on the device over home Wi-Fi. My Apple Watch rides and sleep both land in Apple Health, so one Shortcut covers fitness and sleep. The same Shortcut also reads today's Screen Time with the Get App &amp; Website Activity action. <a href="{{ '/projects/moneytracker/' | relative_url }}">moneyTracker</a>, my spending tracker, publishes a spending score to an MQTT broker, and deskBuddy subscribes over TLS.</p>
         <p>Each stat becomes a score from 1 to 10, where 7 means on target, the same convention moneyTracker uses. Each stat has a small anchor table, and values between anchors are interpolated linearly. For sleep, 5 hours is a 1, 7 hours is a 7 and 8 hours is a 10. The mood is the average of the scores that are up to date.</p>
         <p>Being offline is normal. If my laptop is off, deskBuddy keeps the last good money score and shows how old it is. The phone always resends the last 7 days, so a missed sync fixes itself on the next one.</p>
       </div>
