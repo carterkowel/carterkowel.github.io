@@ -21,14 +21,17 @@ facts:
 ---
 {%- assign m = '/assets/img/projects/moneytracker/' | relative_url -%}
 
-- Imports BMO and Scotiabank CSV exports and BMO PDF statements. Each PDF is checked against the statement's own subtotal, and transactions already imported are skipped, so overlapping statements are safe.
-- Labels transactions on the machine itself; nothing is sent to an outside service. It tries my own rules first, then what I called that merchant before, then a small scikit-learn model trained on fragments of merchant names. Each label comes with a confidence and a plain-English reason. Unsure ones go to a review queue, and each correction teaches it.
+- Imports BMO and Scotiabank CSV exports and BMO PDF statements. Each PDF is checked against the statement's own subtotal, and transactions already imported are skipped, so overlapping statements are safe. A check shows which months of each card are in and names any gap a missing statement left.
+- Labels transactions on the machine itself; nothing is sent to an outside service. It tries my own rules first, then what I called that merchant before, then a small scikit-learn model trained on fragments of merchant names. Each label comes with a confidence and a plain-English reason. Unsure ones go to a review queue, and each correction teaches it. It learns only from labels I set or accept, never from its own guesses.
 - A backtest replays past months, training only on what came before, to choose how sure the model must be before it labels anything by itself.
 - The overview is built around habits: a typical month (the median, with travel set aside), eating out vs groceries, rides vs transit, budgets with pacing, and trips.
-- Tools: a card comparison across 9 Canadian credit cards with monthly caps and the best two-card split, a 50/30/20 budget against take-home pay, and a recurring-charge finder that flags price rises.
-- Tags, split transactions, undo, CSV export, and light and dark themes with chart colours checked for colour-blind readers.
-- The live demo gives each visitor a private sandbox. A fictional "Demo Bank" hands out signed statements to import, and the demo refuses any other file, so real bank data never reaches the server. In one demo import of 63 new transactions, it labeled 58 by itself, all correctly, suggested 2 for a quick check, and left 3 for me.
-- 332 automated tests. Hosted on the PythonAnywhere free tier.
+- Month in review puts last month on one page: the eating-out score, spending against a typical month, how many of the last 12 months came in under my eating-out target, and what's worth a look, like a price rise, new places or a refund. A note I leave for next month shows up in the next review.
+- Your cards in use says which of my cards to use for each kind of spending, including when to switch once a monthly cap is reached, and lists purchase by purchase where the other card would have earned more. It knows Costco takes only Mastercard and Loblaw's grocery stores don't take Amex.
+- Every merchant has its own page: spending by month and by weekday, the latest purchases, and how it's labeled. Changing its category there updates every past purchase and adds a rule for new ones.
+- Tools: a card comparison across 9 Canadian credit cards with monthly caps and the best two-card split, a 50/30/20 budget against take-home pay, a recurring-charge finder that flags price rises, and a what-if planner that prices small changes, like eating out two fewer times a month, from my past year.
+- Tags, split transactions, undo, CSV export, a Help page, and light and dark themes with chart colours checked for colour-blind readers. Styles and icons ship with the app, so pages load nothing from other sites.
+- The live demo gives each visitor a private sandbox. A fictional "Demo Bank" hands out signed statements to import, and the demo refuses any other file, so real bank data never reaches the server. In one demo import of 66 new transactions, it labeled 61 by itself, all correctly, suggested 2 for a quick check, both right, and left 3 for me.
+- 456 automated tests. Hosted on the PythonAnywhere free tier.
 
 ## The rebuild
 
@@ -42,6 +45,10 @@ I built the first version in summer 2025. In December 2026 I rebuilt it. Storage
     <figcaption>Overview: last month against a typical month, needs and wants, and spending habits.</figcaption>
   </figure>
   <figure>
+    <a href="{{ m }}month-in-review-light.webp" data-lightbox><img src="{{ m }}month-in-review-light.webp" width="1920" height="1200" loading="lazy" alt="Month in review: last month on one page, against a typical month, with what's worth a look."></a>
+    <figcaption>Month in review: last month on one page, against a typical month, with what's worth a look.</figcaption>
+  </figure>
+  <figure>
     <a href="{{ m }}review-queue.webp" data-lightbox><img src="{{ m }}review-queue.webp" width="1920" height="1200" loading="lazy" alt="Review queue after an import: a suggested category and the reason for each."></a>
     <figcaption>Review queue after an import: a suggested category and the reason for each.</figcaption>
   </figure>
@@ -50,8 +57,24 @@ I built the first version in summer 2025. In December 2026 I rebuilt it. Storage
     <figcaption>Import preview: each statement checked and every transaction labeled before anything is saved.</figcaption>
   </figure>
   <figure>
+    <a href="{{ m }}import-check.webp" data-lightbox><img src="{{ m }}import-check.webp" width="1920" height="1200" loading="lazy" alt="Have you imported everything? Each card's months, and any gap a missing statement left."></a>
+    <figcaption>Have you imported everything? Each card's months, and any gap a missing statement left.</figcaption>
+  </figure>
+  <figure>
+    <a href="{{ m }}cards-in-use-light.webp" data-lightbox><img src="{{ m }}cards-in-use-light.webp" width="1920" height="1200" loading="lazy" alt="Your cards in use: which card to use for what, and what paying with the other one cost."></a>
+    <figcaption>Your cards in use: which card to use for what, and what paying with the other one cost.</figcaption>
+  </figure>
+  <figure>
     <a href="{{ m }}card-comparison-light.webp" data-lightbox><img src="{{ m }}card-comparison-light.webp" width="1920" height="1200" loading="lazy" alt="Card comparison: cards ranked by what you'd keep after fees."></a>
     <figcaption>Card comparison: cards ranked by what you'd keep after fees.</figcaption>
+  </figure>
+  <figure>
+    <a href="{{ m }}what-if-planner.webp" data-lightbox><img src="{{ m }}what-if-planner.webp" width="1920" height="1200" loading="lazy" alt="What-if planner: small changes priced from a typical month, and how soon they pay for a goal."></a>
+    <figcaption>What-if planner: small changes priced from a typical month, and how soon they pay for a goal.</figcaption>
+  </figure>
+  <figure>
+    <a href="{{ m }}merchant-page-light.webp" data-lightbox><img src="{{ m }}merchant-page-light.webp" width="1920" height="1200" loading="lazy" alt="A merchant's page: spending by month and by weekday, and how it's labeled."></a>
+    <figcaption>A merchant's page: spending by month and by weekday, and how it's labeled.</figcaption>
   </figure>
   <figure>
     <a href="{{ m }}recurring-charges.webp" data-lightbox><img src="{{ m }}recurring-charges.webp" width="1920" height="1200" loading="lazy" alt="Recurring charges, with price rises flagged."></a>
@@ -62,7 +85,7 @@ I built the first version in summer 2025. In December 2026 I rebuilt it. Storage
     <figcaption>The overview in the dark theme.</figcaption>
   </figure>
   <figure>
-    <a href="{{ m }}phone-light-and-dark.webp" data-lightbox><img src="{{ m }}phone-light-and-dark.webp" width="1200" height="1266" loading="lazy" alt="On a phone, in light and dark."></a>
-    <figcaption>On a phone, in light and dark.</figcaption>
+    <a href="{{ m }}phone-light-and-dark.webp" data-lightbox><img src="{{ m }}phone-light-and-dark.webp" width="1200" height="1266" loading="lazy" alt="Month in review on a phone, in light and dark."></a>
+    <figcaption>Month in review on a phone, in light and dark.</figcaption>
   </figure>
 </div>
