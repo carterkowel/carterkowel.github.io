@@ -193,6 +193,50 @@ function initTry() {
       return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
     };
 
+    // The street: when the intercom rings, the visitor presses the call button. While the intercom's key is held
+    // down the strike buzzes: they push the building door open and walk into the lobby, and its closer pulls it
+    // shut. A little later someone else comes along.
+    const street = (() => {
+      const el = $("du-street"), strike = $("du-strike"), led = $("du-cled");
+      let vis = "wait", ringing = false, down = false, timers = [];
+      const show = (s) => { vis = s; el.dataset.vis = s; };
+      const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+      function arrive() {   // nobody there: someone steps up at once
+        if (vis !== "gone") return;
+        timers.forEach(clearTimeout);
+        timers = [];
+        show("wait");
+      }
+      return {
+        ring(on) {
+          if (on && !ringing) {
+            arrive();
+            if (vis === "wait") {
+              el.classList.add("calling");
+              setTimeout(() => el.classList.remove("calling"), 900);
+            }
+          }
+          ringing = on;
+        },
+        key(isDown) {
+          if (isDown === down) return;
+          down = isDown;
+          strike.classList.toggle("on", down);
+          led.classList.toggle("on", down);
+          if (!down) return;
+          arrive();
+          if (vis !== "wait") return;
+          later(150, () => show("walk"));                      // they hear it and step to the door
+          later(800, () => { el.dataset.entry = "open"; });    // a push, and it swings in
+          later(1250, () => show("enter"));                    // through, and into the lobby
+          later(2700, () => show("fade"));
+          later(3300, () => { el.dataset.entry = "shut"; });   // the closer pulls it shut
+          later(3350, () => show("gone"));
+          later(7350, () => { if (vis === "gone") show("wait"); });
+        },
+      };
+    })();
+
     // The servos: [ms, degrees] points from view(), on performance.now()'s clock, played back on frames.
     let v = null, boltFrames = [[0, 0]], buzzFrames = [[0, 0]], boltKey = "", buzzKey = "", raf = 0;
     const keyOf = (fr) => (fr.length === 1 ? `at rest ${fr[0][1]}` : JSON.stringify(fr));
@@ -217,10 +261,11 @@ function initTry() {
         f = clamp01((at(boltFrames, t) - A.unlock) / (A.lock - A.unlock));
         g = clamp01((A.idle - at(buzzFrames, t)) / (A.idle - A.press));
       }
-      turn.setAttribute("transform", `rotate(${(f * 90).toFixed(2)} 236 268)`);
-      boltEl.setAttribute("transform", `translate(${(f * 14).toFixed(2)} 0)`);
-      arm.setAttribute("transform", `rotate(${(198.4 - 45 * g).toFixed(2)} 574 404)`);
+      turn.setAttribute("transform", `rotate(${(106 * f - 53).toFixed(2)} 236 270)`);   // the servo horn, 53 degrees either side
+      boltEl.setAttribute("transform", `translate(${(16 * f).toFixed(2)} 0)`);
+      arm.setAttribute("transform", `rotate(${(45 * g).toFixed(2)} 586 224)`);           // the cam turns up onto the key
       release.classList.toggle("down", g > 0.92);
+      street.key(g > 0.92);
     }
     function animate() {
       raf = 0;
@@ -264,6 +309,7 @@ function initTry() {
       put("du-net-btn", v.net === "off" ? "Bring the Wi-Fi back" : "Cut the Wi-Fi");
       $("du-waves").classList.toggle("on", v.ringing);
       $("du-call").classList.toggle("on", v.ringing);
+      street.ring(v.ringing);
 
       if (!selfTest) {
         for (const k in leds) {

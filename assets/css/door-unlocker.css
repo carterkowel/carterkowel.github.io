@@ -63,7 +63,7 @@
     grid-template-areas: "door phone" "side phone" "log phone";
     grid-template-rows: auto auto 1fr;
   }
-  .du-scene { max-width: 26rem; margin-inline: auto; }
+  .du-art { max-width: 26rem; margin-inline: auto; }
   .du-phone { position: sticky; top: 1rem; }
 }
 @media (max-width: 46em) {
@@ -71,32 +71,90 @@
   .du-phone { position: static; }
 }
 
-/* the door, after scripts/virtual_door.html in the doorUnlocker repo */
-.du-scene { position: relative; aspect-ratio: 680 / 720; perspective: 1900px; perspective-origin: 40% 55%; overflow: hidden; border-radius: 4px; }
-.du-room { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.du-leaf {
-  position: absolute; left: 16.4706%; top: 10%; width: 43.5294%; height: 87.2222%;
-  margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
-  transform-origin: 0 50%; transition: transform .85s cubic-bezier(.45, .05, .25, 1);
-}
-.du-leaf svg { display: block; width: 100%; height: 100%; overflow: visible; transition: filter .85s; }
-.du-leaf:disabled { cursor: default; }
-.du-leaf:not(:disabled):hover svg { filter: brightness(1.07); }
-.du-leaf.open { transform: rotateY(-72deg); }
-.du-leaf.open svg { filter: brightness(.74); }
-.du-leaf.open:not(:disabled):hover svg { filter: brightness(.82); }
-.du-tag { font: 650 16px var(--font); letter-spacing: 1px; fill: #8E949E; }
-.du-tag--leaf { fill: #C3CAD3; }
+/* the door and the street, as in scripts/virtual_door.html in the doorUnlocker repo */
+/* The stage: the room with the door (CSS 3D, its camera matched to the corridor drawn behind the door), then the
+   street, where the building's door swings into a lobby drawn to its own camera. Perspective in cqw keeps each camera
+   in step with its drawing at any width. */
+.du-art { container-type: inline-size; display: grid; gap: 10px; }
+.du-scene { position: relative; aspect-ratio: 680 / 720; overflow: hidden; border-radius: 6px 6px 3px 3px; background: #E6E0D6;
+  perspective: 191.18cqw; perspective-origin: 50% 51.94%; }
+.du-room, .du-closer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.du-closer { pointer-events: none; opacity: 0; transition: opacity .1s linear; }
+.du-leaf { position: absolute; left: 16.4706%; top: 10%; width: 43.5294%; height: 87.2222%; margin: 0; padding: 0; border: 0;
+  background: none; cursor: pointer; transform-origin: 0 50%; transform-style: preserve-3d;
+  transition: transform 1.1s cubic-bezier(.4, .1, .2, 1); }
+.du-leaf-face { display: block; width: 100%; height: 100%; overflow: visible; transition: filter 1.1s; }
+.du-edge { position: absolute; left: 100%; top: 0; width: 4.73%; height: 100%; transform-origin: 0 50%;
+  transform: rotateY(90deg); backface-visibility: hidden; }
+.du-edge svg { display: block; width: 100%; height: 100%; }
+.du-leaf.open { transform: rotateY(-70deg); }
+.du-leaf.open .du-leaf-face { filter: brightness(.74); }
+.du-arm-shut { transition: opacity .2s linear .95s; }
+.du-leaf.open .du-arm-shut { opacity: 0; transition: opacity .15s linear; }
+.du-leaf.open ~ .du-closer { opacity: 1; transition: opacity .2s linear .9s; }
+.du-lbl { font: 700 20px var(--font); letter-spacing: 1.5px; fill: #5B544A; }
+.du-lbl-wood { fill: #F3E6D3; }
+.du-intercom-key { fill: #DDD8CE; transition: fill .06s linear; }
+.du-intercom-key.down { fill: #B5AE9F; }
 .du-waves path { opacity: 0; }
 .du-waves.on path { animation: du-wave 1.2s ease-out infinite; }
 .du-waves.on path:nth-child(2) { animation-delay: .2s; }
 .du-waves.on path:nth-child(3) { animation-delay: .4s; }
 @keyframes du-wave { 0% { opacity: 0; } 20% { opacity: .95; } 100% { opacity: 0; } }
-.du-call { fill: #CFC9BC; }
-.du-call.on { fill: #FFC93C; animation: du-blink .5s step-end infinite; }
-.du-release { transition: transform .08s; }
-.du-release.down { transform: translateY(2px); }
-.du-release.down rect { fill: #CFC8BA; }
+
+.du-street { position: relative; aspect-ratio: 680 / 260; overflow: hidden; border-radius: 3px 3px 6px 6px; background: #BAB4AA;
+  perspective: 57.35cqw; perspective-origin: 52.57% 40%; }
+.du-street > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.du-entry { position: absolute; left: 41.1%; top: 24%; width: 12.24%; height: 67%;
+  transform-origin: 0 50%; transition: transform 1.4s cubic-bezier(.5, 0, .4, 1); }
+.du-entry svg { display: block; width: 100%; height: 100%; transition: filter 1s; }
+.du-street[data-entry="open"] .du-entry { transform: rotateY(68deg); transition: transform 1s cubic-bezier(.3, .1, .3, 1); }
+.du-street[data-entry="open"] .du-entry svg { filter: brightness(.86); }
+.du-strike { opacity: 0; }
+.du-strike.on { opacity: 1; animation: du-bzz .16s steps(2) infinite; }
+@keyframes du-bzz { 0% { opacity: 1; } 50% { opacity: .25; } }
+.du-callbtn { fill: #8C949A; transition: fill .2s; }
+.du-callbtn.on { fill: #F0A54A; }
+.du-cled { fill: #454B51; transition: fill .12s; }
+.du-cled.on { fill: #5FD06C; }
+.du-street-lbl { font: 600 12.5px var(--mono); letter-spacing: 0.75px; }
+/* the visitor: waits by the call box, walks to the door, and is seen from behind walking into the lobby */
+.du-fig .bob, .du-fig .thigh, .du-fig .shin, .du-fig .arm { transform-box: fill-box; transform-origin: center; }
+.du-fig .legb, .du-fig .armb { transform-box: fill-box; transform-origin: 50% 0; }
+.du-fig .sway { transform-box: fill-box; transform-origin: 50% 100%; }
+.du-fig .arm.n { transition: transform .3s ease; }
+.du-street.calling .du-vis-a .arm.n { transform: rotate(64deg); }
+.du-vis-a { transition: opacity .5s linear; }
+.du-street[data-vis="walk"] .du-vis-a { transform: translateX(-80px); transition: transform 1.1s cubic-bezier(.35, .1, .55, 1); }
+.du-street[data-vis="enter"] .du-vis-a, .du-street[data-vis="fade"] .du-vis-a { transform: translateX(-80px); opacity: 0; transition: none; }
+.du-street[data-vis="gone"] .du-vis-a { opacity: 0; transition: none; }
+.du-vis-b { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+.du-street[data-vis="enter"] .du-vis-b { opacity: 1; transform: translate(6px, -38.8px) scale(.62); transition: transform 1.8s cubic-bezier(.25, .55, .4, 1); }
+.du-street[data-vis="fade"] .du-vis-b { transform: translate(6px, -38.8px) scale(.62); transition: transform 1.8s cubic-bezier(.25, .55, .4, 1), opacity .45s linear; }
+.du-street[data-vis="walk"] .du-vis-a .bob { animation: du-bob .45s ease-in-out infinite; }
+.du-street[data-vis="walk"] .du-vis-a .thigh.n { animation: du-thigh .9s linear infinite; }
+.du-street[data-vis="walk"] .du-vis-a .thigh.f { animation: du-thigh .9s linear -.45s infinite; }
+.du-street[data-vis="walk"] .du-vis-a .thigh.n .shin { animation: du-shin .9s linear infinite; }
+.du-street[data-vis="walk"] .du-vis-a .thigh.f .shin { animation: du-shin .9s linear -.45s infinite; }
+.du-street[data-vis="walk"] .du-vis-a .arm.n { animation: du-swing .9s ease-in-out -.45s infinite; }
+.du-street[data-vis="walk"] .du-vis-a .arm.f { animation: du-swing .9s ease-in-out infinite; }
+.du-street[data-vis="enter"] .du-vis-b .legb.l, .du-street[data-vis="fade"] .du-vis-b .legb.l { animation: du-legb .9s linear infinite; }
+.du-street[data-vis="enter"] .du-vis-b .legb.r, .du-street[data-vis="fade"] .du-vis-b .legb.r { animation: du-legb .9s linear -.45s infinite; }
+.du-street[data-vis="enter"] .du-vis-b .armb.l, .du-street[data-vis="fade"] .du-vis-b .armb.l { animation: du-armb .9s ease-in-out -.45s infinite; }
+.du-street[data-vis="enter"] .du-vis-b .armb.r, .du-street[data-vis="fade"] .du-vis-b .armb.r { animation: du-armb .9s ease-in-out infinite; }
+.du-street[data-vis="enter"] .du-vis-b .sway, .du-street[data-vis="fade"] .du-vis-b .sway { animation: du-sway .9s ease-in-out infinite; }
+@keyframes du-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.4px); } }
+@keyframes du-thigh { 0%, 100% { transform: rotate(24deg); } 50% { transform: rotate(-20deg); } }
+@keyframes du-shin { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-8deg); } 58% { transform: rotate(-22deg); }
+  76% { transform: rotate(-56deg); } 92% { transform: rotate(-12deg); } }
+@keyframes du-swing { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(22deg); } }
+@keyframes du-legb { 0%, 100% { transform: translateY(0) scaleY(1); } 25% { transform: translateY(-2.6px) scaleY(.93); }
+  50% { transform: translateY(0) scaleY(1); } }
+@keyframes du-armb { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+@keyframes du-sway { 0%, 100% { transform: translateX(-.6px) rotate(-1.2deg); } 50% { transform: translateX(.6px) rotate(1.2deg); } }
+.du-leaf:disabled { cursor: default; }
+.du-leaf:not(:disabled):hover .du-leaf-face { filter: brightness(1.05); }
+.du-leaf.open:not(:disabled):hover .du-leaf-face { filter: brightness(.8); }
 .du-world { justify-content: center; }
 .du-world button:disabled { opacity: .45; cursor: default; }
 .du-world button:disabled:hover { border-color: #3A4752; }
