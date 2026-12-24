@@ -1,0 +1,53 @@
+# Key parts on the deskBuddy rev A board, highlighted on the Altium renders
+# (assets/img/deskbuddy/board-bottom.webp and board-top.webp, both 659x681: the 55 mm board is the
+# 659 px square from y = 22 down; the strip above it holds the USB-C shell that sticks out on the bottom).
+# Positions were measured from the renders and checked against the Gerbers (planning/deskbuddy/gerber).
+# The bottom render is seen from below, so it's mirrored left to right.
+# Values are from the rev A schematic (DESK-BUDDY.SchDoc, 9-08-2026).
+# shapes: "c cx cy r" (circle), "r x y w h" (rectangle) or "p <svg path data>", in render pixels.
+bottom:
+  - key: esp
+    name: ESP32 module
+    note: U1, an ESP32-WROOM-32D with 4 MB of flash. The antenna end sits over bare board.
+    shapes: ["r 212 366 230 315"]
+  - key: uart
+    name: USB to serial
+    note: "U3, a CP2102N. Rev A erratum: its VDD pin has no decoupling. Rev B adds 1 µF and 0.1 µF."
+    shapes: ["r 230 225 72 74"]
+  - key: reset
+    name: Auto-reset
+    note: Q6 and Q7 with R17 and R25, plus the pull-ups and caps on EN and IO0. See below.
+    shapes: ["r 330 256 100 99", "r 180 355 20 34", "r 462 545 35 19"]
+  - key: usb
+    name: USB-C
+    note: Power and data. R14 and R15 (5.1 kΩ) on CC tell a USB-C charger to turn on 5 V.
+    shapes: ["r 266 0 123 128", "r 230 60 19 64", "r 355 137 19 32"]
+  - key: protect
+    name: Protection
+    note: D3, a 5 V TVS diode, and FB1, a ferrite bead, on VBUS. D4 guards the data lines from ESD.
+    shapes: ["r 430 142 87 42", "r 307 140 45 47", "r 362 170 17 19"]
+  - key: usbdata
+    name: D+ and D−
+    note: R19 and R21 (20 Ω) with C12 and C13 (47 pF). Their labels are in the little silkscreen table.
+    shapes: ["r 245 136 42 71"]
+  - key: reg
+    name: 3.3 V regulator
+    note: U2, an AMS1117-3.3, with C5 (10 µF) in and C4 (22 µF) out.
+    shapes: ["r 71 255 103 89", "r 137 223 35 16", "r 30 267 19 37"]
+  - key: btnrc
+    name: Button filters
+    note: A 10 kΩ pull-down, then 1 kΩ and 0.1 µF into the ESP32, for each button.
+    shapes: ["r 85 522 67 35", "r 516 535 68 34"]
+top:
+  - key: oled
+    name: OLED connector
+    note: A 7-pin JST PH to the SSD1351 128×128 colour OLED, on hardware SPI. C3 (4.7 µF) sits beside it.
+    shapes: ["r 60 243 117 232", "r 35 403 18 27"]
+  - key: buttons
+    name: Buttons
+    note: Two tactile switches to 3.3 V. Their filters are on the other side.
+    shapes: ["r 45 581 102 94", "r 512 581 102 94"]
+  - key: keepout
+    name: Antenna keepout
+    note: No copper under the ESP32's antenna, which is on the other side.
+    shapes: ["r 204 591 251 87"]

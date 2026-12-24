@@ -1,0 +1,55 @@
+{%- comment -%}
+  The board: Altium renders of both sides. Pick a side, then point at a part in the list (or on the
+  board) to dim the rest and outline it. Parts and their outlines are in _data/deskbuddy_pcb.yml.
+  Uses Garage's .pcb styles (garage.css) and outline helper (garage/board-shapes.html).
+{%- endcomment -%}
+{%- assign pcb = site.data.deskbuddy_pcb %}
+<div class="pcb db-pcb" data-side="bottom">
+  <figure class="pcb-fig">
+    <div class="db-flip">
+      <span class="lbl" id="db-side-lbl">Side</span>
+      <div class="seg" role="group" aria-labelledby="db-side-lbl">
+        <button type="button" data-side="bottom" aria-pressed="true">Bottom</button>
+        <button type="button" data-side="top" aria-pressed="false">Top</button>
+      </div>
+    </div>
+    <div class="pcb-stage">
+      {%- for side in pcb %}
+      {%- assign s = side[0] %}
+      <div class="db-face{% if s == 'bottom' %} on{% endif %}" data-face="{{ s }}">
+        {%- if s == "bottom" %}
+        <img src="{{ '/assets/img/deskbuddy/board-bottom.webp' | relative_url }}" width="659" height="681" loading="lazy"
+             alt="Altium render of the bottom of the deskBuddy board: the ESP32 module at the bottom edge, the USB-C connector at the top, the CP2102N, the 3.3 V regulator and the small parts around them, each labelled on the silkscreen">
+        {%- else %}
+        <img src="{{ '/assets/img/deskbuddy/board-top.webp' | relative_url }}" width="659" height="681" loading="lazy"
+             alt="Altium render of the top of the deskBuddy board: the 7-pin OLED connector on the left, a button in each bottom corner, and a desk drawn in silkscreen next to the text Desk Buddy V1, Carter Kowel 2026">
+        {%- endif %}
+        <svg viewBox="0 0 659 681" aria-hidden="true">
+          <mask id="db-mask-{{ s }}" maskUnits="userSpaceOnUse" x="0" y="0" width="659" height="681">
+            <rect width="659" height="681" fill="#fff"/>
+            {%- for p in side[1] %}
+            <g class="pcb-hole" data-part="{{ p.key }}">{% include garage/board-shapes.html p=p %}</g>
+            {%- endfor %}
+          </mask>
+          <path class="pcb-dim" d="{% if s == 'bottom' %}M0 22H266V0H389V22H659V681H0Z{% else %}M0 22H659V681H0Z{% endif %}" mask="url(#db-mask-{{ s }})"/>
+          {%- for p in side[1] %}
+          <g class="pcb-hit" data-part="{{ p.key }}">{% include garage/board-shapes.html p=p %}</g>
+          {%- endfor %}
+        </svg>
+      </div>
+      {%- endfor %}
+    </div>
+    <figcaption>Rev A, rendered in Altium. The bottom is seen from below, so it's mirrored.</figcaption>
+  </figure>
+
+  <div class="pcb-side">
+    <p class="pcb-hint">Point at a part to find it on the board.</p>
+    {%- for side in pcb %}
+    <ul class="pcb-parts db-list{% if side[0] == 'bottom' %} on{% endif %}" data-face="{{ side[0] }}" aria-label="Parts on the {{ side[0] }}">
+      {%- for p in side[1] %}
+      <li><button type="button" data-part="{{ p.key }}" aria-pressed="false"><b>{{ p.name }}</b><span>{{ p.note }}</span></button></li>
+      {%- endfor %}
+    </ul>
+    {%- endfor %}
+  </div>
+</div>

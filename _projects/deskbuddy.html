@@ -1,0 +1,158 @@
+---
+layout: default
+title: deskBuddy
+summary: A Tamagotchi-style desk pet on a custom ESP32 board. It shows how I'm doing on my real goals. Hit my targets and it thrives; slip and it gets mopey.
+date: 2026-12-01                 # December 2026; the day only sets the order
+section: hardware
+areas: [PCB design, Electronics, Firmware, Mechanical]
+tags: [ESP32, C++, PlatformIO, FreeRTOS, MQTT/TLS, REST API, iOS Shortcuts, Apple Health, PCB design, Altium, SolidWorks, Pixel art, Unit testing]
+thumb: /assets/img/deskbuddy/thumb.webp
+card: /assets/img/deskbuddy/card.webp
+card_fit: contain
+og_image: /assets/img/deskbuddy/og.jpg
+interactive: true
+# Reuses Garage's section, bench, scope and board styles; deskbuddy.css adds the rest.
+extra_css: [/assets/css/garage.css, /assets/css/deskbuddy.css]
+extra_js: [/assets/js/deskbuddy.js]
+detail: "A custom ESP32 board with a colour OLED that turns my money, fitness, sleep, screen time and reading into a pet's mood. The board is built and the firmware is underway."
+short: "deskBuddy"
+# Firmware repo: add a link once it's public.
+---
+<article class="db">
+  <div class="wrap">
+    <p class="crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
+
+    <header class="g-top">
+      <div class="g-top-text">
+        <h1 class="g-title">deskBuddy</h1>
+        <p class="lede">A Tamagotchi-style desk pet on a custom ESP32 board with a 128×128 colour OLED. You don't feed it with button presses. It shows how I'm doing on my real goals: money, fitness, sleep, phone screen time and reading. Hit my targets and the pet thrives; slip and it gets mopey.</p>
+        <dl class="titleblock">
+          <div><dt>Status</dt><dd>In progress</dd></div>
+          <div><dt>Board</dt><dd>Rev A, ESP32</dd></div>
+          <div><dt>Firmware</dt><dd>C++, PlatformIO</dd></div>
+          <div><dt>Designed in</dt><dd>Altium, SolidWorks</dd></div>
+        </dl>
+      </div>
+      <figure class="db-hero">
+        <img src="{{ '/assets/img/deskbuddy/board-top.webp' | relative_url }}" width="659" height="681"
+             alt="Altium render of the top of the deskBuddy board: a desk drawn in silkscreen, the OLED connector, a button in each bottom corner and the text Desk Buddy V1, Carter Kowel 2026">
+      </figure>
+    </header>
+
+    <section class="g-section g-split" aria-labelledby="idea">
+      <div class="prose">
+        <h2 id="idea">The idea</h2>
+        <p>I wanted a glanceable nudge toward my goals that sits on my desk instead of being one more app. Each stat drives something you can see on the pet. The tone is deliberately gentle: the worst it gets is mopey, never sick or dead.</p>
+        <p>It's also a practice project that covers the whole stack: PCB design, enclosure CAD, embedded C++ firmware, networking and phone automation. I'm writing all the firmware myself to learn it properly.</p>
+        <p>One rule I set myself: free only. No paid APIs, subscriptions or cloud hosting.</p>
+      </div>
+      <table class="db-traits">
+        <caption>What the pet shows</caption>
+        <thead><tr><th scope="col">Stat</th><th scope="col">On the pet</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Money</th><td>Coin pile and gold chain, or empty pockets</td></tr>
+          <tr><th scope="row">Fitness</th><td>Buff or chubby</td></tr>
+          <tr><th scope="row">Sleep</th><td>Eye bags, nightcap</td></tr>
+          <tr><th scope="row">Screen time</th><td>Phone glow, zombie eyes</td></tr>
+          <tr><th scope="row">Reading</th><td>Glasses, a growing bookshelf</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="g-section" aria-labelledby="how">
+      <div class="g-head">
+        <h2 id="how">How it works</h2>
+        <p>Everything meets on the ESP32. It scores each stat, and the pet's mood follows the scores.</p>
+      </div>
+      <figure class="db-flow">
+        <div class="db-flow-grid">
+          <div class="db-node db-src" style="--r: 1">
+            <b>iPhone Shortcuts</b>
+            <span>Apple Health: Watch rides, Hevy lifts and sleep. Screen Time: today's time in each app.</span>
+            <em class="db-via">HTTP POST over home Wi-Fi</em>
+          </div>
+          <div class="db-arrow" style="--r: 1" aria-hidden="true"><span>HTTP POST<br>home Wi-Fi</span></div>
+          <div class="db-node db-src" style="--r: 2">
+            <b>moneyTracker</b>
+            <span>My spending tracker publishes a spending score to an MQTT broker.</span>
+            <em class="db-via">MQTT over TLS</em>
+          </div>
+          <div class="db-arrow" style="--r: 2" aria-hidden="true"><span>MQTT<br>over TLS</span></div>
+          <div class="db-node db-src" style="--r: 3">
+            <b>Buttons</b>
+            <span>A daily check-in for reading.</span>
+            <em class="db-via">On the device</em>
+          </div>
+          <div class="db-arrow db-arrow-last" style="--r: 3" aria-hidden="true"></div>
+
+          <div class="db-node db-hub">
+            <span class="mono">ESP32</span>
+            <b>deskBuddy</b>
+            <span>Scores each stat from 1 to 10, keeps about 30 days of history in flash and answers at deskbuddy.local.</span>
+          </div>
+
+          <div class="db-arrow db-arrow-out" style="--r: 1" aria-hidden="true"></div>
+          <div class="db-node db-out" style="--r: 1">
+            <b>OLED</b>
+            <span>The pet and the stat screens.</span>
+          </div>
+          <div class="db-arrow db-arrow-out db-dashed" style="--r: 3" aria-hidden="true"></div>
+          <div class="db-node db-out db-dashed" style="--r: 3">
+            <b>Web dashboard</b>
+            <span>A stretch goal, served by the device itself.</span>
+          </div>
+        </div>
+      </figure>
+      <div class="prose db-after">
+        <p>An iPhone Shortcut reads the last 7 days from Apple Health and POSTs them to a small REST API on the device over home Wi-Fi. My Apple Watch rides, Hevy lifting sessions and Watch sleep all land in Apple Health, so one Shortcut covers fitness and sleep. The same Shortcut also reads today's Screen Time with the Get App &amp; Website Activity action. <a href="{{ '/projects/moneytracker/' | relative_url }}">moneyTracker</a>, my spending tracker, publishes a spending score to an MQTT broker, and deskBuddy subscribes over TLS.</p>
+        <p>Each stat becomes a score from 1 to 10, where 7 means on target, the same convention moneyTracker uses. Each stat has a small anchor table, and values between anchors are interpolated linearly. For sleep, 5 hours is a 1, 7 hours is a 7 and 8 hours is a 10. The mood is the average of the scores that are up to date.</p>
+        <p>Being offline is normal. If my laptop is off, deskBuddy keeps the last good money score and shows how old it is. The phone always resends the last 7 days, so a missed sync fixes itself on the next one.</p>
+      </div>
+    </section>
+
+    <section class="g-section" aria-labelledby="board-h">
+      <div class="g-head">
+        <h2 id="board-h">The board</h2>
+        <p>Rev A is a 55 mm square, two-layer board I designed in Altium. The electronics are on the bottom; the top has the display connector and two buttons. I assembled it, reworked the ESP32 once and verified flashing. The enclosure is designed in SolidWorks around the board's 3D model.</p>
+      </div>
+      {% include deskbuddy/board.html %}
+    </section>
+
+    <section class="g-section" aria-labelledby="flash-h">
+      <div class="g-head">
+        <h2 id="flash-h">How one cable flashes it</h2>
+        <p>The CP2102N turns USB into serial for the ESP32. Its DTR and RTS lines also drive Q6 and Q7, which let the PC reset the ESP32 and put it into download mode, so flashing needs no buttons. It's the same two-transistor circuit Espressif uses on its dev boards. Press Upload and follow the four lines, then leave the pair out and open a terminal to see why it's there.</p>
+      </div>
+      {% include deskbuddy/reset.html %}
+    </section>
+
+    <section class="g-section g-split g-split--wide db-fw" aria-labelledby="fw-h">
+      <div class="prose">
+        <h2 id="fw-h">Firmware</h2>
+        <p>I'm writing the production firmware from scratch in C++, with the Arduino framework on PlatformIO, one milestone at a time.</p>
+        <ul>
+          <li>The pure-logic libraries (scoring, history, button events and the pet model) don't touch Arduino APIs, so they unit-test on a PC with PlatformIO and Unity. A separate hardware layer handles the display, networking, storage and UI.</li>
+          <li>Networking runs in its own FreeRTOS task, so the UI loop never blocks. The two share a snapshot of the stats behind a mutex.</li>
+          <li>The device is both an MQTT client and a REST server, and it's reachable as deskbuddy.local over mDNS.</li>
+          <li>OLED burn-in care: the display turns off after 60 s idle, with a night schedule, dimming, small pixel shifts and dark backgrounds.</li>
+          <li>TLS with a pinned root CA, never "insecure" mode. Secrets live in a gitignored header.</li>
+          <li>The art pipeline is planned: 32×32 pixel art in Piskel with one layer per swappable trait, then my own Python converter from PNG to RGB565 C arrays. The layers are composited off-screen and drawn at 3× for chunky pixels.</li>
+        </ul>
+      </div>
+      <div class="db-poc">
+        <h3 id="poc-h">The proof of concept</h3>
+        <p>Before the real firmware, I wrote a throwaway proof of concept. It ran the full data pipeline on the real board: a live money score over MQTT/TLS, Apple Health data from the iPhone Shortcut, multiple screens and auto screen-off.</p>
+      <figure class="db-screens">
+        <ul>
+          <li><img src="{{ '/assets/img/deskbuddy/poc-pet.png' | relative_url }}" width="128" height="128" loading="lazy" alt="The placeholder pet, a green blob with glasses and small arms, a phone on one side and a coin on the other, under the words Doing ok"></li>
+          <li><img src="{{ '/assets/img/deskbuddy/poc-money.png' | relative_url }}" width="128" height="128" loading="lazy" alt="Money screen: a large green 7 out of 10, On target, with the month, the amount spent against the target and a streak"></li>
+          <li><img src="{{ '/assets/img/deskbuddy/poc-health.png' | relative_url }}" width="128" height="128" loading="lazy" alt="Health screen synced from the phone: steps per day, exercise minutes, ride days and hours of sleep, with a fitness score and a sleep score"></li>
+          <li><img src="{{ '/assets/img/deskbuddy/poc-stats.png' | relative_url }}" width="128" height="128" loading="lazy" alt="Stats screen: a bar and a score for each of the five stats, with money, fitness and sleep marked live and screen time and reading marked fake"></li>
+        </ul>
+        <figcaption>Proof-of-concept screens at 128×128, from its PC build. The pet is a placeholder.</figcaption>
+      </figure>
+      </div>
+    </section>
+
+  </div>
+</article>

@@ -1,0 +1,166 @@
+{%- comment -%}
+  Auto-reset bench: the part of the rev A schematic that lets one USB cable flash the ESP32.
+  Real parts and values: Q6 and Q7 SS8050 (NPN), R17 and R25 10 kΩ, R4 and R1 100 kΩ pull-ups,
+  C15 and C16 0.1 µF, U3 CP2102N (DTR pin 28, RTS pin 24), U1 ESP32-WROOM-32D (IO0 pin 25, EN pin 3).
+  Q6: base via R17 from RTS, emitter on DTR, collector on IO0. Q7: base via R25 from DTR, emitter on
+  RTS, collector on EN. Layout and styles follow Garage's bench (garage.css); deskbuddy.js runs it.
+{%- endcomment -%}
+<div class="bench db-bench" id="rbench">
+  <div class="b-col">
+    <div class="sheet">
+      <svg id="rsch" class="sch" viewBox="0 0 600 350" role="img" aria-label="Simplified schematic of the auto-reset circuit: the CP2102N's DTR and RTS lines drive transistors Q6 and Q7, which pull the ESP32's IO0 and EN pins low. Four numbered probe points.">
+        <path id="nDTR" class="net" stroke="var(--ch1)" d="M112 170 H316 V143 M160 170 V285 H214"/>
+        <path id="nRTS" class="net" stroke="var(--ch2)" d="M112 270 H130 V176 A6 6 0 0 1 130 164 V125 H214 M130 270 V330 H316 V303"/>
+        <path id="nEN" class="net" stroke="var(--ch3)" d="M316 267 V240 H490 M380 240 V222 M440 240 V258"/>
+        <path id="nIO0" class="net" stroke="var(--ch4)" d="M316 107 V80 H490 M380 80 V62 M440 80 V98"/>
+
+        <!-- U3: USB to serial -->
+        <rect class="body" x="20" y="110" width="92" height="200"/>
+        <text x="66" y="134" class="ref" text-anchor="middle">U3</text>
+        <text x="66" y="150" class="val" text-anchor="middle">CP2102N</text>
+        <text x="104" y="174" class="ref" text-anchor="end">DTR</text>
+        <text x="104" y="274" class="ref" text-anchor="end">RTS</text>
+        <text x="66" y="296" class="val" text-anchor="middle">from USB</text>
+
+        <!-- DTR: to Q6's emitter, and through R25 to Q7's base -->
+        <path class="w" d="M112 170 H316 V143 M160 170 V285 H214"/>
+        <!-- RTS: through R17 to Q6's base, and to Q7's emitter (hops over DTR) -->
+        <path class="w" d="M112 270 H130 V176 A6 6 0 0 1 130 164 V125 H214 M130 270 V330 H316 V303"/>
+
+        <g id="pairParts">
+          <rect class="body" x="214" y="118" width="44" height="14"/>
+          <text x="236" y="112" class="ref" text-anchor="middle">R17</text>
+          <text x="236" y="148" class="val" text-anchor="middle">10 kΩ</text>
+          <rect class="body" x="214" y="278" width="44" height="14"/>
+          <text x="236" y="272" class="ref" text-anchor="middle">R25</text>
+          <text x="236" y="308" class="val" text-anchor="middle">10 kΩ</text>
+          <path class="w" d="M258 125 H300 M258 285 H300"/>
+          <g id="q6" class="npn">
+            <path class="w bar" d="M300 113 V137"/>
+            <path class="w" d="M300 119 L316 107 V80 M300 131 L316 143"/>
+            <path class="solid" d="M314 141.5 L306 140 L310.5 134.5 Z"/>
+          </g>
+          <g id="q7" class="npn">
+            <path class="w bar" d="M300 273 V297"/>
+            <path class="w" d="M300 279 L316 267 V240 M300 291 L316 303"/>
+            <path class="solid" d="M314 301.5 L306 300 L310.5 294.5 Z"/>
+          </g>
+          <text x="326" y="124" class="ref">Q6</text><text x="326" y="138" class="val">SS8050</text>
+          <text x="326" y="284" class="ref">Q7</text><text x="326" y="298" class="val">SS8050</text>
+        </g>
+        <!-- with the pair left out: DTR straight to IO0, RTS straight to EN -->
+        <path id="jumpers" class="w" d="M316 80 V170 M316 240 V330" style="display:none"/>
+
+        <!-- IO0: R1 pull-up, C16 to ground -->
+        <path class="w" d="M316 80 H490 M380 80 V62 M380 30 V22 M370 22 H390"/>
+        <rect class="body" x="373" y="30" width="14" height="32"/>
+        <text x="380" y="14" class="val" text-anchor="middle">+3.3 V</text>
+        <text x="393" y="45" class="ref">R1</text><text x="393" y="59" class="val">100 kΩ</text>
+        <path class="w" d="M440 80 V98 M440 106 V118 M430 118 H450 M434 123 H446 M438 128 H442"/>
+        <path class="w" d="M428 98 H452 M428 106 H452" style="stroke-width:2.5"/>
+        <text x="456" y="102" class="ref">C16</text><text x="456" y="116" class="val">0.1 µF</text>
+
+        <!-- EN: R4 pull-up, C15 to ground -->
+        <path class="w" d="M316 240 H490 M380 240 V222 M380 190 V182 M370 182 H390"/>
+        <rect class="body" x="373" y="190" width="14" height="32"/>
+        <text x="380" y="174" class="val" text-anchor="middle">+3.3 V</text>
+        <text x="393" y="205" class="ref">R4</text><text x="393" y="219" class="val">100 kΩ</text>
+        <path class="w" d="M440 240 V258 M440 266 V278 M430 278 H450 M434 283 H446 M438 288 H442"/>
+        <path class="w" d="M428 258 H452 M428 266 H452" style="stroke-width:2.5"/>
+        <text x="456" y="262" class="ref">C15</text><text x="456" y="276" class="val">0.1 µF</text>
+
+        <!-- U1: the ESP32 module -->
+        <rect class="body" x="490" y="40" width="95" height="290"/>
+        <text x="498" y="84" class="ref">IO0</text>
+        <text x="498" y="244" class="ref">EN</text>
+        <text x="537" y="176" class="ref" text-anchor="middle">U1</text>
+        <text x="537" y="192" class="val" text-anchor="middle">ESP32-</text>
+        <text x="537" y="206" class="val" text-anchor="middle">WROOM-32D</text>
+
+        <g class="dot">
+          <circle cx="160" cy="170" r="3.5"/><circle cx="130" cy="270" r="3.5"/>
+          <circle cx="380" cy="80" r="3.5"/><circle cx="440" cy="80" r="3.5"/>
+          <circle cx="380" cy="240" r="3.5"/><circle cx="440" cy="240" r="3.5"/>
+        </g>
+
+        <!-- current: through a transistor (or the straight wire) into the low line, and the pull-ups recharging -->
+        <path id="fQ7" class="flow" stroke="var(--ch3)" d="M440 258 V240 H316 V267 L302 277 V293 L316 303 V330 H130 V270 H112"/>
+        <path id="fJ7" class="flow" stroke="var(--ch3)" d="M440 258 V240 H316 V330 H130 V270 H112"/>
+        <path id="fQ6" class="flow" stroke="var(--ch4)" d="M440 98 V80 H316 V107 L302 117 V133 L316 143 V170 H112"/>
+        <path id="fJ6" class="flow" stroke="var(--ch4)" d="M440 98 V80 H316 V170 H112"/>
+        <path id="fEN" class="flow" stroke="var(--ch3)" d="M380 182 V240 H440 V258"/>
+        <path id="fIO" class="flow" stroke="var(--ch4)" d="M380 22 V80 H440 V98"/>
+
+        <g class="probe">
+          <g><path d="M200 170 V152" stroke="var(--ch1)" stroke-width="2"/><circle cx="200" cy="143" r="9" fill="var(--ch1)"/><text x="200" y="143">1</text></g>
+          <g><path d="M200 330 V318" stroke="var(--ch2)" stroke-width="2"/><circle cx="200" cy="309" r="9" fill="var(--ch2)"/><text x="200" y="309">2</text></g>
+          <g><path d="M468 240 V228" stroke="var(--ch3)" stroke-width="2"/><circle cx="468" cy="219" r="9" fill="var(--ch3)"/><text x="468" y="219">3</text></g>
+          <g><path d="M468 80 V68" stroke="var(--ch4)" stroke-width="2"/><circle cx="468" cy="59" r="9" fill="var(--ch4)"/><text x="468" y="59">4</text></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="scope">
+      <canvas id="rscope" role="img" aria-label="Oscilloscope traces for DTR, RTS, EN and IO0 over a quarter of a second"></canvas>
+      <div class="readouts">
+        <span>DTR <b id="oD">high</b></span>
+        <span>RTS <b id="oR">high</b></span>
+        <span>EN <b id="oE">3.30 V</b></span>
+        <span>IO0 <b id="oI">3.30 V</b></span>
+        <span>Q6 <b id="oQ6">off</b></span>
+        <span>Q7 <b id="oQ7">off</b></span>
+        <span class="tdiv">25 ms/div<span id="oSlow">, played 10× slower</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="b-col">
+    <div class="b-stage db-chip">
+      <svg viewBox="0 0 64 80" aria-hidden="true">
+        <rect x="6" y="2" width="52" height="76" rx="3" fill="#1B2025" stroke="#3E4852"/>
+        <rect x="11" y="18" width="42" height="56" rx="2" fill="#C9CED3"/>
+        <path d="M14 6 H50 M14 10 H46 V14 H18" fill="none" stroke="#4A5560" stroke-width="2"/>
+      </svg>
+      <div>
+        <span class="mono">ESP32</span>
+        <b id="chipState">Running my firmware</b>
+        <span id="chipWhy">It last started with IO0 high.</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="db-acts">
+        <span class="lbl" id="actLbl">What the PC does</span>
+        <div class="db-actrow" role="group" aria-labelledby="actLbl">
+          <button type="button" class="db-act" data-act="upload"><b>Upload</b><span>esptool starts</span><em class="try" hidden>Try this</em></button>
+          <button type="button" class="db-act" data-act="reset"><b>Reset</b><span>after uploading</span><em class="try" hidden>Try this</em></button>
+          <button type="button" class="db-act" data-act="term"><b>Terminal</b><span>both lines low</span><em class="try" hidden>Try this</em></button>
+        </div>
+      </div>
+      <div class="ctl-hys">
+        <span class="lbl" id="pairLbl">Q6 and Q7</span>
+        <div class="seg" role="group" aria-labelledby="pairLbl">
+          <button type="button" data-pair="1" aria-pressed="true">Fitted</button>
+          <button type="button" data-pair="0" aria-pressed="false">Left out</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="note" id="rnote" aria-live="polite">The board is running its firmware. DTR and RTS idle high, so neither transistor conducts, and R4 and R1 hold EN and IO0 high. Press Upload to watch esptool put it into download mode.</p>
+
+    <div class="db-truth">
+      <table>
+        <caption>Each pair of line levels, with Q6 and Q7 <span id="truthMode">fitted</span></caption>
+        <thead><tr><th scope="col">DTR</th><th scope="col">RTS</th><th scope="col">EN</th><th scope="col">IO0</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr data-row="11"><td>high</td><td>high</td><td>high</td><td>high</td><td>Both off: idle</td></tr>
+          <tr data-row="10"><td>high</td><td>low</td><td>low</td><td>high</td><td>Q7 on: reset</td></tr>
+          <tr data-row="01"><td>low</td><td>high</td><td>high</td><td>low</td><td>Q6 on: IO0 low</td></tr>
+          <tr data-row="00"><td>low</td><td>low</td><td>high</td><td>high</td><td>Both off: no effect</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <noscript><p class="note">The interactive demo needs JavaScript. The table above shows what each pair of line levels does.</p></noscript>
+</div>
+<p class="bench-foot">Simplified schematic: only the auto-reset circuit is shown. The line timing follows esptool's reset sequences. The chip's start and reset thresholds are approximate.</p>

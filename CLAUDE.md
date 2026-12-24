@@ -72,6 +72,20 @@ Build output goes outside the repo because the repo sits in a synced folder.
 - It reads statement files you download. Never say it connects to bank accounts. BMO is CSV and PDF; Scotiabank is CSV only (never say it reads Scotiabank PDFs).
 - All images are from the live demo, which uses made-up data. The hero is the animated `tour.webp`; under reduced motion the page shows `overview-light.webp` instead (`image_still`). Card and thumbnail are a top-left 4:3 crop of the light overview. Originals (2880×1800 PNGs, the GIF, and spare shots: monthly chart, budget, split, dark transactions, dark card comparison, single phone shots) are in `planning/moneytracker/`.
 
+## deskBuddy (`_projects/deskbuddy.html`)
+
+- A Garage-style custom page, and an ongoing build (Dec 2026, `date: 2026-12-01`). It is **not** vibe coded: never add "Vibe coded" to its areas. Copy comes from Carter's project summary; don't add numbers or claims beyond it, the rev A schematic or the Gerbers.
+- It loads `garage.css` and then `deskbuddy.css`: it reuses Garage's sections, bench, scope and `.pcb` board styles, so changes to those in `garage.css` show up here too. `deskbuddy.js` runs the board and the auto-reset bench (it doesn't load `garage.js`).
+- **The board** (`_includes/deskbuddy/board.html`): Altium renders of both sides (`assets/img/deskbuddy/board-{bottom,top}.webp`, 659×681; the 55 mm board is the 659 px square from y = 22, and the strip above holds the USB-C shell). The bottom render is seen from below, so it's mirrored. Parts and outlines are in `_data/deskbuddy_pcb.yml`, measured from the renders and checked against the Gerbers. Source renders, the Gerbers and `Gerber.zip` are in `planning/deskbuddy/`.
+- **How one cable flashes it** (`_includes/deskbuddy/reset.html`): real rev A parts. Q6 and Q7 are SS8050 with 10 kΩ base resistors (R17, R25). Q7: base from DTR, emitter on RTS, collector on EN. Q6: base from RTS, emitter on DTR, collector on IO0. EN and IO0 each have a 100 kΩ pull-up (R4, R1) and 0.1 µF (C15, C16), so τ = 10 ms. Line timing follows esptool's classic reset and hard reset. The chip's start and reset thresholds are approximate. The scope plays a 250 ms capture 10× slower; under reduced motion it draws at once.
+- Rev A erratum: the CP2102N's VDD pin has no decoupling; rev B adds 1 µF and 0.1 µF. Keep button GPIO numbers off the page: the schematic PDF and the firmware's `config.h` disagree about BUT_RIGHT.
+- The money score comes from moneyTracker over MQTT/TLS via a broker (not the HTTP poll in the older `PLAN.md`).
+- The proof of concept (the prototype) was written by Claude, not Carter, and the page should say so plainly. Still never add "Vibe coded" to the areas: the production firmware is his own work. Its screens (`poc-*.png`, 128×128, shown at 2× with `image-rendering: pixelated`) are from its PC build and show the old placeholder pet (the prototype's is a turtle now). Keep them unless Carter sends new ones.
+- The prototype also has six mini-games that aren't in the real firmware. Don't list them as a deskBuddy feature; if Carter wants them mentioned, say they're vibe-coded prototype work.
+- No build log: Carter doesn't want one on the portfolio.
+- Carousel: Carter's 13 tags make the slide tall, so keep `detail` to about three lines or the whole carousel grows and other cards crop.
+- To add: the firmware GitHub link once it's public, the SolidWorks enclosure render, photos of the assembled board, and pet art when it exists.
+
 ## Planned projects
 
-Door unlocker and desk buddy are coming. Add them as `_projects/*.md` (see README) once Carter provides the details.
+Door unlocker is coming. Add it as `_projects/*.md` (see README) once Carter provides the details.

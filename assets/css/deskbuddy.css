@@ -1,0 +1,147 @@
+/* deskBuddy project page. Loaded only on /projects/deskbuddy/ (see extra_css), after garage.css:
+   the page reuses Garage's sections (.g-top, .g-section, .g-head, .g-split), the bench (.bench,
+   .sheet, .sch, .scope, .seg, .note) and the board view (.pcb). This file adds the rest. */
+
+/* ---------- header and sections ---------- */
+.db .g-title { font-size: clamp(3.25rem, 10.5vw, 6.75rem); letter-spacing: -.035em; }
+.db-hero {
+  margin: 0; justify-self: end; width: clamp(16rem, 32vw, 25rem); max-width: 100%;
+  background: var(--panel); border-radius: 6px; padding: clamp(.75rem, 2.5vw, 1.25rem); box-shadow: 0 0 0 1px var(--panel-edge);
+}
+.db-hero img { display: block; width: 100%; height: auto; }
+@media (max-width: 52em) { .db-hero { justify-self: start; width: 100%; max-width: 26rem; } }
+.db .prose h2 { font-size: clamp(1.625rem, 3vw, 2rem); font-weight: 800; font-stretch: 115%; letter-spacing: -.015em; }
+.db .prose h2 + * { margin-top: .75rem; }
+
+/* ---------- stat to trait table ---------- */
+.db-traits {
+  width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9375rem; line-height: 1.4;
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;
+}
+.db-traits caption { caption-side: top; text-align: left; padding-bottom: .5rem; font-family: var(--mono); font-size: .8125rem; color: var(--ink-2); }
+.db-traits th, .db-traits td { padding: .55rem .8rem; text-align: left; vertical-align: top; }
+.db-traits thead th { font-family: var(--mono); font-size: .75rem; font-weight: 500; color: var(--ink-2); border-bottom: 1px solid var(--rule); }
+.db-traits tbody tr + tr > * { border-top: 1px solid var(--rule-soft); }
+.db-traits tbody th { font-weight: 700; white-space: nowrap; }
+.db-traits td { color: var(--ink-2); }
+
+/* ---------- data flow: sources, arrows, the device, outputs ---------- */
+.db-flow { margin: 0; }
+.db-flow-grid {
+  display: grid; align-items: center; gap: .75rem 0;
+  grid-template-columns: minmax(0, 1.2fr) 7rem minmax(0, 1fr) 3.5rem minmax(0, .9fr);
+}
+.db-node { display: grid; gap: .2rem; padding: .7rem .85rem .75rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; }
+.db-node b { font-size: 1rem; font-weight: 750; }
+.db-node span { font-size: .875rem; line-height: 1.45; color: var(--ink-2); }
+.db-src { grid-column: 1; grid-row: var(--r); }
+.db-out { grid-column: 5; grid-row: var(--r); }
+.db-hub {
+  grid-column: 3; grid-row: 1 / 4; align-self: stretch; align-content: center; gap: .35rem;
+  background: var(--panel); color: var(--panel-ink); border: 0; box-shadow: 0 0 0 1px var(--panel-edge); padding: 1.1rem 1.1rem 1.2rem;
+}
+.db-hub .mono { color: var(--panel-accent); }
+.db-hub b { font-size: 1.5rem; letter-spacing: -.02em; }
+.db-hub span:last-child { color: var(--panel-mute); }
+.db-dashed { border-style: dashed; }
+.db-via { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.db-arrow { grid-column: 2; grid-row: var(--r); position: relative; height: 0; margin: 0 .6rem 0 .35rem; border-top: 2px solid var(--ink-2); }
+.db-arrow-out { grid-column: 4; }
+.db-arrow.db-dashed { border-top-style: dashed; }
+.db-arrow::after {
+  content: ""; position: absolute; right: -2px; top: -7px;
+  border: 6px solid transparent; border-left: 8px solid var(--ink-2); border-right: 0;
+}
+.db-arrow span {
+  position: absolute; left: 50%; bottom: .4rem; translate: -50% 0; text-align: center; white-space: nowrap;
+  font-family: var(--mono); font-size: .6875rem; line-height: 1.35; color: var(--ink-2);
+}
+.db-after { margin-top: 2rem; }
+
+@media (max-width: 52em) {
+  .db-flow-grid { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .db-src, .db-hub, .db-out { grid-column: 1; grid-row: auto; }
+  .db-via {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+    margin-top: .2rem; font-family: var(--mono); font-size: .75rem; font-style: normal; color: var(--accent-ink);
+  }
+  .db-arrow { display: none; }
+  .db-arrow-last, .db-arrow-out:not(.db-dashed) {
+    display: block; grid-column: 1; grid-row: auto; justify-self: center;
+    width: 0; height: 1.25rem; margin: 0 0 .4rem; border-top: 0; border-left: 2px solid var(--ink-2);
+  }
+  .db-arrow-last::after, .db-arrow-out:not(.db-dashed)::after {
+    right: auto; top: auto; left: -7px; bottom: -8px;
+    border: 6px solid transparent; border-top: 8px solid var(--ink-2); border-bottom: 0;
+  }
+}
+
+/* ---------- the board: two sides ---------- */
+.db-flip { display: none; align-items: center; gap: .75rem; margin-bottom: .6rem; }
+.db-flip .lbl { margin: 0; }
+.js .db-flip { display: flex; }
+.db-face { position: relative; }
+.db-face + .db-face { margin-top: 1rem; }
+.js .db-face:not(.on), .js .db-list:not(.on) { display: none; }
+.db-list + .db-list { margin-top: 1rem; }
+.db-pcb .pcb-stage { max-width: 36rem; }
+.db-pcb .pcb-stage svg { inset: 0; width: 100%; height: 100%; }
+.db-pcb .pcb-hit > * { stroke-width: 3; }
+.db-pcb .seg button { padding: .4rem .9rem; font-size: .875rem; }
+
+/* ---------- auto-reset bench ---------- */
+.db-chip { display: flex; align-items: center; gap: 1rem; padding: .85rem 1rem; color: var(--panel-ink); }
+.db-chip svg { flex: none; width: 2.6rem; height: auto; }
+.db-chip div { display: grid; gap: .1rem; min-width: 0; }
+.db-chip .mono { color: var(--panel-mute); }
+.db-chip b { font-size: 1.3rem; font-weight: 750; letter-spacing: -.01em; line-height: 1.2; }
+.db-chip span:last-child { font-size: .875rem; color: var(--panel-mute); }
+.db-chip[data-state="dl"] b { color: var(--panel-accent); }
+.db-chip[data-state="reset"] b { color: var(--panel-mute); }
+
+.db-acts { flex: 1 1 17rem; min-width: 0; }
+.db-actrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.db-act {
+  position: relative; display: grid; gap: .05rem; text-align: left; cursor: pointer;
+  font: inherit; color: var(--ink); background: var(--sheet);
+  border: 1.5px solid var(--rule); border-radius: 8px; padding: .45rem .6rem .4rem;
+}
+.db-act b { font-size: .9375rem; font-weight: 750; }
+.db-act span { font-size: .75rem; color: var(--ink-2); line-height: 1.3; }
+.db-act:hover { border-color: var(--ink); }
+.db-act.cur { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.db-bench .seg button { padding: .55rem .8rem; }
+
+.sch .bar { stroke-width: 3; }
+.sch .npn.on .w { stroke: var(--accent); }
+.sch .npn.on .solid { fill: var(--accent); }
+#pairParts { transition: opacity .2s; }
+#pairParts.out { opacity: .2; }
+
+.db-truth { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: .5rem .7rem .55rem; }
+.db-truth table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.35; }
+.db-truth caption { caption-side: top; text-align: left; padding-bottom: .35rem; font-size: .8125rem; color: var(--ink-2); }
+.db-truth th { font-family: var(--mono); font-size: .75rem; font-weight: 500; color: var(--ink-2); text-align: left; padding: .15rem .4rem; }
+.db-truth td { padding: .25rem .4rem; border-top: 1px solid var(--rule-soft); }
+.db-truth td:last-child { color: var(--ink-2); }
+.db-truth tr.on td { background: var(--rule-soft); color: var(--ink); font-weight: 650; }
+.db-truth tr.on td:first-child { box-shadow: inset 3px 0 var(--accent); }
+
+@media (max-width: 60em) { .db-truth { order: 6; } }
+@media (max-width: 30em) {
+  .db-actrow { grid-template-columns: minmax(0, 1fr); }
+  .db-act { grid-template-columns: auto minmax(0, 1fr); column-gap: .6rem; align-items: baseline; }
+  .db-truth th, .db-truth td { padding-inline: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) { #pairParts { transition: none; } }
+
+/* ---------- firmware: proof-of-concept screens, shown at 2x with square pixels ---------- */
+.db-fw { align-items: start; }
+.db-poc h3 { font-size: 1.1875rem; }
+.db-poc > p { margin-top: .5rem; max-width: var(--measure); }
+.db-screens { margin: 1rem 0 0; }
+.db-screens ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 17.5rem)); gap: .75rem; }
+.db-screens li { display: grid; place-items: center; background: #000; border-radius: 6px; padding: .6rem; box-shadow: 0 0 0 1px var(--panel-edge); }
+.db-screens img { width: min(100%, 256px); height: auto; image-rendering: pixelated; }
+.db-screens figcaption { margin-top: .6rem; font-size: .875rem; color: var(--ink-2); }
